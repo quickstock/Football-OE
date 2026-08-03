@@ -1,0 +1,30 @@
+# data is reproducible via fetch/audit scripts, never committed
+data/raw/
+data/processed/
+data/audit_output/
+
+# detached build/train logs — long jobs are run with nohup and polled
+logs/
+
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+node_modules/
+.next/
+.vercel/
+app/out/
+app/next-env.d.ts
+.env*
+!.env.example
+.DS_Store
+.playwright-cli/
+
+# LightGBM boosters are MB-scale and reproducible from `make backbone`;
+# the small JSON/PNG artifacts beside them ARE committed as the phase record.
+models/artifacts/*.txt
+
+# Author's manuscripts for OTHER venues, kept here as drafting reference only.
+# Never publishable from this repo: pushing them would publish unsubmitted work.
+.local-reference/

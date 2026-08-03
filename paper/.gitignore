@@ -1,0 +1,9 @@
+md/
+*.aux
+*.log
+*.bbl
+*.blg
+*.out
+footballoe_ijpas_body.tex
+footballoe_ijpas.tex
+footballoe_ijpas.pdf

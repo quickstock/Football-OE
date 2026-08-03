@@ -1,0 +1,19 @@
+% Generated from paper/ijpas_abstract_DRAFT.md by build_submission.py.
+% 190 words against a 150-200 target. Do not edit here; edit the draft.
+Player metrics of the form \emph{actual minus expected} must choose what the
+expectation conditions on, and that choice is normally made on model fit. We
+build two such metrics from \num{1946} matches of public StatsBomb event data and
+\num{6342340} valued on-ball actions: Progressive Actions Over Expected and
+Defensive Actions Over Expected, neither conditioning on player identity.
+Conditioning the progression expectation on touch volume and pitch-zone
+occupancy raises out-of-fold $R^2$ from 0.3963 to 0.5405 while lowering split-half
+reliability from 0.6956 to 0.4905; because both are partly caused by being a
+good progressor, they subtract a player's own quality from their own baseline, so
+we publish the worse-fitting model. Fitting the possession-value backbone on one
+competition rather than seven is indistinguishable in aggregate on \num{303} held-out
+matches, but calibration within regime is not: both arms price a lower-standard
+league at 0.8157 and 0.8259 of observed scoring and 0.6664 and 0.6921 of observed
+conceding, so pooling that league into training does not repair it. An aggregate
+score was insensitive to a one-third conceding error under either choice. Half
+the published cohort, \num{337} of \num{679} players, is not measurably different from its
+own baseline.

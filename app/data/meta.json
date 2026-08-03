@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-08-03T11:05:16.639130+00:00",
+  "corpus": {
+    "description": "Football OE: possession-value and defensive-action-over-expected rankings for outfield players, StatsBomb open data, 2015/16 season, Premier League and La Liga.",
+    "provider": "statsbomb",
+    "competitions": [
+      "La Liga",
+      "Premier League"
+    ],
+    "season": "2015/2016",
+    "min_minutes_to_qualify": 900
+  },
+  "ground_truth": {
+    "kante": {
+      "cohort_size": 85,
+      "rank_all_eight": 1,
+      "rank_pressures_only": 4,
+      "rank_daoe": 4
+    }
+  },
+  "counts": {
+    "rankings_players": 679,
+    "rankings_by_competition": {
+      "La Liga": 343,
+      "Premier League": 336
+    }
+  },
+  "confidence_intervals": {
+    "scale": "per_90",
+    "level": 0.9,
+    "method": "Bootstrap, 1,000 player-match resamples per player, fixed seed. Stored season-total bounds converted to per-90 with the same linear transform as the point estimate (value / minutes * 90).",
+    "n_resamples": 1000
+  },
+  "percentile_methodology": {
+    "paoe_primary": "percentile: ranked within position_group. PAOE systematically under-predicts wingers (+6.400 SE), so cross-position comparison is invalid; this is the headline field.",
+    "paoe_secondary": "percentile_opportunity: the per-touch efficiency view, ranked within position_group. Secondary -- never the headline.",
+    "daoe_primary": "percentile_competition: ranked within league (competition_name). The league feature corrects the mean per-competition offset but not the tail, so a pooled percentile is not used as primary.",
+    "daoe_secondary": "percentile_position: ranked within position_group. Secondary -- never the headline."
+  },
+  "licenses": {
+    "statsbomb": {
+      "name": "StatsBomb Open Data",
+      "source": "https://github.com/hudl/open-data",
+      "terms": "non-commercial",
+      "attribution_required": true,
+      "attribution_text": "Data provided by StatsBomb. Non-commercial use only; the StatsBomb brand logo must be credited on any published analysis (StatsBomb Public Data User Agreement, clause 1.4)."
+    },
+    "wyscout": {
+      "name": "Wyscout public dataset (2017/18 Big-5)",
+      "source": "https://figshare.com/collections/Soccer_match_event_dataset/4415000",
+      "terms": "CC BY 4.0",
+      "attribution_required": true,
+      "attribution_text": "Pappalardo, L., Cintia, P., Rossi, A., Massucco, E., Ferragina, P., Pedreschi, D., & Giannotti, F. (2019). A public data set of spatio-temporal match events in soccer competitions. Scientific Data, 6(1), 236. Licensed CC BY 4.0."
+    }
+  },
+  "known_limitations": {
+    "daoe_positioning": "Event data captures defensive actions, not positioning. A low DAOE is weak evidence of anything for a positionally excellent defender rarely required to act.",
+    "not_a_combined_rating": "Neither metric is a rating. PAOE measures progression; DAOE measures defensive volume. The app must never imply a combined best-player ordering."
+  }
+}

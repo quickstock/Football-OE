@@ -1,0 +1,81 @@
+competition_name,season_name,competition_gender,competition_youth,competition_international,matches,n_teams,top_team,top_share,coverage,era,verdict
+FA Women's Super League,2018/2019,female,False,False,107,11,Manchester City WFC,0.187,0.973,modern,FULL LEAGUE
+FA Women's Super League,2020/2021,female,False,False,131,12,Manchester United W,0.168,0.992,modern,FULL LEAGUE
+FA Women's Super League,2023/2024,female,False,False,132,12,Brighton & Hove Albion WFC,0.167,1.0,modern,FULL LEAGUE
+Frauen Bundesliga,2023/2024,female,False,False,132,12,Hoffenheim W,0.167,1.0,modern,FULL LEAGUE
+Indian Super league,2021/2022,male,False,False,115,11,SC Delhi,0.2,1.045,modern,FULL LEAGUE
+La Liga,2015/2016,male,False,False,380,20,Real Madrid,0.1,1.0,modern,FULL LEAGUE
+Liga F,2023/2024,female,False,False,240,16,Real Madrid CF W,0.125,1.0,modern,FULL LEAGUE
+Ligue 1,2015/2016,male,False,False,377,20,Olympique de Marseille,0.101,0.992,modern,FULL LEAGUE
+NWSL,2023,female,False,False,137,12,NJ/NY Gotham FC,0.182,1.038,modern,FULL LEAGUE
+Premier League,2015/2016,male,False,False,380,20,Chelsea,0.1,1.0,modern,FULL LEAGUE
+Serie A,2015/2016,male,False,False,380,20,Hellas Verona,0.1,1.0,modern,FULL LEAGUE
+Serie A Women,2023/2024,female,False,False,130,10,Pomigliano,0.2,1.444,modern,FULL LEAGUE
+FA Women's Super League,2019/2020,female,False,False,87,12,Manchester City WFC,0.184,0.659,modern,PARTIAL LEAGUE
+NWSL,2018,female,False,False,36,9,North Carolina Courage,0.361,0.5,modern,PARTIAL LEAGUE
+1. Bundesliga,2015/2016,male,False,False,34,18,Bayer Leverkusen,1.0,0.0,modern,SINGLE-CLUB
+1. Bundesliga,2023/2024,male,False,False,34,18,Bayer Leverkusen,1.0,0.0,modern,SINGLE-CLUB
+Champions League,1970/1971,male,False,False,1,2,Ajax,1.0,0.0,historical,SINGLE-CLUB
+Champions League,1971/1972,male,False,False,1,2,Ajax,1.0,0.0,historical,SINGLE-CLUB
+Champions League,1972/1973,male,False,False,1,2,Ajax,1.0,0.0,historical,SINGLE-CLUB
+Champions League,1999/2000,male,False,False,1,2,Fiorentina,1.0,0.0,historical,SINGLE-CLUB
+Champions League,2003/2004,male,False,False,1,2,AS Monaco,1.0,0.0,modern,SINGLE-CLUB
+Champions League,2004/2005,male,False,False,1,2,AC Milan,1.0,0.0,modern,SINGLE-CLUB
+Champions League,2006/2007,male,False,False,1,2,AC Milan,1.0,0.0,modern,SINGLE-CLUB
+Champions League,2008/2009,male,False,False,1,2,Barcelona,1.0,0.0,modern,SINGLE-CLUB
+Champions League,2009/2010,male,False,False,1,2,Bayern Munich,1.0,0.0,modern,SINGLE-CLUB
+Champions League,2010/2011,male,False,False,1,2,Barcelona,1.0,0.0,modern,SINGLE-CLUB
+Champions League,2011/2012,male,False,False,1,2,Bayern Munich,1.0,0.0,modern,SINGLE-CLUB
+Champions League,2012/2013,male,False,False,1,2,Borussia Dortmund,1.0,0.0,modern,SINGLE-CLUB
+Champions League,2013/2014,male,False,False,1,2,Real Madrid,1.0,0.0,modern,SINGLE-CLUB
+Champions League,2014/2015,male,False,False,1,2,Juventus,1.0,0.0,modern,SINGLE-CLUB
+Champions League,2015/2016,male,False,False,1,2,Real Madrid,1.0,0.0,modern,SINGLE-CLUB
+Champions League,2016/2017,male,False,False,1,2,Juventus,1.0,0.0,modern,SINGLE-CLUB
+Champions League,2017/2018,male,False,False,1,2,Real Madrid,1.0,0.0,modern,SINGLE-CLUB
+Champions League,2018/2019,male,False,False,1,2,Tottenham Hotspur,1.0,0.0,modern,SINGLE-CLUB
+Copa del Rey,1977/1978,male,False,False,1,2,Barcelona,1.0,0.0,historical,SINGLE-CLUB
+Copa del Rey,1982/1983,male,False,False,1,2,Barcelona,1.0,0.0,historical,SINGLE-CLUB
+Copa del Rey,1983/1984,male,False,False,1,2,Athletic Club,1.0,0.0,historical,SINGLE-CLUB
+FIFA U20 World Cup,1979,male,True,True,1,2,Argentina U20,1.0,0.0,historical,SINGLE-CLUB
+FIFA World Cup,1958,male,False,True,2,3,Brazil,1.0,0.0,historical,SINGLE-CLUB
+FIFA World Cup,1962,male,False,True,1,2,Brazil,1.0,0.0,historical,SINGLE-CLUB
+FIFA World Cup,1970,male,False,True,6,7,Brazil,1.0,0.0,historical,SINGLE-CLUB
+FIFA World Cup,1986,male,False,True,3,4,Argentina,1.0,0.0,historical,SINGLE-CLUB
+FIFA World Cup,1990,male,False,True,1,2,Brazil,1.0,0.0,historical,SINGLE-CLUB
+La Liga,1973/1974,male,False,False,1,2,Real Madrid,1.0,0.0,historical,SINGLE-CLUB
+La Liga,2004/2005,male,False,False,7,7,Barcelona,1.0,0.0,modern,SINGLE-CLUB
+La Liga,2005/2006,male,False,False,17,17,Barcelona,1.0,0.0,modern,SINGLE-CLUB
+La Liga,2006/2007,male,False,False,26,20,Barcelona,1.0,0.0,modern,SINGLE-CLUB
+La Liga,2007/2008,male,False,False,27,20,Barcelona,1.0,0.0,modern,SINGLE-CLUB
+La Liga,2008/2009,male,False,False,31,19,Barcelona,1.0,0.0,modern,SINGLE-CLUB
+La Liga,2009/2010,male,False,False,35,20,Barcelona,1.0,0.0,modern,SINGLE-CLUB
+La Liga,2010/2011,male,False,False,33,20,Barcelona,1.0,0.0,modern,SINGLE-CLUB
+La Liga,2011/2012,male,False,False,37,20,Barcelona,1.0,0.0,modern,SINGLE-CLUB
+La Liga,2012/2013,male,False,False,32,20,Barcelona,1.0,0.0,modern,SINGLE-CLUB
+La Liga,2013/2014,male,False,False,31,20,Barcelona,1.0,0.0,modern,SINGLE-CLUB
+La Liga,2014/2015,male,False,False,38,20,Barcelona,1.0,0.0,modern,SINGLE-CLUB
+La Liga,2016/2017,male,False,False,34,20,Barcelona,1.0,0.0,modern,SINGLE-CLUB
+La Liga,2017/2018,male,False,False,36,20,Barcelona,1.0,0.0,modern,SINGLE-CLUB
+La Liga,2018/2019,male,False,False,34,20,Barcelona,1.0,0.0,modern,SINGLE-CLUB
+La Liga,2019/2020,male,False,False,33,20,Barcelona,1.0,0.0,modern,SINGLE-CLUB
+La Liga,2020/2021,male,False,False,35,19,Barcelona,1.0,0.0,modern,SINGLE-CLUB
+Liga Profesional,1981,male,False,False,1,2,Boca Juniors,1.0,0.0,historical,SINGLE-CLUB
+Liga Profesional,1997/1998,male,False,False,1,2,River Plate,1.0,0.0,historical,SINGLE-CLUB
+Ligue 1,2021/2022,male,False,False,26,18,Paris Saint-Germain,1.0,0.0,modern,SINGLE-CLUB
+Ligue 1,2022/2023,male,False,False,32,20,Paris Saint-Germain,1.0,0.0,modern,SINGLE-CLUB
+Major League Soccer,2023,male,False,False,6,7,Inter Miami,1.0,0.0,modern,SINGLE-CLUB
+North American League,1977,male,False,False,1,2,NY Cosmos,1.0,0.0,historical,SINGLE-CLUB
+Premier League,2003/2004,male,False,False,38,20,Arsenal,1.0,0.0,modern,SINGLE-CLUB
+Serie A,1986/1987,male,False,False,1,2,Juventus,1.0,0.0,historical,SINGLE-CLUB
+UEFA Europa League,1988/1989,male,False,False,3,4,Napoli,1.0,0.0,historical,SINGLE-CLUB
+FIFA World Cup,1974,male,False,True,6,6,Netherlands,0.833,0.0,historical,SPARSE-TOURNAMENT
+African Cup of Nations,2023,male,False,True,52,24,Congo DR,0.135,0.0,modern,TOURNAMENT
+Copa America,2024,male,False,True,32,16,Colombia,0.188,0.0,modern,TOURNAMENT
+FIFA World Cup,2018,male,False,True,64,32,Belgium,0.109,0.0,modern,TOURNAMENT
+FIFA World Cup,2022,male,False,True,64,32,Morocco,0.109,0.0,modern,TOURNAMENT
+UEFA Euro,2020,male,False,True,51,24,Italy,0.137,0.0,modern,TOURNAMENT
+UEFA Euro,2024,male,False,True,51,24,England,0.137,0.0,modern,TOURNAMENT
+UEFA Women's Euro,2022,female,False,True,31,16,England Women's,0.194,0.0,modern,TOURNAMENT
+UEFA Women's Euro,2025,female,False,True,31,16,England Women's,0.194,0.0,modern,TOURNAMENT
+Women's World Cup,2019,female,False,True,52,24,Netherlands Women's,0.135,0.0,modern,TOURNAMENT
+Women's World Cup,2023,female,False,True,64,32,Sweden Women's,0.109,0.0,modern,TOURNAMENT

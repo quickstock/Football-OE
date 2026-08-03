@@ -1,0 +1,143 @@
+{
+  "seed": 20260802,
+  "holdout_fraction": 0.2,
+  "n_holdout_games": 303,
+  "n_fit_games": {
+    "fitted": 1214,
+    "all": 1643
+  },
+  "arms": {
+    "fitted": {
+      "scores": {
+        "auc": 0.8142947738360832,
+        "log_loss": 0.045142841098188474,
+        "log_loss_baseline": 0.056987005923834974,
+        "brier": 0.008649460529300301,
+        "brier_skill": 0.14451723705490338,
+        "mean_predicted": 0.010770426219692115,
+        "mean_observed": 0.010214964800558342
+      },
+      "concedes": {
+        "auc": 0.7965121335489496,
+        "log_loss": 0.012377137727745825,
+        "log_loss_baseline": 0.014511058642811993,
+        "brier": 0.0019211588474901545,
+        "brier_skill": 0.04393744175908254,
+        "mean_predicted": 0.0023450063840247315,
+        "mean_observed": 0.0020135030857876828
+      }
+    },
+    "all": {
+      "scores": {
+        "auc": 0.8155601479250298,
+        "log_loss": 0.045078901500550654,
+        "log_loss_baseline": 0.056987005923834974,
+        "brier": 0.008647055727593722,
+        "brier_skill": 0.1447550861555854,
+        "mean_predicted": 0.010827634953321697,
+        "mean_observed": 0.010214964800558342
+      },
+      "concedes": {
+        "auc": 0.7962205134914683,
+        "log_loss": 0.012357324597761355,
+        "log_loss_baseline": 0.014511058642811993,
+        "brier": 0.001911075399908464,
+        "brier_skill": 0.0489554582044347,
+        "mean_predicted": 0.002399696692435962,
+        "mean_observed": 0.0020135030857876828
+      }
+    }
+  },
+  "calibration_by_regime_by_arm": {
+    "fitted_big5_club": {
+      "n_games": 303,
+      "n_actions": 610379,
+      "scores": {
+        "observed": 0.010214964800558342,
+        "fitted": {
+          "predicted": 0.010770426219692115,
+          "ratio_predicted_over_observed": 1.054377223023168
+        },
+        "all": {
+          "predicted": 0.010827634953321697,
+          "ratio_predicted_over_observed": 1.0599777057214985
+        }
+      },
+      "concedes": {
+        "observed": 0.0020135030857876828,
+        "fitted": {
+          "predicted": 0.0023450063840247315,
+          "ratio_predicted_over_observed": 1.1646400745928653
+        },
+        "all": {
+          "predicted": 0.002399696692435962,
+          "ratio_predicted_over_observed": 1.1918018449409031
+        }
+      }
+    },
+    "heldout_tournament": {
+      "n_games": 314,
+      "n_actions": 639776,
+      "scores": {
+        "observed": 0.010202008202871005,
+        "fitted": {
+          "predicted": 0.010605783720739176,
+          "ratio_predicted_over_observed": 1.0395780428557724
+        },
+        "all": {
+          "predicted": 0.010525255107528832,
+          "ratio_predicted_over_observed": 1.0316846348512894
+        }
+      },
+      "concedes": {
+        "observed": 0.0021273070574701143,
+        "fitted": {
+          "predicted": 0.0022902666384271297,
+          "ratio_predicted_over_observed": 1.0766036949789533
+        },
+        "all": {
+          "predicted": 0.0023283222011019388,
+          "ratio_predicted_over_observed": 1.0944927733520897
+        }
+      }
+    },
+    "heldout_isl": {
+      "n_games": 115,
+      "n_actions": 199259,
+      "scores": {
+        "observed": 0.013735891477925715,
+        "fitted": {
+          "predicted": 0.011203919095469576,
+          "ratio_predicted_over_observed": 0.8156674150691167
+        },
+        "all": {
+          "predicted": 0.011344330092953703,
+          "ratio_predicted_over_observed": 0.8258896127116777
+        }
+      },
+      "concedes": {
+        "observed": 0.004009856518400675,
+        "fitted": {
+          "predicted": 0.002672172396303829,
+          "ratio_predicted_over_observed": 0.6664010006446867
+        },
+        "all": {
+          "predicted": 0.002775109959147875,
+          "ratio_predicted_over_observed": 0.6920721343552519
+        }
+      }
+    }
+  },
+  "verdict": {
+    "scores": {
+      "auc_delta_all_minus_fitted": 0.0012653740889466691,
+      "log_loss_delta_all_minus_fitted": -6.393959763782014e-05,
+      "better": "all"
+    },
+    "concedes": {
+      "auc_delta_all_minus_fitted": -0.00029162005748128994,
+      "log_loss_delta_all_minus_fitted": -1.9813129984469838e-05,
+      "better": "fitted"
+    }
+  }
+}

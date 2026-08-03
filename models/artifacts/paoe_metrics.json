@@ -1,0 +1,858 @@
+{
+  "primary": {
+    "feature_set": "primary",
+    "n_rows": 55144,
+    "n_players": 4350,
+    "n_features": 54,
+    "params": {
+      "objective": "regression",
+      "learning_rate": 0.05,
+      "num_leaves": 63,
+      "min_child_samples": 100,
+      "subsample": 0.8,
+      "subsample_freq": 1,
+      "colsample_bytree": 0.8,
+      "n_estimators": 3000,
+      "n_jobs": -1,
+      "verbosity": -1,
+      "random_state": 42
+    },
+    "final_n_estimators": 111,
+    "best_iterations": [
+      118,
+      93,
+      80,
+      116,
+      150
+    ],
+    "folds": [
+      {
+        "n": 11029,
+        "target_mean": 0.1240108599214881,
+        "r2": 0.39169973564594385,
+        "mae": 0.06178653492953341,
+        "rmse": 0.09198372005634328,
+        "residual_mean": 0.0018666090118463251,
+        "residual_std": 0.09196477872642671,
+        "fold": 1,
+        "best_iteration": 118,
+        "seconds": 2.2
+      },
+      {
+        "n": 11029,
+        "target_mean": 0.12434445282804596,
+        "r2": 0.38652090748733947,
+        "mae": 0.06275923005883234,
+        "rmse": 0.0942311229321717,
+        "residual_mean": -0.0010705181033548,
+        "residual_std": 0.09422504189464945,
+        "fold": 2,
+        "best_iteration": 93,
+        "seconds": 2.0
+      },
+      {
+        "n": 11029,
+        "target_mean": 0.12235884015155049,
+        "r2": 0.4001019088794525,
+        "mae": 0.061494719467935645,
+        "rmse": 0.09019185923559497,
+        "residual_mean": -0.0007314052183768681,
+        "residual_std": 0.09018889354449311,
+        "fold": 3,
+        "best_iteration": 80,
+        "seconds": 1.8
+      },
+      {
+        "n": 11029,
+        "target_mean": 0.11891082572962784,
+        "r2": 0.4229278874284119,
+        "mae": 0.05962991966468571,
+        "rmse": 0.09023502537654164,
+        "residual_mean": 0.00017485489005579673,
+        "residual_std": 0.09023485596194265,
+        "fold": 4,
+        "best_iteration": 116,
+        "seconds": 2.2
+      },
+      {
+        "n": 11028,
+        "target_mean": 0.12110869080070796,
+        "r2": 0.381026764979397,
+        "mae": 0.061980601512413844,
+        "rmse": 0.0966859611568206,
+        "residual_mean": 0.000999229923274771,
+        "residual_std": 0.09668079759899921,
+        "fold": 5,
+        "best_iteration": 150,
+        "seconds": 2.5
+      }
+    ],
+    "out_of_fold": {
+      "n": 55144,
+      "target_mean": 0.12214675271050948,
+      "r2": 0.39634361895324255,
+      "mae": 0.06153019295896683,
+      "rmse": 0.09269902608389925,
+      "residual_mean": 0.0002477404731715894,
+      "residual_std": 0.09269869503699277
+    },
+    "feature_importance_gain": [
+      [
+        "minutes",
+        867.2260172143579
+      ],
+      [
+        "state_leading",
+        303.00597685202956
+      ],
+      [
+        "position_group__GK",
+        206.48425000533462
+      ],
+      [
+        "own_field_tilt",
+        203.49833193421364
+      ],
+      [
+        "position_group__CB",
+        182.79829249158502
+      ],
+      [
+        "own_possession_share",
+        144.7567565664649
+      ],
+      [
+        "position_group__W",
+        133.68379867076874
+      ],
+      [
+        "opp_field_tilt",
+        129.57570111006498
+      ],
+      [
+        "is_starter",
+        127.00439557433128
+      ],
+      [
+        "opp_possession_share",
+        94.95952985063195
+      ],
+      [
+        "position_group__CM",
+        93.12787991389632
+      ],
+      [
+        "opp_block_height",
+        89.72513231635094
+      ],
+      [
+        "opp_ppda",
+        88.25970324128866
+      ],
+      [
+        "state_level",
+        66.89150410331786
+      ],
+      [
+        "primary_position__Center_Attacking_Midfield",
+        48.22089847922325
+      ],
+      [
+        "position_group__CF",
+        43.20102786272764
+      ],
+      [
+        "own_ppda",
+        41.13473318144679
+      ],
+      [
+        "own_block_height",
+        40.13437303714454
+      ],
+      [
+        "position_group__FB",
+        36.162079917266965
+      ],
+      [
+        "primary_position__Goalkeeper",
+        33.87460450083017
+      ],
+      [
+        "state_trailing",
+        22.048653922975063
+      ],
+      [
+        "competition_name__La_Liga",
+        17.575698118656874
+      ],
+      [
+        "primary_position__Center_Forward",
+        14.162957467138767
+      ],
+      [
+        "competition_name__Serie_A",
+        12.96533989161253
+      ],
+      [
+        "primary_position__Left_Center_Midfield",
+        12.585277546197176
+      ],
+      [
+        "primary_position__Right_Wing",
+        9.8530339486897
+      ],
+      [
+        "primary_position__Right_Center_Back",
+        9.604520928114653
+      ],
+      [
+        "competition_name__Indian_Super_league",
+        7.145486004650593
+      ],
+      [
+        "primary_position__Left_Wing",
+        6.606635387986898
+      ],
+      [
+        "competition_name__African_Cup_of_Nations",
+        6.065321207046509
+      ],
+      [
+        "competition_name__Premier_League",
+        6.061591055244207
+      ],
+      [
+        "primary_position__Center_Defensive_Midfield",
+        5.290327347815037
+      ],
+      [
+        "primary_position__Right_Wing_Back",
+        5.217735815793276
+      ],
+      [
+        "is_home",
+        5.169217683374882
+      ],
+      [
+        "primary_position__Left_Back",
+        4.926586449146271
+      ],
+      [
+        "primary_position__Left_Center_Back",
+        4.729212671518326
+      ],
+      [
+        "competition_name__FIFA_World_Cup",
+        3.600355915725231
+      ],
+      [
+        "primary_position__Right_Defensive_Midfield",
+        3.3765691071748734
+      ],
+      [
+        "primary_position__Right_Center_Forward",
+        3.2375056482851505
+      ],
+      [
+        "primary_position__Right_Center_Midfield",
+        2.7300649285316467
+      ],
+      [
+        "competition_name__Ligue_1",
+        2.179383911192417
+      ],
+      [
+        "primary_position__Right_Attacking_Midfield",
+        2.038204111158848
+      ],
+      [
+        "primary_position__Left_Defensive_Midfield",
+        1.8867546916007996
+      ],
+      [
+        "primary_position__Right_Back",
+        1.808468971401453
+      ],
+      [
+        "primary_position__Left_Center_Forward",
+        1.5222567096352577
+      ],
+      [
+        "competition_name__Copa_America",
+        1.1600855104625225
+      ],
+      [
+        "primary_position__Right_Midfield",
+        0.9526637978851795
+      ],
+      [
+        "competition_name__UEFA_Euro",
+        0.9436846934258938
+      ],
+      [
+        "primary_position__Left_Wing_Back",
+        0.7875288017094135
+      ],
+      [
+        "primary_position__Left_Attacking_Midfield",
+        0.3486435040831566
+      ],
+      [
+        "primary_position__Left_Midfield",
+        0.3187147006392479
+      ],
+      [
+        "primary_position__Center_Back",
+        0.04099690169095993
+      ],
+      [
+        "primary_position__Center_Midfield",
+        0.0
+      ],
+      [
+        "primary_position__Secondary_Striker",
+        0.0
+      ]
+    ]
+  },
+  "opportunity": {
+    "feature_set": "opportunity",
+    "n_rows": 55144,
+    "n_players": 4350,
+    "n_features": 67,
+    "params": {
+      "objective": "regression",
+      "learning_rate": 0.05,
+      "num_leaves": 63,
+      "min_child_samples": 100,
+      "subsample": 0.8,
+      "subsample_freq": 1,
+      "colsample_bytree": 0.8,
+      "n_estimators": 3000,
+      "n_jobs": -1,
+      "verbosity": -1,
+      "random_state": 42
+    },
+    "final_n_estimators": 171,
+    "best_iterations": [
+      103,
+      120,
+      151,
+      200,
+      283
+    ],
+    "folds": [
+      {
+        "n": 11029,
+        "target_mean": 0.1240108599214881,
+        "r2": 0.5309300119894687,
+        "mae": 0.05291096186356647,
+        "rmse": 0.08077385127121345,
+        "residual_mean": -2.026089962343717e-05,
+        "residual_std": 0.0807738487301432,
+        "fold": 1,
+        "best_iteration": 103,
+        "seconds": 2.1
+      },
+      {
+        "n": 11029,
+        "target_mean": 0.12434445282804596,
+        "r2": 0.5181572063683535,
+        "mae": 0.05439890544655742,
+        "rmse": 0.08351166979268249,
+        "residual_mean": -0.0020806593907138297,
+        "residual_std": 0.0834857463766233,
+        "fold": 2,
+        "best_iteration": 120,
+        "seconds": 2.3
+      },
+      {
+        "n": 11029,
+        "target_mean": 0.12235884015155049,
+        "r2": 0.5390816128263713,
+        "mae": 0.05204967892869645,
+        "rmse": 0.0790570521382522,
+        "residual_mean": -0.00011080005671987083,
+        "residual_std": 0.07905697449395441,
+        "fold": 3,
+        "best_iteration": 151,
+        "seconds": 2.6
+      },
+      {
+        "n": 11029,
+        "target_mean": 0.11891082572962784,
+        "r2": 0.5727914650566699,
+        "mae": 0.04992026220741209,
+        "rmse": 0.07763902297532105,
+        "residual_mean": 0.0015803988268723696,
+        "residual_std": 0.07762293622448489,
+        "fold": 4,
+        "best_iteration": 200,
+        "seconds": 3.1
+      },
+      {
+        "n": 11028,
+        "target_mean": 0.12110869080070796,
+        "r2": 0.5412632525963871,
+        "mae": 0.05237392959363059,
+        "rmse": 0.08323562584702686,
+        "residual_mean": 0.00109236173532343,
+        "residual_std": 0.0832284576090741,
+        "fold": 5,
+        "best_iteration": 283,
+        "seconds": 4.0
+      }
+    ],
+    "out_of_fold": {
+      "n": 55144,
+      "target_mean": 0.12214675271050948,
+      "r2": 0.5405078732667516,
+      "mae": 0.05233074682489583,
+      "rmse": 0.08087593426975158,
+      "residual_mean": 9.218990590143942e-05,
+      "residual_std": 0.08087588172642342
+    },
+    "feature_importance_gain": [
+      [
+        "touches",
+        2124.858812805265
+      ],
+      [
+        "zone_10",
+        545.7622274234891
+      ],
+      [
+        "state_leading",
+        290.97972364909947
+      ],
+      [
+        "minutes",
+        163.69904146529734
+      ],
+      [
+        "zone_01",
+        140.07927055470645
+      ],
+      [
+        "zone_09",
+        137.99613816477358
+      ],
+      [
+        "zone_11",
+        118.94320379197598
+      ],
+      [
+        "zone_07",
+        76.74823595769703
+      ],
+      [
+        "position_group__W",
+        63.68915927037597
+      ],
+      [
+        "opp_block_height",
+        52.863648630678654
+      ],
+      [
+        "zone_04",
+        52.399065559729934
+      ],
+      [
+        "state_level",
+        47.57648058049381
+      ],
+      [
+        "own_possession_share",
+        43.09693422354758
+      ],
+      [
+        "opp_ppda",
+        39.72145986929536
+      ],
+      [
+        "zone_08",
+        39.30641529895365
+      ],
+      [
+        "zone_03",
+        38.04001919366419
+      ],
+      [
+        "own_field_tilt",
+        36.924793504178524
+      ],
+      [
+        "zone_05",
+        31.43481600098312
+      ],
+      [
+        "state_trailing",
+        31.242777161300182
+      ],
+      [
+        "zone_06",
+        29.351372310891747
+      ],
+      [
+        "zone_02",
+        28.502550458535552
+      ],
+      [
+        "position_group__CB",
+        27.623916920274496
+      ],
+      [
+        "opp_field_tilt",
+        26.176467664539814
+      ],
+      [
+        "own_ppda",
+        24.95760294981301
+      ],
+      [
+        "own_block_height",
+        24.145697377622128
+      ],
+      [
+        "zone_00",
+        22.379755560308695
+      ],
+      [
+        "opp_possession_share",
+        17.74648729711771
+      ],
+      [
+        "primary_position__Center_Attacking_Midfield",
+        8.348197253420949
+      ],
+      [
+        "is_starter",
+        7.931488202884793
+      ],
+      [
+        "position_group__CM",
+        7.866703178733587
+      ],
+      [
+        "position_group__CF",
+        5.940190423280001
+      ],
+      [
+        "primary_position__Right_Wing",
+        5.5537357702851295
+      ],
+      [
+        "competition_name__Serie_A",
+        4.5721560176461935
+      ],
+      [
+        "primary_position__Center_Forward",
+        3.837175713852048
+      ],
+      [
+        "competition_name__UEFA_Euro",
+        3.5589564479887486
+      ],
+      [
+        "is_home",
+        3.489323887974024
+      ],
+      [
+        "primary_position__Right_Back",
+        2.5074646715074778
+      ],
+      [
+        "competition_name__La_Liga",
+        2.409577025100589
+      ],
+      [
+        "position_group__FB",
+        2.148537330329418
+      ],
+      [
+        "competition_name__FIFA_World_Cup",
+        2.04279369302094
+      ],
+      [
+        "primary_position__Left_Back",
+        1.8233243133872747
+      ],
+      [
+        "competition_name__Ligue_1",
+        1.7218963094055653
+      ],
+      [
+        "primary_position__Right_Wing_Back",
+        1.6372234895825386
+      ],
+      [
+        "primary_position__Left_Wing",
+        1.5369181968271732
+      ],
+      [
+        "competition_name__Premier_League",
+        1.0511364042758942
+      ],
+      [
+        "competition_name__Indian_Super_league",
+        0.8472613990306854
+      ],
+      [
+        "primary_position__Left_Center_Midfield",
+        0.8156576976180077
+      ],
+      [
+        "primary_position__Right_Attacking_Midfield",
+        0.7091963980346918
+      ],
+      [
+        "primary_position__Left_Defensive_Midfield",
+        0.5734136998653412
+      ],
+      [
+        "primary_position__Left_Center_Forward",
+        0.4725787043571472
+      ],
+      [
+        "primary_position__Right_Center_Forward",
+        0.36477330327033997
+      ],
+      [
+        "position_group__GK",
+        0.32734140008687973
+      ],
+      [
+        "primary_position__Right_Center_Midfield",
+        0.32033660262823105
+      ],
+      [
+        "primary_position__Right_Defensive_Midfield",
+        0.28778789937496185
+      ],
+      [
+        "primary_position__Left_Wing_Back",
+        0.2861344963312149
+      ],
+      [
+        "primary_position__Center_Defensive_Midfield",
+        0.15505019947886467
+      ],
+      [
+        "primary_position__Right_Midfield",
+        0.1412954032421112
+      ],
+      [
+        "primary_position__Goalkeeper",
+        0.1000330001115799
+      ],
+      [
+        "primary_position__Right_Center_Back",
+        0.07039249688386917
+      ],
+      [
+        "competition_name__Copa_America",
+        0.05588899925351143
+      ],
+      [
+        "primary_position__Left_Midfield",
+        0.026903299614787102
+      ],
+      [
+        "primary_position__Center_Back",
+        0.0
+      ],
+      [
+        "primary_position__Center_Midfield",
+        0.0
+      ],
+      [
+        "primary_position__Left_Attacking_Midfield",
+        0.0
+      ],
+      [
+        "primary_position__Left_Center_Back",
+        0.0
+      ],
+      [
+        "primary_position__Secondary_Striker",
+        0.0
+      ],
+      [
+        "competition_name__African_Cup_of_Nations",
+        0.0
+      ]
+    ]
+  },
+  "cross_era": {
+    "feature_set": "cross_era",
+    "n_rows": 55144,
+    "n_players": 4350,
+    "n_features": 18,
+    "params": {
+      "objective": "regression",
+      "learning_rate": 0.05,
+      "num_leaves": 63,
+      "min_child_samples": 100,
+      "subsample": 0.8,
+      "subsample_freq": 1,
+      "colsample_bytree": 0.8,
+      "n_estimators": 3000,
+      "n_jobs": -1,
+      "verbosity": -1,
+      "random_state": 42
+    },
+    "final_n_estimators": 92,
+    "best_iterations": [
+      86,
+      79,
+      64,
+      91,
+      141
+    ],
+    "folds": [
+      {
+        "n": 11029,
+        "target_mean": 0.1240108599214881,
+        "r2": 0.36087633010235753,
+        "mae": 0.06358790947460809,
+        "rmse": 0.09428539349773059,
+        "residual_mean": 0.0016112719406644143,
+        "residual_std": 0.09427162473276422,
+        "fold": 1,
+        "best_iteration": 86,
+        "seconds": 1.9
+      },
+      {
+        "n": 11029,
+        "target_mean": 0.12434445282804596,
+        "r2": 0.35367785658079565,
+        "mae": 0.06455078434045206,
+        "rmse": 0.09672060423651184,
+        "residual_mean": -0.0009173373849085546,
+        "residual_std": 0.09671625393902619,
+        "fold": 2,
+        "best_iteration": 79,
+        "seconds": 1.8
+      },
+      {
+        "n": 11029,
+        "target_mean": 0.12235884015155049,
+        "r2": 0.36092877886296026,
+        "mae": 0.06385896500787469,
+        "rmse": 0.09309004280593822,
+        "residual_mean": -0.001274408103698308,
+        "residual_std": 0.09308131903661784,
+        "fold": 3,
+        "best_iteration": 64,
+        "seconds": 1.7
+      },
+      {
+        "n": 11029,
+        "target_mean": 0.11891082572962784,
+        "r2": 0.40444975158501273,
+        "mae": 0.060848290847197783,
+        "rmse": 0.09166832720367583,
+        "residual_mean": 0.001004399065960221,
+        "residual_std": 0.09166282449737446,
+        "fold": 4,
+        "best_iteration": 91,
+        "seconds": 1.9
+      },
+      {
+        "n": 11028,
+        "target_mean": 0.12110869080070796,
+        "r2": 0.3557891742608448,
+        "mae": 0.06409038774381108,
+        "rmse": 0.09863737208932079,
+        "residual_mean": -0.00036108110946590376,
+        "residual_std": 0.0986367111836131,
+        "fold": 5,
+        "best_iteration": 141,
+        "seconds": 2.4
+      }
+    ],
+    "out_of_fold": {
+      "n": 55144,
+      "target_mean": 0.12214675271050948,
+      "r2": 0.36715987582028997,
+      "mae": 0.06338725473216744,
+      "rmse": 0.09491334449023728,
+      "residual_mean": 1.2575657606050074e-05,
+      "residual_std": 0.09491334365712382
+    },
+    "feature_importance_gain": [
+      [
+        "minutes",
+        959.4594053477049
+      ],
+      [
+        "coarse_role__MD",
+        352.9566685296595
+      ],
+      [
+        "state_leading",
+        253.93057478033006
+      ],
+      [
+        "own_field_tilt",
+        204.4466983731836
+      ],
+      [
+        "opp_field_tilt",
+        144.20862890034914
+      ],
+      [
+        "coarse_role__GK",
+        141.66301672160625
+      ],
+      [
+        "own_possession_share",
+        135.63751426711679
+      ],
+      [
+        "state_level",
+        93.63164501078427
+      ],
+      [
+        "opp_possession_share",
+        91.32963342964649
+      ],
+      [
+        "opp_ppda",
+        90.62528068758547
+      ],
+      [
+        "coarse_role__DF",
+        89.90071989968419
+      ],
+      [
+        "opp_block_height",
+        87.2764800414443
+      ],
+      [
+        "own_block_height",
+        44.912111431360245
+      ],
+      [
+        "coarse_role__FW",
+        39.80416998267174
+      ],
+      [
+        "state_trailing",
+        39.67184691131115
+      ],
+      [
+        "own_ppda",
+        36.54640418291092
+      ],
+      [
+        "is_starter",
+        36.44185123965144
+      ],
+      [
+        "is_home",
+        5.75591279193759
+      ]
+    ]
+  }
+}

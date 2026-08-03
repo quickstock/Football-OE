@@ -1,0 +1,70 @@
+{
+  "definition": "Successful passes, crosses and dribbles gaining more than 5m toward goal, bucketed by the third and channel they started in. Value is summed xT gain.",
+  "n_actions": 342377,
+  "total_value": 1479.8,
+  "cells": [
+    {
+      "third": "defensive",
+      "channel": "right",
+      "value": 50.374,
+      "actions": 26335,
+      "share": 3.4
+    },
+    {
+      "third": "defensive",
+      "channel": "centre",
+      "value": 81.633,
+      "actions": 47372,
+      "share": 5.52
+    },
+    {
+      "third": "defensive",
+      "channel": "left",
+      "value": 54.382,
+      "actions": 29083,
+      "share": 3.67
+    },
+    {
+      "third": "middle",
+      "channel": "right",
+      "value": 235.214,
+      "actions": 60470,
+      "share": 15.9
+    },
+    {
+      "third": "middle",
+      "channel": "centre",
+      "value": 201.477,
+      "actions": 56148,
+      "share": 13.62
+    },
+    {
+      "third": "middle",
+      "channel": "left",
+      "value": 249.21,
+      "actions": 63336,
+      "share": 16.84
+    },
+    {
+      "third": "attacking",
+      "channel": "right",
+      "value": 235.775,
+      "actions": 23911,
+      "share": 15.93
+    },
+    {
+      "third": "attacking",
+      "channel": "centre",
+      "value": 136.467,
+      "actions": 11888,
+      "share": 9.22
+    },
+    {
+      "third": "attacking",
+      "channel": "left",
+      "value": 235.263,
+      "actions": 23834,
+      "share": 15.9
+    }
+  ]
+}

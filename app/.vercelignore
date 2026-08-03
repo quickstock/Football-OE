@@ -1,0 +1,5 @@
+# Vercel builds from source; never upload build output or dependencies.
+# Uploading these hit the free-tier 5,000-file limit on the first attempt.
+node_modules
+.next
+out

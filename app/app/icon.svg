@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Football OE">
+  <!--
+    The mark is the metric itself: a baseline (expectation) with one bar over it
+    and one under. Two blocks and a rule is about all that survives 16px, and it
+    is the only shape here that means something -- the palette does the naming,
+    since PAOE is always the blue and DAOE always the orange sitewide.
+  -->
+  <rect width="32" height="32" rx="7" fill="#1d1e21" />
+  <rect x="6" y="8" width="7" height="8" rx="1.5" fill="#4d8ff0" />
+  <rect x="19" y="16" width="7" height="8" rx="1.5" fill="#e0733f" />
+  <rect x="4" y="15.25" width="24" height="1.5" rx="0.75" fill="#f7f7f7" />
+</svg>

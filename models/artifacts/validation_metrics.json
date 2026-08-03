@@ -1,0 +1,233 @@
+{
+  "grain": [
+    "player_id",
+    "competition_name",
+    "season_name"
+  ],
+  "published_cohort": [
+    "La Liga 2015/2016",
+    "Premier League 2015/2016"
+  ],
+  "minutes_threshold": {
+    "paoe": 900,
+    "daoe": 900
+  },
+  "reliability": {
+    "published_cohort": {
+      "paoe_primary": {
+        "n": 679,
+        "pearson": 0.6955668417164336,
+        "spearman": 0.6505151189204812
+      },
+      "paoe_opportunity": {
+        "n": 679,
+        "pearson": 0.49047299915722814,
+        "spearman": 0.4501319038700235
+      },
+      "paoe_raw_ceiling": {
+        "n": 679,
+        "pearson": 0.8652375056521435,
+        "spearman": 0.8595612097589698
+      },
+      "daoe_primary": {
+        "n": 679,
+        "pearson": 0.8201336981760039,
+        "spearman": 0.8106636669812529
+      },
+      "daoe_raw_ceiling": {
+        "n": 679,
+        "pearson": 0.9391672957904506,
+        "spearman": 0.892940219385559
+      }
+    },
+    "all_qualifying": {
+      "paoe_primary": {
+        "n": 1504,
+        "pearson": 0.6917946544829289,
+        "spearman": 0.6313844002106763
+      },
+      "paoe_opportunity": {
+        "n": 1504,
+        "pearson": 0.486179849906339,
+        "spearman": 0.44549672832182524
+      },
+      "paoe_raw_ceiling": {
+        "n": 1504,
+        "pearson": 0.856572874200551,
+        "spearman": 0.8472928180537207
+      },
+      "daoe_primary": {
+        "n": 1504,
+        "pearson": 0.8074318117879555,
+        "spearman": 0.7882301347682806
+      },
+      "daoe_raw_ceiling": {
+        "n": 1504,
+        "pearson": 0.9382302315458111,
+        "spearman": 0.8991375893741306
+      }
+    },
+    "superseded_player_grain_whole_corpus": {
+      "note": "grouped by player_id over all 1,946 StatsBomb games; for the ~750 players appearing in more than one competition the halves mix Big-5 2015/16 with tournaments 2018-2024 and the ISL 2021/22",
+      "paoe_primary": {
+        "n": 1498,
+        "pearson": 0.6941795182127927,
+        "spearman": 0.6328388064723267
+      },
+      "daoe_primary": {
+        "n": 1498,
+        "pearson": 0.8083241914948672,
+        "spearman": 0.7889350686613052
+      }
+    }
+  },
+  "cross_era": {
+    "n_statsbomb_qualifying": 1365,
+    "n_wyscout_qualifying": 1654,
+    "n_matched": 712,
+    "pearson": 0.5445917703247976,
+    "spearman": 0.4735603876481294,
+    "excluding_wingers": {
+      "n_matched": 586,
+      "pearson": 0.550913017413207
+    }
+  },
+  "calibration_by_regime": {
+    "by_regime": {
+      "fitted_big5_club": {
+        "n_actions": 3043560,
+        "n_games": 1517,
+        "scores": {
+          "predicted": 0.01081100758165121,
+          "observed": 0.010816938059377834,
+          "ratio_predicted_over_observed": 0.9994517415470008
+        },
+        "concedes": {
+          "predicted": 0.0023017791099846363,
+          "observed": 0.00231143792138154,
+          "ratio_predicted_over_observed": 0.9958212975102828
+        }
+      },
+      "heldout_isl": {
+        "n_actions": 199259,
+        "n_games": 115,
+        "scores": {
+          "predicted": 0.011093736626207829,
+          "observed": 0.013735891477925715,
+          "ratio_predicted_over_observed": 0.8076459139209154
+        },
+        "concedes": {
+          "predicted": 0.002610347233712673,
+          "observed": 0.004009856518400675,
+          "ratio_predicted_over_observed": 0.6509827026812935
+        }
+      },
+      "heldout_tournament": {
+        "n_actions": 639776,
+        "n_games": 314,
+        "scores": {
+          "predicted": 0.010523788630962372,
+          "observed": 0.010202008202871005,
+          "ratio_predicted_over_observed": 1.0315408909395714
+        },
+        "concedes": {
+          "predicted": 0.0022332079242914915,
+          "observed": 0.0021273070574701143,
+          "ratio_predicted_over_observed": 1.0497816553795103
+        }
+      }
+    },
+    "by_competition": {
+      "African Cup of Nations": {
+        "n_games": 52,
+        "scores": {
+          "predicted": 0.010257578454911709,
+          "observed": 0.01043470730862487,
+          "ratio_predicted_over_observed": 0.9830250290234059
+        }
+      },
+      "Copa America": {
+        "n_games": 32,
+        "scores": {
+          "predicted": 0.010393515229225159,
+          "observed": 0.009952836731862948,
+          "ratio_predicted_over_observed": 1.0442766729962951
+        }
+      },
+      "FIFA World Cup": {
+        "n_games": 128,
+        "scores": {
+          "predicted": 0.010577162727713585,
+          "observed": 0.010491864596970263,
+          "ratio_predicted_over_observed": 1.008129930571917
+        }
+      },
+      "Indian Super league": {
+        "n_games": 115,
+        "scores": {
+          "predicted": 0.011093736626207829,
+          "observed": 0.013735891477925715,
+          "ratio_predicted_over_observed": 0.8076459139209154
+        }
+      },
+      "La Liga": {
+        "n_games": 380,
+        "scores": {
+          "predicted": 0.011114460416138172,
+          "observed": 0.01130184468711624,
+          "ratio_predicted_over_observed": 0.9834200277772636
+        }
+      },
+      "Ligue 1": {
+        "n_games": 377,
+        "scores": {
+          "predicted": 0.010099033825099468,
+          "observed": 0.010073478828985825,
+          "ratio_predicted_over_observed": 1.0025368590680024
+        }
+      },
+      "Premier League": {
+        "n_games": 380,
+        "scores": {
+          "predicted": 0.01132325828075409,
+          "observed": 0.011270591771993344,
+          "ratio_predicted_over_observed": 1.0046729142378856
+        }
+      },
+      "Serie A": {
+        "n_games": 380,
+        "scores": {
+          "predicted": 0.01071533840149641,
+          "observed": 0.010630854157231095,
+          "ratio_predicted_over_observed": 1.007947079605814
+        }
+      },
+      "UEFA Euro": {
+        "n_games": 102,
+        "scores": {
+          "predicted": 0.010604003444314003,
+          "observed": 0.009821468723299006,
+          "ratio_predicted_over_observed": 1.0796759367729418
+        }
+      }
+    }
+  },
+  "kante_ground_truth": {
+    "player_id": 3961,
+    "cohort": "Premier League 2015/2016 central midfielders, >= 900 min",
+    "cohort_size": 85,
+    "daoe_per90": {
+      "rank": 4,
+      "value": 10.575017887477097,
+      "percentile_competition": 99.70238095238095
+    },
+    "raw_all_eight_per90": {
+      "rank": 1,
+      "value": 51.70566502463055
+    },
+    "raw_pressures_per90": {
+      "rank": 4,
+      "value": 25.104679802955665
+    }
+  }
+}

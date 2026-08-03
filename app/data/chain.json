@@ -1,0 +1,179 @@
+{
+  "game_id": 3754125,
+  "competition_name": "Premier League",
+  "team_name": "Chelsea",
+  "period_id": 2,
+  "minute": 63,
+  "n_actions": 12,
+  "total_xt": 0.26789,
+  "steps": [
+    {
+      "player": "John Terry",
+      "type": "interception",
+      "result": "fail",
+      "start": [
+        22.79,
+        43.73
+      ],
+      "end": [
+        22.79,
+        43.73
+      ],
+      "xt": null
+    },
+    {
+      "player": "John Terry",
+      "type": "dribble",
+      "result": "success",
+      "start": [
+        22.79,
+        43.73
+      ],
+      "end": [
+        10.54,
+        57.5
+      ],
+      "xt": -0.00221
+    },
+    {
+      "player": "John Terry",
+      "type": "dribble",
+      "result": "success",
+      "start": [
+        10.54,
+        57.5
+      ],
+      "end": [
+        10.89,
+        65.92
+      ],
+      "xt": -0.00054
+    },
+    {
+      "player": "John Terry",
+      "type": "pass",
+      "result": "success",
+      "start": [
+        10.89,
+        65.92
+      ],
+      "end": [
+        20.08,
+        53.08
+      ],
+      "xt": 0.00246
+    },
+    {
+      "player": "C\u00e9sar Azpilicueta",
+      "type": "dribble",
+      "result": "success",
+      "start": [
+        20.08,
+        53.08
+      ],
+      "end": [
+        19.82,
+        51.38
+      ],
+      "xt": 0.0
+    },
+    {
+      "player": "C\u00e9sar Azpilicueta",
+      "type": "pass",
+      "result": "success",
+      "start": [
+        19.82,
+        51.38
+      ],
+      "end": [
+        27.96,
+        45.01
+      ],
+      "xt": 0.00094
+    },
+    {
+      "player": "Cesc F\u00e0bregas",
+      "type": "dribble",
+      "result": "success",
+      "start": [
+        27.96,
+        45.01
+      ],
+      "end": [
+        33.47,
+        44.67
+      ],
+      "xt": 0.00075
+    },
+    {
+      "player": "Cesc F\u00e0bregas",
+      "type": "pass",
+      "result": "success",
+      "start": [
+        33.47,
+        44.67
+      ],
+      "end": [
+        88.42,
+        38.38
+      ],
+      "xt": 0.05805
+    },
+    {
+      "player": "Diego Costa",
+      "type": "dribble",
+      "result": "success",
+      "start": [
+        88.42,
+        38.38
+      ],
+      "end": [
+        89.82,
+        38.89
+      ],
+      "xt": 0.0
+    },
+    {
+      "player": "Diego Costa",
+      "type": "take_on",
+      "result": "success",
+      "start": [
+        89.82,
+        38.89
+      ],
+      "end": [
+        89.82,
+        38.89
+      ],
+      "xt": null
+    },
+    {
+      "player": "Diego Costa",
+      "type": "dribble",
+      "result": "success",
+      "start": [
+        89.82,
+        38.89
+      ],
+      "end": [
+        99.88,
+        35.49
+      ],
+      "xt": 0.20844
+    },
+    {
+      "player": "Diego Costa",
+      "type": "shot",
+      "result": "success",
+      "start": [
+        99.88,
+        35.49
+      ],
+      "end": [
+        104.96,
+        32.94
+      ],
+      "xt": null
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+@import 'tailwindcss';
+
+/*
+ * Football OE — design system ported from Basket OE (overexpected.com).
+ *
+ * Values were read out of Basket OE's `site/src/index.css` @theme block, not
+ * eyeballed from screenshots, and converted OKLCH -> sRGB for the palette
+ * validator. Basket OE is read-only reference; nothing here writes back to it.
+ *
+ * THEME LOCK: light. One theme, no prefers-color-scheme branch, no toggle.
+ *
+ * SERIES HUES — the one hard requirement that survives the port. Basket OE uses
+ * its two poles as a DIVERGING encoding (above/below the league rate). Here they
+ * are CATEGORICAL metric identity: PAOE is always the blue, DAOE always the
+ * orange, on every chart, never sign and never competition. Same hues, different
+ * job, and the job is stated because it changes what the colours may be used for.
+ *
+ *   --paoe  #005fc6   oklch(0.5   0.18  256)   (Basket OE's `warm`)
+ *   --daoe  #d0440b   oklch(0.58  0.185  38)   (Basket OE's `cool`)
+ *
+ * Re-validated with dataviz/scripts/validate_palette.js against BOTH surfaces
+ * used here (paper #f7f7f7, wash #f0f0f1): 5/5 PASS on each — lightness band,
+ * chroma floor, CVD separation (protan dE 26.6, tritan 32.7), normal-vision
+ * floor (dE 35.1), contrast. Do not change either hue without re-running it.
+ */
+@theme {
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --font-serif: var(--font-source-serif), Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  /* Ink-on-paper neutrals. All vivid colour belongs to the metric encoding. */
+  --color-paper: oklch(0.977 0 0);
+  --color-ink: oklch(0.235 0.006 270);
+  --color-ink-soft: oklch(0.45 0.008 270);
+  --color-ink-faint: oklch(0.58 0.006 270);
+  --color-line: oklch(0.885 0.003 270);
+  --color-line-soft: oklch(0.93 0.002 270);
+  --color-wash: oklch(0.955 0.001 270);
+
+  /* Metric identity. */
+  --color-paoe: oklch(0.5 0.18 256);
+  --color-daoe: oklch(0.58 0.185 38);
+
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/*
+ * `overflow-x: clip`, NOT `hidden`. `hidden` on html/body makes them a scroll
+ * container and silently disables `position: sticky` for every descendant —
+ * the sticky control bar below just stops pinning, with no error anywhere.
+ * `clip` contains the same overflow without establishing a scrollport.
+ * Load-bearing; do not swap back.
+ */
+html {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  -webkit-font-smoothing: antialiased;
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Condensed display cut, for the few headlines that carry a page. */
+.display-xl {
+  font-variation-settings: 'wdth' 78;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.88;
+}
+
+/* Every figure is mono and tabular so columns of numbers line up. */
+.tnum {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+
+/* Small mono caps: section markers, axis ends, control labels. */
+.label {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.625rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-ink-faint);
+}
+
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+summary:focus-visible,
+[role='slider']:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
