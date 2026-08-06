@@ -1,0 +1,970 @@
+{
+  "description": "Raw progression and raw defensive volume trade off within position groups; conditioned on role, league, team context and game state (PAOE x DAOE) the trade-off nearly vanishes. Computed over the published cohort exactly as shipped in rankings.json.",
+  "population": {
+    "n": 679,
+    "source": "app/data/rankings.json",
+    "grain": "player-season, PL + La Liga 2015/16, >=900 minutes"
+  },
+  "within_group_correlations": {
+    "CM": {
+      "n": 165,
+      "raw": {
+        "pearson": -0.2898,
+        "spearman": -0.2428
+      },
+      "adjusted": {
+        "pearson": -0.0942,
+        "spearman": -0.0876
+      }
+    },
+    "W": {
+      "n": 132,
+      "raw": {
+        "pearson": -0.299,
+        "spearman": -0.2233
+      },
+      "adjusted": {
+        "pearson": -0.1654,
+        "spearman": -0.1591
+      }
+    },
+    "CF": {
+      "n": 82,
+      "raw": {
+        "pearson": -0.1298,
+        "spearman": -0.1101
+      },
+      "adjusted": {
+        "pearson": -0.0483,
+        "spearman": -0.0771
+      }
+    },
+    "FB": {
+      "n": 126,
+      "raw": {
+        "pearson": 0.0071,
+        "spearman": 0.036
+      },
+      "adjusted": {
+        "pearson": 0.0676,
+        "spearman": 0.0414
+      }
+    },
+    "CB": {
+      "n": 124,
+      "raw": {
+        "pearson": 0.179,
+        "spearman": 0.1541
+      },
+      "adjusted": {
+        "pearson": 0.2712,
+        "spearman": 0.2494
+      }
+    },
+    "GK": {
+      "n": 50,
+      "raw": {
+        "pearson": 0.5963,
+        "spearman": 0.6253
+      },
+      "adjusted": {
+        "pearson": 0.5764,
+        "spearman": 0.6075
+      }
+    }
+  },
+  "joint_tail_vs_independence": {
+    "p90": {
+      "observed": 7,
+      "ci_clean": 7,
+      "expected_under_independence": 6.8
+    },
+    "p80": {
+      "observed": 31,
+      "ci_clean": 28,
+      "expected_under_independence": 27.2
+    },
+    "p75": {
+      "observed": 44,
+      "ci_clean": 33,
+      "expected_under_independence": 42.4
+    }
+  },
+  "both_elite_p90": [
+    {
+      "player_id": 3311,
+      "player_name": "Daley Blind",
+      "team_name": "Manchester United",
+      "position_group": "CB",
+      "competition_name": "Premier League",
+      "paoe_per90": 0.047866,
+      "paoe_ci": [
+        0.032636,
+        0.062223
+      ],
+      "paoe_percentile": 98.601399,
+      "daoe_per90": 6.634654,
+      "daoe_ci": [
+        4.366757,
+        9.047824
+      ],
+      "daoe_percentile_competition": 96.428571
+    },
+    {
+      "player_id": 3517,
+      "player_name": "Aaron Ramsey",
+      "team_name": "Arsenal",
+      "position_group": "CM",
+      "competition_name": "Premier League",
+      "paoe_per90": 0.074112,
+      "paoe_ci": [
+        0.029799,
+        0.119434
+      ],
+      "paoe_percentile": 94.329897,
+      "daoe_per90": 8.561252,
+      "daoe_ci": [
+        6.312692,
+        11.00915
+      ],
+      "daoe_percentile_competition": 97.916667
+    },
+    {
+      "player_id": 3478,
+      "player_name": "Cesc F\u00e0bregas",
+      "team_name": "Chelsea",
+      "position_group": "CM",
+      "competition_name": "Premier League",
+      "paoe_per90": 0.208052,
+      "paoe_ci": [
+        0.162865,
+        0.253588
+      ],
+      "paoe_percentile": 100.0,
+      "daoe_per90": 4.409318,
+      "daoe_ci": [
+        2.086539,
+        6.803416
+      ],
+      "daoe_percentile_competition": 91.666667
+    },
+    {
+      "player_id": 4324,
+      "player_name": "Dani Alves",
+      "team_name": "Barcelona",
+      "position_group": "FB",
+      "competition_name": "La Liga",
+      "paoe_per90": 0.065672,
+      "paoe_ci": [
+        0.02517,
+        0.108521
+      ],
+      "paoe_percentile": 95.340502,
+      "daoe_per90": 7.121827,
+      "daoe_ci": [
+        4.793956,
+        9.66508
+      ],
+      "daoe_percentile_competition": 94.169096
+    },
+    {
+      "player_id": 6320,
+      "player_name": "Filipe Lu\u00eds",
+      "team_name": "Atl\u00e9tico Madrid",
+      "position_group": "FB",
+      "competition_name": "La Liga",
+      "paoe_per90": 0.061673,
+      "paoe_ci": [
+        0.03584,
+        0.088974
+      ],
+      "paoe_percentile": 96.774194,
+      "daoe_per90": 4.324236,
+      "daoe_ci": [
+        2.08315,
+        6.384289
+      ],
+      "daoe_percentile_competition": 90.379009
+    },
+    {
+      "player_id": 6595,
+      "player_name": "Daniel Parejo Mu\u00f1oz",
+      "team_name": "Valencia",
+      "position_group": "CM",
+      "competition_name": "La Liga",
+      "paoe_per90": 0.053343,
+      "paoe_ci": [
+        0.025335,
+        0.081716
+      ],
+      "paoe_percentile": 90.979381,
+      "daoe_per90": 5.429569,
+      "daoe_ci": [
+        2.513252,
+        8.624679
+      ],
+      "daoe_percentile_competition": 93.877551
+    },
+    {
+      "player_id": 6697,
+      "player_name": "Daniel Ceballos Fern\u00e1ndez",
+      "team_name": "Real Betis",
+      "position_group": "CM",
+      "competition_name": "La Liga",
+      "paoe_per90": 0.066598,
+      "paoe_ci": [
+        0.026188,
+        0.115323
+      ],
+      "paoe_percentile": 90.206186,
+      "daoe_per90": 6.048655,
+      "daoe_ci": [
+        3.637475,
+        8.869559
+      ],
+      "daoe_percentile_competition": 91.54519
+    }
+  ],
+  "specialists": [
+    {
+      "player_id": 3237,
+      "player_name": "Sergio Ag\u00fcero",
+      "team_name": "Manchester City",
+      "position_group": "CF",
+      "competition_name": "Premier League",
+      "paoe_per90": 0.112954,
+      "paoe_ci": [
+        0.066759,
+        0.166018
+      ],
+      "paoe_percentile": 98.941799,
+      "daoe_per90": -6.738762,
+      "daoe_ci": [
+        -8.560326,
+        -4.905187
+      ],
+      "daoe_percentile_competition": 6.25,
+      "pole": "progression"
+    },
+    {
+      "player_id": 3496,
+      "player_name": "Mesut \u00d6zil",
+      "team_name": "Arsenal",
+      "position_group": "CM",
+      "competition_name": "Premier League",
+      "paoe_per90": 0.105189,
+      "paoe_ci": [
+        0.066437,
+        0.143887
+      ],
+      "paoe_percentile": 99.226804,
+      "daoe_per90": -5.983827,
+      "daoe_ci": [
+        -7.894524,
+        -4.16237
+      ],
+      "daoe_percentile_competition": 4.166667,
+      "pole": "progression"
+    },
+    {
+      "player_id": 3621,
+      "player_name": "Eden Hazard",
+      "team_name": "Chelsea",
+      "position_group": "W",
+      "competition_name": "Premier League",
+      "paoe_per90": 0.149293,
+      "paoe_ci": [
+        0.11607,
+        0.186798
+      ],
+      "paoe_percentile": 98.0,
+      "daoe_per90": -8.206618,
+      "daoe_ci": [
+        -9.927406,
+        -6.094857
+      ],
+      "daoe_percentile_competition": 3.869048,
+      "pole": "progression"
+    },
+    {
+      "player_id": 3957,
+      "player_name": "C\u00e9sar Azpilicueta",
+      "team_name": "Chelsea",
+      "position_group": "FB",
+      "competition_name": "Premier League",
+      "paoe_per90": -0.025448,
+      "paoe_ci": [
+        -0.039307,
+        -0.011013
+      ],
+      "paoe_percentile": 6.810036,
+      "daoe_per90": 5.175616,
+      "daoe_ci": [
+        2.962274,
+        7.305784
+      ],
+      "daoe_percentile_competition": 95.238095,
+      "pole": "defence"
+    },
+    {
+      "player_id": 4275,
+      "player_name": "Ross Barkley",
+      "team_name": "Everton",
+      "position_group": "CM",
+      "competition_name": "Premier League",
+      "paoe_per90": 0.101997,
+      "paoe_ci": [
+        0.060167,
+        0.143174
+      ],
+      "paoe_percentile": 98.969072,
+      "daoe_per90": -6.006339,
+      "daoe_ci": [
+        -7.559624,
+        -4.451294
+      ],
+      "daoe_percentile_competition": 3.571429,
+      "pole": "progression"
+    },
+    {
+      "player_id": 5463,
+      "player_name": "Luka Modri\u0107",
+      "team_name": "Real Madrid",
+      "position_group": "CM",
+      "competition_name": "La Liga",
+      "paoe_per90": 0.097779,
+      "paoe_ci": [
+        0.065408,
+        0.134099
+      ],
+      "paoe_percentile": 97.42268,
+      "daoe_per90": -5.087036,
+      "daoe_ci": [
+        -6.721357,
+        -3.31023
+      ],
+      "daoe_percentile_competition": 5.247813,
+      "pole": "progression"
+    },
+    {
+      "player_id": 5503,
+      "player_name": "Lionel Messi",
+      "team_name": "Barcelona",
+      "position_group": "W",
+      "competition_name": "La Liga",
+      "paoe_per90": 0.335961,
+      "paoe_ci": [
+        0.250606,
+        0.423274
+      ],
+      "paoe_percentile": 100.0,
+      "daoe_per90": -10.873535,
+      "daoe_ci": [
+        -12.412436,
+        -9.317994
+      ],
+      "daoe_percentile_competition": 1.166181,
+      "pole": "progression"
+    },
+    {
+      "player_id": 6381,
+      "player_name": "Sa\u00fal",
+      "team_name": "Atl\u00e9tico Madrid",
+      "position_group": "CM",
+      "competition_name": "La Liga",
+      "paoe_per90": -0.057884,
+      "paoe_ci": [
+        -0.087819,
+        -0.021965
+      ],
+      "paoe_percentile": 4.639175,
+      "daoe_per90": 9.186519,
+      "daoe_ci": [
+        5.754988,
+        12.42198
+      ],
+      "daoe_percentile_competition": 99.125364,
+      "pole": "defence"
+    },
+    {
+      "player_id": 6391,
+      "player_name": "Ra\u00fal Garc\u00eda Escudero",
+      "team_name": "Athletic Club",
+      "position_group": "CM",
+      "competition_name": "La Liga",
+      "paoe_per90": -0.082779,
+      "paoe_ci": [
+        -0.116324,
+        -0.051456
+      ],
+      "paoe_percentile": 0.515464,
+      "daoe_per90": 8.370371,
+      "daoe_ci": [
+        6.020095,
+        10.784765
+      ],
+      "daoe_percentile_competition": 98.542274,
+      "pole": "defence"
+    },
+    {
+      "player_id": 6732,
+      "player_name": "Lucas P\u00e9rez Mart\u00ednez",
+      "team_name": "RC Deportivo La Coru\u00f1a",
+      "position_group": "CF",
+      "competition_name": "La Liga",
+      "paoe_per90": 0.088204,
+      "paoe_ci": [
+        0.058488,
+        0.120808
+      ],
+      "paoe_percentile": 99.470899,
+      "daoe_per90": -3.46047,
+      "daoe_ci": [
+        -5.179571,
+        -1.846771
+      ],
+      "daoe_percentile_competition": 9.037901,
+      "pole": "progression"
+    },
+    {
+      "player_id": 10503,
+      "player_name": "Billy Jones",
+      "team_name": "Sunderland",
+      "position_group": "FB",
+      "competition_name": "Premier League",
+      "paoe_per90": -0.049653,
+      "paoe_ci": [
+        -0.064515,
+        -0.034177
+      ],
+      "paoe_percentile": 3.225806,
+      "daoe_per90": 8.258595,
+      "daoe_ci": [
+        5.728257,
+        10.847291
+      ],
+      "daoe_percentile_competition": 95.535714,
+      "pole": "defence"
+    }
+  ],
+  "robustness_minutes_cutoffs": {
+    "min_900": {
+      "n_total": 679,
+      "CM": {
+        "n": 165,
+        "adjusted_pearson": -0.0942
+      },
+      "W": {
+        "n": 132,
+        "adjusted_pearson": -0.1654
+      },
+      "CF": {
+        "n": 82,
+        "adjusted_pearson": -0.0483
+      },
+      "FB": {
+        "n": 126,
+        "adjusted_pearson": 0.0676
+      },
+      "CB": {
+        "n": 124,
+        "adjusted_pearson": 0.2712
+      },
+      "GK": {
+        "n": 50,
+        "adjusted_pearson": 0.5764
+      }
+    },
+    "min_1350": {
+      "n_total": 534,
+      "CM": {
+        "n": 143,
+        "adjusted_pearson": -0.1387
+      },
+      "W": {
+        "n": 93,
+        "adjusted_pearson": -0.2371
+      },
+      "CF": {
+        "n": 59,
+        "adjusted_pearson": -0.0145
+      },
+      "FB": {
+        "n": 95,
+        "adjusted_pearson": 0.0794
+      },
+      "CB": {
+        "n": 99,
+        "adjusted_pearson": 0.2553
+      },
+      "GK": {
+        "n": 45,
+        "adjusted_pearson": 0.6162
+      }
+    },
+    "min_1800": {
+      "n_total": 422,
+      "CM": {
+        "n": 111,
+        "adjusted_pearson": -0.1025
+      },
+      "W": {
+        "n": 63,
+        "adjusted_pearson": -0.3112
+      },
+      "CF": {
+        "n": 48,
+        "adjusted_pearson": -0.0026
+      },
+      "FB": {
+        "n": 75,
+        "adjusted_pearson": -0.0099
+      },
+      "CB": {
+        "n": 87,
+        "adjusted_pearson": 0.2733
+      },
+      "GK": {
+        "n": 38,
+        "adjusted_pearson": 0.5632
+      }
+    },
+    "min_2250": {
+      "n_total": 293,
+      "CM": {
+        "n": 79,
+        "adjusted_pearson": -0.1805
+      },
+      "W": {
+        "n": 39,
+        "adjusted_pearson": -0.2731
+      },
+      "CF": {
+        "n": 28,
+        "adjusted_pearson": -0.2548
+      },
+      "FB": {
+        "n": 52,
+        "adjusted_pearson": 0.0602
+      },
+      "CB": {
+        "n": 63,
+        "adjusted_pearson": 0.1536
+      },
+      "GK": {
+        "n": 32,
+        "adjusted_pearson": 0.5532
+      }
+    }
+  },
+  "daoe_top5_by_league": {
+    "La Liga": [
+      {
+        "player_id": 23848,
+        "player_name": "Carlos Carmona Bonet",
+        "team_name": "Sporting Gij\u00f3n",
+        "position_group": "W",
+        "competition_name": "La Liga",
+        "paoe_per90": -0.042163,
+        "paoe_ci": [
+          -0.07559,
+          -0.011033
+        ],
+        "paoe_percentile": 20.0,
+        "daoe_per90": 13.806432,
+        "daoe_ci": [
+          8.49404,
+          19.6383
+        ],
+        "daoe_percentile_competition": 96.209913
+      },
+      {
+        "player_id": 6728,
+        "player_name": "Federico Nicol\u00e1s Cartabia",
+        "team_name": "RC Deportivo La Coru\u00f1a",
+        "position_group": "W",
+        "competition_name": "La Liga",
+        "paoe_per90": 0.026269,
+        "paoe_ci": [
+          -0.008834,
+          0.062536
+        ],
+        "paoe_percentile": 62.4,
+        "daoe_per90": 11.61567,
+        "daoe_ci": [
+          7.18211,
+          16.674163
+        ],
+        "daoe_percentile_competition": 95.335277
+      },
+      {
+        "player_id": 7154,
+        "player_name": "Sebasti\u00e1n Carlos Crist\u00f3foro Pepe",
+        "team_name": "Sevilla",
+        "position_group": "CM",
+        "competition_name": "La Liga",
+        "paoe_per90": -0.048871,
+        "paoe_ci": [
+          -0.067675,
+          -0.031189
+        ],
+        "paoe_percentile": 19.845361,
+        "daoe_per90": 11.201094,
+        "daoe_ci": [
+          6.749397,
+          15.612656
+        ],
+        "daoe_percentile_competition": 95.918367
+      },
+      {
+        "player_id": 6377,
+        "player_name": "\u00c1ngel Correa",
+        "team_name": "Atl\u00e9tico Madrid",
+        "position_group": "W",
+        "competition_name": "La Liga",
+        "paoe_per90": 0.189876,
+        "paoe_ci": [
+          0.077003,
+          0.311521
+        ],
+        "paoe_percentile": 89.2,
+        "daoe_per90": 10.708786,
+        "daoe_ci": [
+          5.283216,
+          16.223269
+        ],
+        "daoe_percentile_competition": 89.212828
+      },
+      {
+        "player_id": 5539,
+        "player_name": "Carlos Henrique Casimiro",
+        "team_name": "Real Madrid",
+        "position_group": "CM",
+        "competition_name": "La Liga",
+        "paoe_per90": -0.041986,
+        "paoe_ci": [
+          -0.080615,
+          0.002735
+        ],
+        "paoe_percentile": 21.907216,
+        "daoe_per90": 10.278753,
+        "daoe_ci": [
+          7.930794,
+          12.916565
+        ],
+        "daoe_percentile_competition": 95.626822
+      }
+    ],
+    "Premier League": [
+      {
+        "player_id": 3535,
+        "player_name": "Roberto Firmino",
+        "team_name": "Liverpool",
+        "position_group": "CM",
+        "competition_name": "Premier League",
+        "paoe_per90": 0.019735,
+        "paoe_ci": [
+          -0.028929,
+          0.06783
+        ],
+        "paoe_percentile": 68.556701,
+        "daoe_per90": 14.042109,
+        "daoe_ci": [
+          10.49246,
+          17.905597
+        ],
+        "daoe_percentile_competition": 99.107143
+      },
+      {
+        "player_id": 3450,
+        "player_name": "Jordan Ayew",
+        "team_name": "Aston Villa",
+        "position_group": "CF",
+        "competition_name": "Premier League",
+        "paoe_per90": 0.022206,
+        "paoe_ci": [
+          -0.003279,
+          0.04859
+        ],
+        "paoe_percentile": 81.481481,
+        "daoe_per90": 12.9046,
+        "daoe_ci": [
+          10.005764,
+          16.141166
+        ],
+        "daoe_percentile_competition": 99.404762
+      },
+      {
+        "player_id": 3436,
+        "player_name": "Idrissa Gana Gueye",
+        "team_name": "Aston Villa",
+        "position_group": "CM",
+        "competition_name": "Premier League",
+        "paoe_per90": 0.009758,
+        "paoe_ci": [
+          -0.011409,
+          0.031599
+        ],
+        "paoe_percentile": 64.690722,
+        "daoe_per90": 12.594782,
+        "daoe_ci": [
+          10.006933,
+          15.448587
+        ],
+        "daoe_percentile_competition": 100.0
+      },
+      {
+        "player_id": 3346,
+        "player_name": "Joshua King",
+        "team_name": "AFC Bournemouth",
+        "position_group": "CF",
+        "competition_name": "Premier League",
+        "paoe_per90": 0.050207,
+        "paoe_ci": [
+          0.014638,
+          0.089099
+        ],
+        "paoe_percentile": 88.359788,
+        "daoe_per90": 11.827607,
+        "daoe_ci": [
+          8.393094,
+          15.313022
+        ],
+        "daoe_percentile_competition": 97.619048
+      },
+      {
+        "player_id": 5540,
+        "player_name": "Valon Behrami",
+        "team_name": "Watford",
+        "position_group": "CM",
+        "competition_name": "Premier League",
+        "paoe_per90": -0.058737,
+        "paoe_ci": [
+          -0.083956,
+          -0.02895
+        ],
+        "paoe_percentile": 18.298969,
+        "daoe_per90": 11.300169,
+        "daoe_ci": [
+          8.013125,
+          15.051964
+        ],
+        "daoe_percentile_competition": 93.452381
+      }
+    ]
+  },
+  "context_movers": [
+    {
+      "player_id": 5203,
+      "player_name": "Sergio Busquets",
+      "team_name": "Barcelona",
+      "position_group": "CM",
+      "competition_name": "La Liga",
+      "paoe_per90": -0.063289,
+      "paoe_ci": [
+        -0.091106,
+        -0.034658
+      ],
+      "paoe_percentile": 1.804124,
+      "daoe_per90": 1.001043,
+      "daoe_ci": [
+        -0.481421,
+        2.332595
+      ],
+      "daoe_percentile_competition": 69.970845,
+      "group_n": 165,
+      "paoe_raw_rank_in_group": 39,
+      "paoe_adj_rank_in_group": 154
+    },
+    {
+      "player_id": 6379,
+      "player_name": "Sergi Roberto",
+      "team_name": "Barcelona",
+      "position_group": "CM",
+      "competition_name": "La Liga",
+      "paoe_per90": -0.04955,
+      "paoe_ci": [
+        -0.082589,
+        -0.017052
+      ],
+      "paoe_percentile": 12.113402,
+      "daoe_per90": -1.318429,
+      "daoe_ci": [
+        -4.010823,
+        1.612138
+      ],
+      "daoe_percentile_competition": 36.151603,
+      "group_n": 165,
+      "paoe_raw_rank_in_group": 48,
+      "paoe_adj_rank_in_group": 142
+    },
+    {
+      "player_id": 5207,
+      "player_name": "Cristiano Ronaldo",
+      "team_name": "Real Madrid",
+      "position_group": "W",
+      "competition_name": "La Liga",
+      "paoe_per90": -0.086029,
+      "paoe_ci": [
+        -0.124992,
+        -0.047481
+      ],
+      "paoe_percentile": 1.2,
+      "daoe_per90": -12.385348,
+      "daoe_ci": [
+        -13.697893,
+        -11.078846
+      ],
+      "daoe_percentile_competition": 0.58309,
+      "group_n": 132,
+      "paoe_raw_rank_in_group": 62,
+      "paoe_adj_rank_in_group": 131
+    },
+    {
+      "player_id": 5506,
+      "player_name": "Javier Mascherano",
+      "team_name": "Barcelona",
+      "position_group": "CB",
+      "competition_name": "La Liga",
+      "paoe_per90": 0.051392,
+      "paoe_ci": [
+        0.022422,
+        0.082011
+      ],
+      "paoe_percentile": 97.552448,
+      "daoe_per90": 3.574509,
+      "daoe_ci": [
+        1.95361,
+        5.299067
+      ],
+      "daoe_percentile_competition": 86.880466,
+      "group_n": 124,
+      "paoe_raw_rank_in_group": 1,
+      "paoe_adj_rank_in_group": 1
+    },
+    {
+      "player_id": 10609,
+      "player_name": "J\u00e9r\u00e9my Mathieu",
+      "team_name": "Barcelona",
+      "position_group": "CB",
+      "competition_name": "La Liga",
+      "paoe_per90": -0.061155,
+      "paoe_ci": [
+        -0.07587,
+        -0.046271
+      ],
+      "paoe_percentile": 8.041958,
+      "daoe_per90": -3.577795,
+      "daoe_ci": [
+        -5.787378,
+        -1.533291
+      ],
+      "daoe_percentile_competition": 25.655977,
+      "group_n": 124,
+      "paoe_raw_rank_in_group": 27,
+      "paoe_adj_rank_in_group": 122
+    }
+  ],
+  "team_paoe": {
+    "Barcelona": {
+      "n_players": 13,
+      "weighted_mean_paoe_per90": 0.0477,
+      "ci_below_zero": 4,
+      "ci_above_zero": 5
+    },
+    "Real Madrid": {
+      "n_players": 18,
+      "weighted_mean_paoe_per90": 0.027,
+      "ci_below_zero": 3,
+      "ci_above_zero": 8
+    },
+    "Manchester United": {
+      "n_players": 17,
+      "weighted_mean_paoe_per90": -0.0199,
+      "ci_below_zero": 7,
+      "ci_above_zero": 1
+    },
+    "n_clubs": 40,
+    "barcelona_rank_by_weighted_mean": 1
+  },
+  "discrimination_by_group": {
+    "CM": {
+      "n": 165,
+      "paoe_ci_excl_zero": 94,
+      "paoe_share_pct": 57.0,
+      "daoe_ci_excl_zero": 114,
+      "daoe_share_pct": 69.1
+    },
+    "W": {
+      "n": 132,
+      "paoe_ci_excl_zero": 65,
+      "paoe_share_pct": 49.2,
+      "daoe_ci_excl_zero": 87,
+      "daoe_share_pct": 65.9
+    },
+    "CF": {
+      "n": 82,
+      "paoe_ci_excl_zero": 39,
+      "paoe_share_pct": 47.6,
+      "daoe_ci_excl_zero": 56,
+      "daoe_share_pct": 68.3
+    },
+    "FB": {
+      "n": 126,
+      "paoe_ci_excl_zero": 62,
+      "paoe_share_pct": 49.2,
+      "daoe_ci_excl_zero": 67,
+      "daoe_share_pct": 53.2
+    },
+    "CB": {
+      "n": 124,
+      "paoe_ci_excl_zero": 64,
+      "paoe_share_pct": 51.6,
+      "daoe_ci_excl_zero": 69,
+      "daoe_share_pct": 55.6
+    },
+    "GK": {
+      "n": 50,
+      "paoe_ci_excl_zero": 18,
+      "paoe_share_pct": 36.0,
+      "daoe_ci_excl_zero": 18,
+      "daoe_share_pct": 36.0
+    }
+  },
+  "league_summary": {
+    "La Liga": {
+      "n": 343,
+      "raw_progression_per90_mean": 0.155,
+      "raw_defensive_per90_mean": 29.08,
+      "paoe_per90_mean": 0.0011,
+      "daoe_per90_mean": -0.032
+    },
+    "Premier League": {
+      "n": 336,
+      "raw_progression_per90_mean": 0.1546,
+      "raw_defensive_per90_mean": 28.53,
+      "paoe_per90_mean": -0.0006,
+      "daoe_per90_mean": 0.02
+    }
+  },
+  "disattenuation": {
+    "raw_reliabilities": {
+      "progression": 0.8652375056521435,
+      "defensive": 0.9391672957904506
+    },
+    "adjusted_reliabilities": {
+      "paoe": 0.6955668417164336,
+      "daoe": 0.8201336981760039
+    },
+    "by_group": {
+      "CM": {
+        "raw_disattenuated": -0.32,
+        "adjusted_disattenuated": -0.12
+      },
+      "W": {
+        "raw_disattenuated": -0.33,
+        "adjusted_disattenuated": -0.22
+      }
+    }
+  }
+}

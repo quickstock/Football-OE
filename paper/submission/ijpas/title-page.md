@@ -1,4 +1,4 @@
-# What to leave out of an expectation: progressive and defensive action metrics in football
+# The one percent player: progression and defensive work in player evaluation
 
 **Author.** Kevin Krajnc, independent researcher.
 
@@ -6,6 +6,6 @@
 
 **Code and data.** https://github.com/quickstock/Football-OE
 
-**Keywords.** football analytics; expected threat; VAEP; bad controls; measurement reliability; model calibration; residual metrics
+**Keywords.** football analytics; player evaluation; expected threat; VAEP; ball progression; defensive metrics; measurement reliability
 
 Submitted separately from the manuscript because the journal operates double-anonymised peer review.

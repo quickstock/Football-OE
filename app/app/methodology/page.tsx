@@ -4,7 +4,7 @@ import { meta, rankings, xtGrid } from '@/lib/data'
 import { formatOrdinal } from '@/lib/format'
 
 export const metadata: Metadata = {
-  title: 'Methodology — Football OE',
+  title: 'Methodology — Half-Spaces',
   description: 'How PAOE and DAOE are built, what they condition on, and what they do not mean.',
 }
 
@@ -32,8 +32,10 @@ function P({ children }: { children: React.ReactNode }) {
 /** A disclosed limitation. Deliberately not a card — it reads as body text,
     because boxing a limitation is a way of letting the reader skip it. */
 function Limit({ title, children }: { title: string; children: React.ReactNode }) {
+  // border-TOP, not a left stripe: the side-stripe callout is the one pattern
+  // the design system bans outright.
   return (
-    <div className="mt-6 border-l-2 border-line pl-4">
+    <div className="mt-6 border-t border-line pt-3">
       <p className="font-display text-[15px] font-semibold text-ink">{title}</p>
       <p className="mt-1.5 font-serif text-[15px] leading-relaxed text-ink-soft">{children}</p>
     </div>
@@ -54,7 +56,9 @@ export default function MethodologyPage() {
       <P>
         Two metrics, built the same way: measure what a player actually did, subtract what a
         comparable player in the same circumstances was expected to do, and publish the difference
-        with its uncertainty. {meta.corpus.description}
+        with its uncertainty.{' '}
+        {/* exported description is ledger-frozen; rebrand at display, as in the footer */}
+        {meta.corpus.description.replace(/^Football OE:/, 'Half-Spaces:')}
       </P>
 
       <H2>Why not a percentile</H2>
@@ -105,18 +109,87 @@ export default function MethodologyPage() {
         is therefore built from the raw StatsBomb JSON rather than from SPADL.
       </P>
 
+      <span id="bad-control" className="block scroll-mt-20" />
       <H2>The decision that matters most</H2>
+      {/*
+        Merged with the figures block that used to sit on the landing page's gap
+        chapter (judged too heavy for the front door). Every figure is read from
+        meta.model_selection — the additive export of the same artifacts the
+        paper's ledger cites — never typed into copy.
+      */}
       <P>
         The expectation models deliberately exclude touch volume and the pitch zones a player
-        operates in, even though including them fits better. Four feature sets were prototyped end to
-        end. Conditioning on more produced a model with a higher R² and a <em>worse</em> metric:
-        split-half stability fell and known elite progressors dropped out of the top decile.
+        operates in, even though including them fits better. Adding both raises out-of-fold R² from{' '}
+        <span className="tnum">{meta.model_selection.published.oof_r2.toFixed(3)}</span> to{' '}
+        <span className="tnum">{meta.model_selection.opportunity.oof_r2.toFixed(3)}</span> — by
+        every normal standard the better model. It is also the worse metric: split the season into
+        odd and even matches and the published specification agrees with itself at{' '}
+        <span className="tnum">r&nbsp;=&nbsp;{meta.model_selection.published.split_half_r.toFixed(3)}</span>,
+        the better-fitting one at{' '}
+        <span className="tnum">r&nbsp;=&nbsp;{meta.model_selection.opportunity.split_half_r.toFixed(3)}</span>.
+        Fit rose by{' '}
+        <span className="tnum">
+          {(meta.model_selection.opportunity.oof_r2 - meta.model_selection.published.oof_r2).toFixed(3)}
+        </span>{' '}
+        and repeatability fell by{' '}
+        <span className="tnum">
+          {(meta.model_selection.published.split_half_r - meta.model_selection.opportunity.split_half_r).toFixed(3)}
+        </span>
+        . Known elite progressors dropped out of the top decile at the same time.
       </P>
       <P>
         The cause is endogeneity. Touch volume and zone occupancy are partly <em>caused by</em>{' '}
         being a good progressor, so conditioning on them subtracts a player&apos;s own quality from their
-        own baseline — the classic bad-control problem. The published models condition on less, on
-        purpose, and the better-fitting variant ships as a clearly-labelled secondary view.
+        own baseline — the classic bad-control problem. No fit statistic reports it: a practitioner
+        adding touches because R² improved would have had no signal that the metric got worse. The
+        published models condition on less, on purpose, and the better-fitting variant ships as a
+        clearly-labelled secondary view. For scale, the unadjusted progression rate repeats at{' '}
+        <span className="tnum">{meta.model_selection.raw_rate_split_half_r.toFixed(3)}</span>;
+        subtracting an estimated quantity adds its estimation noise, so a well-formed residual
+        should sit below that ceiling, and both specifications do.
+      </P>
+
+      <span id="domain" className="block scroll-mt-20" />
+      <H2>Where the pricing model stops working</H2>
+      {/*
+        Moved from the landing page (ChapterDomain — methodology material, not a
+        front-door chapter). Figures read from meta.generalisation.
+      */}
+      <P>
+        The backbone was tested by fitting one copy on a single homogeneous competition and a
+        second on seven, then scoring both on the same{' '}
+        <span className="tnum">{meta.generalisation.n_holdout_games}</span> held-out matches. On
+        aggregate accuracy the two are indistinguishable. Grouped by regime they are not: against
+        international tournaments the model prices scoring at{' '}
+        <span className="tnum">
+          {Math.round(meta.generalisation.regimes.heldout_tournament.scores.fitted_arm_ratio * 100)}%
+        </span>{' '}
+        of observed, but against a league at a lower standard it prices scoring at{' '}
+        <span className="tnum">
+          {Math.round(meta.generalisation.regimes.heldout_isl.scores.fitted_arm_ratio * 100)}%
+        </span>{' '}
+        and conceding at{' '}
+        <span className="tnum">
+          {Math.round(meta.generalisation.regimes.heldout_isl.concedes.fitted_arm_ratio * 100)}%
+        </span>
+        . Chances there convert more often than European club patterns imply.
+      </P>
+      <P>
+        Training on that league does not repair it. The pooled arm trains on those matches and
+        still under-prices their scoring by{' '}
+        <span className="tnum">
+          {Math.round((1 - meta.generalisation.regimes.heldout_isl.scores.pooled_arm_ratio) * 100)}%
+        </span>{' '}
+        — at{' '}
+        <span className="tnum">
+          {Math.round(
+            (meta.generalisation.regimes.heldout_isl.n_games / meta.generalisation.n_fit_games.all) * 100
+          )}%
+        </span>{' '}
+        of the training data, a minority regime is averaged into everyone else rather than learned.
+        Both arms stay clean on every aggregate score while both are wrong in the same place. The
+        check that finds this costs one line — hold a regime out, group the predictions, compare to
+        observed — and no aggregate number substitutes for it.
       </P>
 
       <H2>What these numbers do not support</H2>

@@ -62,11 +62,30 @@ export interface CorridorCell {
   share: number
 }
 
+/** The five canonical channels, additive `channels_5` key on corridors.json. */
+export type Channel5 =
+  | 'wide_left'
+  | 'half_space_left'
+  | 'centre'
+  | 'half_space_right'
+  | 'wide_right'
+
+export interface Corridor5Cell {
+  third: 'defensive' | 'middle' | 'attacking'
+  channel: Channel5
+  value: number
+  actions: number
+}
+
 export interface CorridorData {
   definition: string
   n_actions: number
   total_value: number
   cells: CorridorCell[]
+  channels_5: {
+    definition: string
+    cells: Corridor5Cell[]
+  }
 }
 
 export interface LicenseInfo {
@@ -75,6 +94,20 @@ export interface LicenseInfo {
   terms: string
   attribution_required: boolean
   attribution_text: string
+}
+
+/** One candidate feature set for an expectation model. */
+export interface FeatureSetResult {
+  n_features: number
+  oof_r2: number
+  split_half_r: number
+}
+
+/** Mean predicted over mean observed for one regime; 1.0 is calibrated. */
+export interface RegimeCalibration {
+  observed: number
+  fitted_arm_ratio: number
+  pooled_arm_ratio: number
 }
 
 export interface Meta {
@@ -98,6 +131,37 @@ export interface Meta {
       rank_pressures_only: number
       rank_daoe: number
     }
+  }
+  /**
+   * Calibration by regime and by training arm. A fact about the MODEL rather
+   * than about any player, so it has no row in rankings.json to live on -- which
+   * is why it is exported at all: the alternative was hard-coding the ratios
+   * into the story's prose.
+   */
+  generalisation: {
+    description: string
+    n_holdout_games: number
+    n_fit_games: { fitted: number; all: number }
+    regimes: Record<
+      string,
+      {
+        n_games: number
+        scores: RegimeCalibration
+        concedes: RegimeCalibration
+      }
+    >
+  }
+  /**
+   * The bad-control result: two progression specifications, fit against
+   * reliability. Exported because the better-fitting one is the one we do NOT
+   * publish, and that claim is worthless without both numbers.
+   */
+  model_selection: {
+    description: string
+    published: FeatureSetResult
+    opportunity: FeatureSetResult
+    raw_rate_split_half_r: number
+    n_player_seasons: number
   }
   counts: {
     rankings_players: number
@@ -219,6 +283,12 @@ export interface PlayerDetail {
   progression_components: ProgressionComponents
   defensive_components: DefensiveComponents
   match_log: MatchLogEntry[]
+  /**
+   * Where this player's progression starts: the same five-channel × three-third
+   * grid as the corridors chapter, additive export. Empty array = no qualifying
+   * progressive actions, which renders as an empty grid rather than crashing.
+   */
+  progression_zones: Corridor5Cell[]
 }
 
 /** One row of `rankings.json` — one publishable player-season. */

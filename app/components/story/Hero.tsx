@@ -1,87 +1,66 @@
-'use client'
-
-import { useRef } from 'react'
 import Link from 'next/link'
-import { motion, useScroll, useTransform } from 'motion/react'
-import { PitchGrid } from '../PitchGrid'
+import { GapComb } from './GapComb'
+import { meta, rankings } from '@/lib/data'
 
 /**
- * The front door.
+ * The Half-Spaces masthead.
  *
- * No stats in the hero, per the brief: one statement of what this is and why it
- * exists. The pitch grid sits behind the type as a ghost, so the identity motif
- * is present from the first frame without competing with the headline -- the
- * inked version of the same grid is the payoff in chapter one.
- *
- * `min-h-[100dvh]`, never `h-screen`: mobile Safari's address bar makes `100vh`
- * taller than the visible viewport, which pushes the CTA under the fold on
- * exactly the devices where roughly half this traffic lives.
+ * No pitch-diagram wallpaper (rejected), no parallax, no reveal animation
+ * (twice-shipped hazard). The first screen is the wordmark, one thesis
+ * sentence, and the Gap Comb — all 679 published players drawn as hairlines
+ * from expectation to reality. The site's whole argument is on screen before
+ * anyone scrolls, and it is fully rendered in the static HTML.
  */
-export function Hero({ eyebrow }: { eyebrow: string }) {
-  const ref = useRef<HTMLElement>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
-
-  const y = useTransform(scrollYProgress, [0, 1], [0, 90])
-  const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0])
-  const gridY = useTransform(scrollYProgress, [0, 1], [0, -50])
-  const cue = useTransform(scrollYProgress, [0, 0.12], [1, 0])
+export function Hero() {
+  const season = meta.corpus.season.replace(/^(\d{4})\/\d{2}(\d{2})$/, '$1/$2')
+  const ordered = ['Premier League', 'La Liga'].filter((c) =>
+    meta.corpus.competitions.includes(c)
+  )
 
   return (
-    <section
-      ref={ref}
-      className="relative flex min-h-[100dvh] flex-col justify-center overflow-hidden px-5 sm:px-8"
-    >
-      <motion.div
-        aria-hidden
-        style={{ y: gridY }}
-        className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 opacity-[0.5]"
-      >
-        <PitchGrid variant="ghost" markings className="mx-auto w-full max-w-6xl" />
-      </motion.div>
+    <section className="border-b" style={{ borderColor: 'var(--color-line)' }}>
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-x-14 gap-y-10 px-5 pb-14 pt-14 sm:px-8 sm:pt-20 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center">
+        <div>
+          <p className="label">
+            {ordered.join(' + ')} · {season} · StatsBomb open data
+          </p>
 
-      <motion.div style={{ y, opacity }} className="relative mx-auto w-full max-w-6xl">
-        <p className="label">{eyebrow}</p>
+          <h1 className="display-xl mt-8 text-[clamp(3.2rem,9.5vw,7rem)]">
+            Half-
+            <br />
+            Spaces
+          </h1>
 
-        <h1 className="display-xl mt-7 text-[clamp(3rem,13vw,9.5rem)]">
-          <span className="block">Over</span>
-          <span className="block" style={{ color: 'var(--color-paoe)' }}>
-            Expected
-          </span>
-        </h1>
-
-        <p
-          className="mt-9 max-w-[44ch] text-lg leading-[1.6] sm:text-xl"
-          style={{ color: 'var(--color-ink-soft)' }}
-        >
-          Football counts what players do. It rarely asks what they were already
-          likely to do. This is an attempt at the second question.
-        </p>
-
-        <div className="mt-11 flex flex-wrap items-center gap-x-8 gap-y-4">
-          <Link
-            href="#chapter-1"
-            className="rounded-md px-6 py-3 text-sm font-medium transition-transform duration-150 ease-out hover:-translate-y-px active:scale-[0.98]"
-            style={{ background: 'var(--color-ink)', color: 'var(--color-paper)' }}
-          >
-            Start reading
-          </Link>
-          <Link
-            href="/rankings"
-            className="text-sm underline underline-offset-4 transition-opacity duration-150 hover:opacity-70"
+          <p
+            className="mt-8 max-w-[40ch] text-xl leading-[1.55] sm:text-[22px]"
             style={{ color: 'var(--color-ink-soft)' }}
           >
-            Skip to the numbers
-          </Link>
-        </div>
-      </motion.div>
+            Football counts what players do. We price what they were already likely to do, and
+            publish the difference for <span className="tnum">{rankings.length}</span> players, with
+            the uncertainty attached.
+          </p>
 
-      <motion.div
-        style={{ opacity: cue }}
-        className="absolute inset-x-0 bottom-8 flex justify-center"
-        aria-hidden
-      >
-        <span className="label">Scroll</span>
-      </motion.div>
+          <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4">
+            <Link
+              href="#chapter-1"
+              className="rounded-md px-6 py-3 text-sm font-medium transition-transform duration-150 ease-out hover:-translate-y-px active:scale-[0.98]"
+              style={{ background: 'var(--color-ink)', color: 'var(--color-paper)' }}
+            >
+              Read the argument
+            </Link>
+            <Link
+              href="/rankings"
+              className="text-sm underline underline-offset-4 transition-opacity duration-150 hover:opacity-70"
+              style={{ color: 'var(--color-ink-soft)' }}
+            >
+              Straight to the table
+            </Link>
+          </div>
+        </div>
+
+        {/* The comb. Taller than the text column on purpose: it is the image. */}
+        <GapComb heightClass="h-[380px] sm:h-[440px] lg:h-[540px]" />
+      </div>
     </section>
   )
 }

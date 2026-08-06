@@ -295,8 +295,9 @@ def _dominant_group(base: pd.DataFrame, keys: list[str]) -> pd.DataFrame:
     return totals.drop_duplicates("player_id").set_index("player_id")
 
 
-def attribute_team_and_competition(player_ids: pd.Series) -> pd.DataFrame:
-    """team_id/team_name per player_id, dominant by total minutes.
+def attribute_team_and_competition(season_keys: pd.DataFrame) -> pd.DataFrame:
+    """team_id/team_name per (player_id, competition_name, season_name),
+    dominant by minutes WITHIN that competition-season.
 
     competition_name is NO LONGER attributed here. It is part of the season
     table's key -- one row is one player in one competition-season -- so there
@@ -305,19 +306,44 @@ def attribute_team_and_competition(player_ids: pd.Series) -> pd.DataFrame:
     what published Mauro Zarate as a Premier League player on a figure that was
     48% Serie A.
 
-    Team still needs attributing: a January transfer inside one league means two
-    clubs in one competition-season, and the table carries one label.
+    Team still needs attributing -- and it needs attributing INSIDE the row's
+    own competition-season. The first version of this ranked teams by the
+    player's total minutes across the whole corpus, which is the Zárate defect
+    surviving in the team field: Kovačić's La Liga 2015/16 row shipped
+    team_name="Croatia" (1,451 tournament minutes beat 1,101 for Real Madrid)
+    and Hernán Santana's shipped "NorthEast United" (1,659 ISL 2021/22 minutes
+    beat 973 for Las Palmas). Two of 679 published rows, both display-only, no
+    ledger-cited value involved.
+
+    What the fix guarantees, exactly: the printed club is the one the player
+    logged the most minutes for IN the row's competition-season, so it is
+    always a club that actually fielded them in that competition that season.
+    A January transfer inside one league still collapses to the majority club
+    -- one label per row is the documented rule, unchanged.
     """
+    keys = ["player_id", "competition_name", "season_name"]
+    wanted = season_keys[keys].drop_duplicates()
     base = pd.read_parquet(
         config.PLAYER_BASE_PARQUET,
-        columns=["player_id", "team_id", "team_name", "competition_name", "minutes"],
+        columns=[*keys, "team_id", "team_name", "minutes"],
     )
-    base = base[base["player_id"].isin(set(player_ids))]
+    base = base.merge(wanted, on=keys)
 
-    attribution = _dominant_group(base, ["team_id", "team_name"])[["team_id", "team_name"]]
-    missing = set(player_ids) - set(attribution.index)
-    if missing:
-        raise ValueError(f"{len(missing)} player(s) have no player_match_base rows: {sorted(missing)[:10]}")
+    totals = (
+        base.groupby([*keys, "team_id", "team_name"], observed=True)["minutes"]
+        .sum()
+        .reset_index()
+        .sort_values("minutes", ascending=False)
+    )
+    attribution = totals.drop_duplicates(keys)[[*keys, "team_id", "team_name"]]
+
+    missing = wanted.merge(attribution[keys], on=keys, how="left", indicator=True)
+    missing = missing[missing["_merge"] == "left_only"]
+    if len(missing):
+        raise ValueError(
+            f"{len(missing)} season-row(s) have no player_match_base rows in their "
+            f"own competition-season: {missing[keys].head(10).to_dict('records')}"
+        )
     return attribution
 
 
@@ -380,8 +406,12 @@ def _season_to_per90(value: pd.Series, minutes: pd.Series) -> np.ndarray:
 def build_rankings(joined: pd.DataFrame) -> pd.DataFrame:
     """One row per publishable player-season, restricted to
     config.RANKING_TARGETS (Premier League + La Liga)."""
-    attribution = attribute_team_and_competition(joined["player_id"])
-    joined = joined.set_index("player_id").join(attribution).reset_index()
+    attribution = attribute_team_and_competition(joined)
+    joined = joined.merge(
+        attribution, on=["player_id", "competition_name", "season_name"], how="left"
+    )
+    if joined["team_id"].isna().any():
+        raise ValueError("team attribution left NaN team_id rows -- refusing to export")
 
     print("Full cohort by competition (dominant-by-minutes attribution):")
     full_counts = joined["competition_name"].value_counts()
@@ -683,6 +713,100 @@ def _ground_truth_for_meta() -> dict:
     }
 
 
+def _generalisation_for_meta() -> dict:
+    """Calibration by regime and by arm, read from backbone_compare.json.
+
+    ADDITIVE. This function only adds a new `generalisation` key to meta.json; it
+    touches no existing value. That matters because docs/claims-ledger.md cites
+    app/data/meta.json directly for the published counts (679 / 343 / 336), the
+    bootstrap resample count and the CI level, and the paper is submission-locked.
+
+    Read, never recomputed, for the same reason the Kante block is: the site
+    quoting a number the paper does not is exactly the failure this project keeps
+    finding, and the artifact is the single authority.
+
+    The site needs this because the finding is about the MODEL rather than about
+    any player, so it has no row in rankings.json to live on. Without it the story
+    would have to hard-code the figures into prose, which is the rule this
+    codebase breaks least often and least cheaply.
+    """
+    path = config.ARTIFACTS_DIR / "backbone_compare.json"
+    if not path.exists():
+        raise FileNotFoundError(
+            f"{path} not found -- run `make backbone-compare` first. The story page "
+            "quotes these calibration ratios and must not fall back to a literal."
+        )
+    compare = json.loads(path.read_text())
+    cal = compare["calibration_by_regime_by_arm"]
+
+    def regime(key: str) -> dict:
+        entry = cal[key]
+        return {
+            "n_games": entry["n_games"],
+            "scores": {
+                "observed": entry["scores"]["observed"],
+                "fitted_arm_ratio": entry["scores"]["fitted"]["ratio_predicted_over_observed"],
+                "pooled_arm_ratio": entry["scores"]["all"]["ratio_predicted_over_observed"],
+            },
+            "concedes": {
+                "observed": entry["concedes"]["observed"],
+                "fitted_arm_ratio": entry["concedes"]["fitted"]["ratio_predicted_over_observed"],
+                "pooled_arm_ratio": entry["concedes"]["all"]["ratio_predicted_over_observed"],
+            },
+        }
+
+    return {
+        "description": (
+            "Fitting the possession-value backbone on one homogeneous competition "
+            "versus pooling seven. Both arms scored on the same held-out matches. "
+            "Ratios are mean predicted over mean observed; 1.0 is calibrated."
+        ),
+        "n_holdout_games": compare["n_holdout_games"],
+        "n_fit_games": compare["n_fit_games"],
+        "regimes": {key: regime(key) for key in cal},
+    }
+
+
+def _model_selection_for_meta() -> dict:
+    """The bad-control result: the two progression specifications, fit against
+    reliability.
+
+    ADDITIVE, like `_generalisation_for_meta`. This is the paper's lead finding
+    and the story page had no way to state it: the methodology page explains the
+    mechanism in prose but quotes no figures, and neither R^2 nor split-half
+    reliability was exported anywhere. Exported rather than written into the copy
+    for the usual reason -- a hard-coded 0.396 outlives the model that produced it.
+
+    Read from the same two artifacts the claims ledger cites for these values, so
+    the site and the manuscript cannot disagree about them.
+    """
+    paoe = json.loads(config.PAOE_METRICS_JSON.read_text())
+    reliability = json.loads(config.VALIDATION_METRICS_JSON.read_text())
+    published = reliability["reliability"]["published_cohort"]
+    return {
+        "description": (
+            "Two feature sets for the progression expectation, both honestly "
+            "cross-validated. The better-fitting one is the less reliable metric "
+            "and is not published."
+        ),
+        "published": {
+            "n_features": paoe["primary"]["n_features"],
+            "oof_r2": paoe["primary"]["out_of_fold"]["r2"],
+            "split_half_r": published["paoe_primary"]["pearson"],
+        },
+        "opportunity": {
+            "n_features": paoe["opportunity"]["n_features"],
+            "oof_r2": paoe["opportunity"]["out_of_fold"]["r2"],
+            "split_half_r": published["paoe_opportunity"]["pearson"],
+        },
+        # The ceiling a residual is measured against: subtracting an estimated
+        # quantity adds its estimation noise, so a well-formed residual should sit
+        # BELOW the reliability of the raw rate it adjusts.
+        "raw_rate_split_half_r": published["paoe_raw_ceiling"]["pearson"],
+        "n_player_seasons": published["paoe_primary"]["n"],
+    }
+
+
 def build_meta(rankings: pd.DataFrame) -> dict:
     ranking_competitions = sorted({target.competition_name for target in config.RANKING_TARGETS})
     return {
@@ -704,6 +828,10 @@ def build_meta(rankings: pd.DataFrame) -> dict:
         # the cohort became 85, which is the CountUp bug's lesson applied to
         # prose rather than to a display component.
         "ground_truth": _ground_truth_for_meta(),
+        # Added for the story page's generalisation section. Additive: no existing
+        # meta.json value changes, because the claims ledger cites this file.
+        "generalisation": _generalisation_for_meta(),
+        "model_selection": _model_selection_for_meta(),
         "counts": {
             "rankings_players": int(len(rankings)),
             "rankings_by_competition": {
@@ -836,6 +964,59 @@ def _story_actions() -> pd.DataFrame:
     return sp.merge(av, on=["game_id", "action_id"], how="left").sort_values(["game_id", "action_id"])
 
 
+def export_player_zones(actions: pd.DataFrame, details: dict[int, dict]) -> int:
+    """ADDITIVE (Half-Spaces player cards): where each player's progression
+    starts, on the same five-channel × three-third grid as the corridors
+    chapter. Adds a `progression_zones` key to each player detail dict in
+    place; every pre-existing key is untouched, and the player files are only
+    ever extended, never re-valued.
+
+    Same action filter as `export_corridors` — successful move actions gaining
+    more than 5m — so the player card and the site-wide chapter describe the
+    same thing and can be read against each other.
+    """
+    MOVE = {"pass", "cross", "dribble"}
+    a = actions[
+        actions["type_name"].isin(MOVE)
+        & (actions["result_name"] == "success")
+        & actions["xt_value"].notna()
+        & actions["player_id"].isin(list(details))
+    ].copy()
+    a = a[(a["end_x"] - a["start_x"]) > 5.0]
+
+    PITCH_L, PITCH_W = 105.0, 68.0
+    a["third"] = pd.cut(
+        a["start_x"], [-0.01, PITCH_L / 3, 2 * PITCH_L / 3, PITCH_L + 0.01],
+        labels=["defensive", "middle", "attacking"],
+    )
+    a["channel"] = pd.cut(
+        a["start_y"],
+        [-0.01, PITCH_W * 0.2, PITCH_W * 0.4, PITCH_W * 0.6, PITCH_W * 0.8, PITCH_W + 0.01],
+        labels=["wide_right", "half_space_right", "centre", "half_space_left", "wide_left"],
+    )
+    g = (
+        a.groupby(["player_id", "third", "channel"], observed=True)
+        .agg(value=("xt_value", "sum"), actions=("xt_value", "size"))
+        .reset_index()
+    )
+    for player_id, cells in g.groupby("player_id"):
+        details[int(player_id)]["progression_zones"] = [
+            {
+                "third": str(r["third"]),
+                "channel": str(r["channel"]),
+                "value": round(float(r["value"]), 3),
+                "actions": int(r["actions"]),
+            }
+            for _, r in cells.iterrows()
+        ]
+    # Anyone with no qualifying progressive action still gets the key, so the
+    # frontend type stays non-optional and "no data" renders as an empty grid
+    # rather than a crash.
+    for detail in details.values():
+        detail.setdefault("progression_zones", [])
+    return int(g["player_id"].nunique())
+
+
 def export_chain(actions: pd.DataFrame) -> dict:
     """One real goal, action by action, for story chapter 2.
 
@@ -954,12 +1135,45 @@ def export_corridors(actions: pd.DataFrame) -> dict:
         }
         for _, r in g.iterrows()
     ]
+    # ADDITIVE (Half-Spaces redesign): the same actions over FIVE channels — the
+    # canonical wide / half-space / centre / half-space / wide division the site
+    # is now named for — by the same three thirds. A new key on an existing
+    # exported file; nothing above changes, and the ledger cites none of this
+    # file, but the additive-only rule is applied to every export uniformly.
+    ch5 = pd.cut(
+        a["start_y"],
+        [-0.01, PITCH_W * 0.2, PITCH_W * 0.4, PITCH_W * 0.6, PITCH_W * 0.8, PITCH_W + 0.01],
+        # SPADL y runs right-to-left from the attacker's view (y=0 is the RIGHT
+        # touchline), mirroring the 3-channel labels above.
+        labels=["wide_right", "half_space_right", "centre", "half_space_left", "wide_left"],
+    )
+    g5 = (
+        a.assign(third=third, channel=ch5)
+        .groupby(["third", "channel"], observed=True)
+        .agg(value=("xt_value", "sum"), actions=("xt_value", "size"))
+        .reset_index()
+    )
+    cells5 = [
+        {
+            "third": str(r["third"]),
+            "channel": str(r["channel"]),
+            "value": round(float(r["value"]), 3),
+            "actions": int(r["actions"]),
+        }
+        for _, r in g5.iterrows()
+    ]
+
     return {
         "definition": "Successful passes, crosses and dribbles gaining more than 5m toward goal, "
                       "bucketed by the third and channel they started in. Value is summed xT gain.",
         "n_actions": int(g["actions"].sum()),
         "total_value": round(total, 2),
         "cells": cells,
+        "channels_5": {
+            "definition": "The same actions over the five canonical channels: wide, half-space, "
+                          "centre, half-space, wide (equal fifths of pitch width), by third.",
+            "cells": cells5,
+        },
     }
 
 
@@ -1062,6 +1276,8 @@ def main() -> None:
     story_actions = _story_actions()
     chain = export_chain(story_actions)
     corridors = export_corridors(story_actions)
+    n_zoned = export_player_zones(story_actions, details)
+    print(f"  player zones: {n_zoned:,} of {len(details):,} players carry progressive actions")
     print(f"  chain: {chain['n_actions']} actions, {chain['team_name']}, "
           f"{chain['competition_name']}, minute {chain['minute']}")
     print(f"  corridors: {len(corridors['cells'])} cells over "

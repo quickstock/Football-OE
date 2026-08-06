@@ -275,8 +275,11 @@ Definition of done: clean-clone full pipeline run succeeds end-to-end; v1.0 tagg
 - [ ] **7.1 One-command reproduction:** `make all` (fetch → build → train → export → app build)
       from a clean clone on a fresh venv; fix every manual step found.
 - [ ] **7.2 Docs final pass:** README quickstart, methodology docs complete, CLAUDE.md current.
-- [ ] **7.3 Paper skeleton** (`docs/paper-outline.md`) from the methodology docs: abstract,
-      related work (xT/VAEP/OBV/Goals Added + the gap), method, validation, limitations.
+- [x] **7.3 Paper skeleton** — **overtaken by events, 2026-08-04.** The item was a skeleton
+      (`docs/paper-outline.md`) covering abstract, related work, method, validation and
+      limitations. What exists instead is the finished paper: one canonical manuscript and
+      three derived submission packages, every number traced to a committed artifact.
+      See `paper/SUBMISSION_CHECKLIST.md`.
 - [ ] **7.4 Retro + tag v1.0**, final report, decide post-v1 direction (recency via
       WhoScored-private/paid feed; hierarchical Bayes upgrade; more leagues).
 

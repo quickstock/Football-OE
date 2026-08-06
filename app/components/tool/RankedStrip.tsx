@@ -170,7 +170,7 @@ export function RankedStrip({
           <Link
             href={`/player/${hovered.r.player_id}`}
             className="text-xs underline underline-offset-4"
-            style={{ color: 'var(--color-paoe)' }}
+            style={{ color: 'var(--color-paoe-text)' }}
           >
             Open {hovered.r.player_name} &rarr;
           </Link>

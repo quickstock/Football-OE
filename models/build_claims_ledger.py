@@ -207,6 +207,95 @@ def build() -> Ledger:
     L.add("Kanté rank, DAOE per 90", str(k["daoe_per90"]["rank"]), VM, "kante_ground_truth.daoe_per90.rank")
     L.add("Kanté DAOE per 90", f"{k['daoe_per90']['value']:.3f}", VM, "kante_ground_truth.daoe_per90.value")
 
+    # ---------------------------------------------------- independence (headline)
+    L.section("Independence: the tradeoff is role, not player (paper headline)", "I")
+    ind = _load(config.ARTIFACTS_DIR / "independence_metrics.json")
+    IM = "models/artifacts/independence_metrics.json"
+    L.add("Population", f"{ind['population']['n']:,} published player-seasons", IM, "population.n")
+    for g in ["CM", "W", "CF", "FB", "CB", "GK"]:
+        c = ind["within_group_correlations"][g]
+        L.add(f"{g} raw progression x raw defensive volume, Pearson",
+              f"{c['raw']['pearson']:+.2f}", IM, f"within_group_correlations.{g}.raw.pearson")
+        L.add(f"{g} PAOE x DAOE, Pearson",
+              f"{c['adjusted']['pearson']:+.2f}", IM, f"within_group_correlations.{g}.adjusted.pearson")
+    for pct in ["p90", "p80", "p75"]:
+        jt = ind["joint_tail_vs_independence"][pct]
+        L.add(f"Joint tail {pct}: observed", str(jt["observed"]), IM,
+              f"joint_tail_vs_independence.{pct}.observed")
+        L.add(f"Joint tail {pct}: CI-clean", str(jt["ci_clean"]), IM,
+              f"joint_tail_vs_independence.{pct}.ci_clean")
+        L.add(f"Joint tail {pct}: expected under independence",
+              f"{jt['expected_under_independence']:.1f}", IM,
+              f"joint_tail_vs_independence.{pct}.expected_under_independence")
+    L.add("Both-elite at p90, named", str(len(ind["both_elite_p90"])), IM, "len(both_elite_p90)")
+    for pl in ind["both_elite_p90"]:
+        nm = pl["player_name"]
+        L.add(f"{nm} PAOE per 90", f"{pl['paoe_per90']:+.3f}", IM,
+              f"both_elite_p90[name={nm}].paoe_per90")
+        L.add(f"{nm} DAOE per 90", f"{pl['daoe_per90']:+.2f}", IM,
+              f"both_elite_p90[name={nm}].daoe_per90")
+    L.add("Specialists (>=p95 one scope, <=p10 the other, both CIs clean)",
+          str(len(ind["specialists"])), IM, "len(specialists)")
+    for pl in ind["specialists"]:
+        nm = pl["player_name"]
+        L.add(f"{nm} (specialist) PAOE per 90", f"{pl['paoe_per90']:+.3f}", IM,
+              f"specialists[name={nm}].paoe_per90")
+        L.add(f"{nm} (specialist) DAOE per 90", f"{pl['daoe_per90']:+.2f}", IM,
+              f"specialists[name={nm}].daoe_per90")
+    for lg, top in sorted(ind["daoe_top5_by_league"].items()):
+        for i, pl in enumerate(top, 1):
+            L.add(f"DAOE top-5 {lg} #{i}: {pl['player_name']}",
+                  f"{pl['daoe_per90']:+.2f}", IM,
+                  f"daoe_top5_by_league.{lg}[{i-1}].daoe_per90")
+    for m in ind["context_movers"]:
+        nm = m["player_name"]
+        L.add(f"{nm} raw-progression rank in {m['position_group']} (n={m['group_n']})",
+              str(m["paoe_raw_rank_in_group"]), IM,
+              f"context_movers[name={nm}].paoe_raw_rank_in_group")
+        L.add(f"{nm} PAOE rank in {m['position_group']}",
+              str(m["paoe_adj_rank_in_group"]), IM,
+              f"context_movers[name={nm}].paoe_adj_rank_in_group")
+        L.add(f"{nm} PAOE per 90", f"{m['paoe_per90']:+.3f}", IM,
+              f"context_movers[name={nm}].paoe_per90")
+    for club in ["Barcelona", "Real Madrid", "Manchester United"]:
+        tp = ind["team_paoe"][club]
+        L.add(f"{club} minutes-weighted mean PAOE per 90",
+              f"{tp['weighted_mean_paoe_per90']:+.4f}", IM,
+              f"team_paoe.{club}.weighted_mean_paoe_per90")
+    L.add("Clubs in published cohort", str(ind["team_paoe"]["n_clubs"]), IM, "team_paoe.n_clubs")
+    L.add("Barcelona rank by weighted-mean PAOE",
+          str(ind["team_paoe"]["barcelona_rank_by_weighted_mean"]), IM,
+          "team_paoe.barcelona_rank_by_weighted_mean")
+    L.add("Manchester United players with PAOE CI below zero",
+          f"{ind['team_paoe']['Manchester United']['ci_below_zero']} of "
+          f"{ind['team_paoe']['Manchester United']['n_players']}", IM,
+          "team_paoe.Manchester United.ci_below_zero")
+    for g in ["CM", "W", "CF", "FB", "CB", "GK"]:
+        d = ind["discrimination_by_group"][g]
+        L.add(f"{g} share of PAOE CIs excluding zero", f"{d['paoe_share_pct']:.0f}%",
+              IM, f"discrimination_by_group.{g}.paoe_share_pct")
+        L.add(f"{g} share of DAOE CIs excluding zero", f"{d['daoe_share_pct']:.0f}%",
+              IM, f"discrimination_by_group.{g}.daoe_share_pct")
+    for lg, s in sorted(ind["league_summary"].items()):
+        L.add(f"{lg} raw progression per 90, mean", f"{s['raw_progression_per90_mean']:.3f}",
+              IM, f"league_summary.{lg}.raw_progression_per90_mean")
+        L.add(f"{lg} raw defensive actions per 90, mean", f"{s['raw_defensive_per90_mean']:.1f}",
+              IM, f"league_summary.{lg}.raw_defensive_per90_mean")
+        L.add(f"{lg} PAOE per 90, mean", f"{s['paoe_per90_mean']:+.4f}",
+              IM, f"league_summary.{lg}.paoe_per90_mean")
+    for cut in [900, 1350, 1800, 2250]:
+        cm = ind["robustness_minutes_cutoffs"][f"min_{cut}"]["CM"]
+        L.add(f"CM PAOE x DAOE Pearson at >={cut} minutes",
+              f"{cm['adjusted_pearson']:+.2f}", IM,
+              f"robustness_minutes_cutoffs.min_{cut}.CM.adjusted_pearson")
+    for g in ["CM", "W"]:
+        d = ind["disattenuation"]["by_group"][g]
+        L.add(f"{g} raw correlation, disattenuated", f"{d['raw_disattenuated']:+.2f}",
+              IM, f"disattenuation.by_group.{g}.raw_disattenuated")
+        L.add(f"{g} adjusted correlation, disattenuated",
+              f"{d['adjusted_disattenuated']:+.2f}", IM,
+              f"disattenuation.by_group.{g}.adjusted_disattenuated")
+
     # -------------------------------------------------------------- published
     L.section("Published output", "P")
     L.add("Published cohort", f"{meta['counts']['rankings_players']:,}", MET, "counts.rankings_players")

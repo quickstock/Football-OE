@@ -66,5 +66,100 @@
       "actions": 23834,
       "share": 15.9
     }
-  ]
+  ],
+  "channels_5": {
+    "definition": "The same actions over the five canonical channels: wide, half-space, centre, half-space, wide (equal fifths of pitch width), by third.",
+    "cells": [
+      {
+        "third": "defensive",
+        "channel": "wide_right",
+        "value": 25.904,
+        "actions": 11761
+      },
+      {
+        "third": "defensive",
+        "channel": "half_space_right",
+        "value": 40.23,
+        "actions": 23129
+      },
+      {
+        "third": "defensive",
+        "channel": "centre",
+        "value": 52.059,
+        "actions": 30461
+      },
+      {
+        "third": "defensive",
+        "channel": "half_space_left",
+        "value": 39.565,
+        "actions": 24163
+      },
+      {
+        "third": "defensive",
+        "channel": "wide_left",
+        "value": 28.631,
+        "actions": 13276
+      },
+      {
+        "third": "middle",
+        "channel": "wide_right",
+        "value": 139.892,
+        "actions": 34348
+      },
+      {
+        "third": "middle",
+        "channel": "half_space_right",
+        "value": 135.634,
+        "actions": 37534
+      },
+      {
+        "third": "middle",
+        "channel": "centre",
+        "value": 119.286,
+        "actions": 32708
+      },
+      {
+        "third": "middle",
+        "channel": "half_space_left",
+        "value": 142.891,
+        "actions": 39393
+      },
+      {
+        "third": "middle",
+        "channel": "wide_left",
+        "value": 148.199,
+        "actions": 35971
+      },
+      {
+        "third": "attacking",
+        "channel": "wide_right",
+        "value": 140.516,
+        "actions": 15546
+      },
+      {
+        "third": "attacking",
+        "channel": "half_space_right",
+        "value": 121.213,
+        "actions": 11179
+      },
+      {
+        "third": "attacking",
+        "channel": "centre",
+        "value": 80.037,
+        "actions": 6193
+      },
+      {
+        "third": "attacking",
+        "channel": "half_space_left",
+        "value": 125.576,
+        "actions": 11297
+      },
+      {
+        "third": "attacking",
+        "channel": "wide_left",
+        "value": 140.163,
+        "actions": 15418
+      }
+    ]
+  }
 }

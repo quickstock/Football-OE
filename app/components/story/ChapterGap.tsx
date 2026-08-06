@@ -1,10 +1,11 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
-import { motion } from 'motion/react'
+import { animate } from 'motion/react'
 import { rankings } from '@/lib/data'
 import { formatSigned, positionGroupLabel } from '@/lib/format'
+import { useOffscreenReveal } from '@/lib/useOffscreenReveal'
 import type { RankingRow } from '@/lib/types'
 
 const EASE = [0.23, 1, 0.32, 1] as const
@@ -64,10 +65,42 @@ export function ChapterGap() {
 
   const per90 = (r: RankingRow, k: 'paoe_expected' | 'paoe_actual') => (r[k] / r.minutes) * 90
 
+  /*
+    `draw` is how much of each connector is drawn: 1 means the filled dot sits at
+    the player's ACTUAL value, which is the truth and therefore the default. It
+    only ever starts at 0 when `useOffscreenReveal` confirms nobody can be looking
+    at the chart yet. Previously this was `whileInView` on the dot's own `cx`,
+    which made the animation the owner of the number and shipped a static page
+    where every gap measured zero. See the hook for the measurement.
+  */
+  const svgRef = useRef<SVGSVGElement>(null)
+  const { armed, play } = useOffscreenReveal(svgRef)
+  const [draw, setDraw] = useState(1)
+
+  useEffect(() => {
+    if (armed) setDraw(0)
+  }, [armed])
+
+  useEffect(() => {
+    if (!play) return
+    const controls = animate(0, 1, {
+      duration: 0.75,
+      ease: EASE,
+      onUpdate: setDraw,
+    })
+    return () => controls.stop()
+  }, [play])
+
+  // Switching position group re-renders a different cohort; the gap must be true
+  // immediately for the new rows rather than replaying from zero.
+  useEffect(() => {
+    setDraw(1)
+  }, [group])
+
   return (
     <section id="chapter-3" className="scroll-mt-16 border-t py-16 sm:py-24" style={{ borderColor: 'var(--color-line)' }}>
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <p className="label">Chapter three · The gap</p>
+        <p className="label">03 · The gap</p>
         <h2 className="mt-4 max-w-[20ch] text-4xl leading-[1.02] sm:text-5xl">
           The number is the distance between two dots
         </h2>
@@ -105,6 +138,7 @@ export function ChapterGap() {
           style={{ borderColor: 'var(--color-line)', background: 'var(--color-wash)' }}
         >
           <svg
+            ref={svgRef}
             viewBox={`0 0 ${WIDTH} ${height}`}
             className="w-full min-w-[620px]"
             role="img"
@@ -132,30 +166,18 @@ export function ChapterGap() {
                     {r.team_name}
                   </text>
 
-                  <motion.line
+                  <line
                     x1={xe}
-                    x2={xe}
+                    x2={xe + (xa - xe) * draw}
                     y1={cy}
                     y2={cy}
                     stroke="var(--color-paoe)"
                     strokeWidth={2.5}
                     strokeLinecap="round"
-                    initial={{ x2: xe }}
-                    whileInView={{ x2: xa }}
-                    viewport={{ once: true, amount: 0 }}
-                    transition={{ duration: 0.7, delay: i * 0.05, ease: EASE }}
                   />
                   {/* Expected: hollow, so it reads as the reference not a value. */}
                   <circle cx={xe} cy={cy} r={4} fill="var(--color-wash)" stroke="var(--color-line)" strokeWidth={1.5} />
-                  <motion.circle
-                    cy={cy}
-                    r={5}
-                    fill="var(--color-paoe)"
-                    initial={{ cx: xe }}
-                    whileInView={{ cx: xa }}
-                    viewport={{ once: true, amount: 0 }}
-                    transition={{ duration: 0.7, delay: i * 0.05, ease: EASE }}
-                  />
+                  <circle cx={xe + (xa - xe) * draw} cy={cy} r={5} fill="var(--color-paoe)" />
                   <text
                     x={WIDTH - 8}
                     y={cy + 4}
@@ -175,9 +197,21 @@ export function ChapterGap() {
         <p className="mt-5 max-w-[62ch] text-sm leading-relaxed" style={{ color: 'var(--color-ink-soft)' }}>
           Note how far apart the hollow dots are. Players are not measured against one league
           average; each is measured against a prediction built for their own circumstances, which is
-          why a full-back and a winger can both be above their own line.{' '}
-          <Link href="/methodology" className="underline underline-offset-4" style={{ color: 'var(--color-paoe)' }}>
-            What the model conditions on
+          why a full-back and a winger can both sit clear of their own line.
+        </p>
+
+        {/*
+          The bad-control block (fit up, reliability down, why we publish the
+          worse-fitting model) lived here and was judged too heavy for the front
+          door. It moved to /methodology intact — figures, mechanism and all —
+          and this chapter keeps one sentence and the pointer.
+        */}
+        <p className="mt-3 max-w-[62ch] text-sm leading-relaxed" style={{ color: 'var(--color-ink-soft)' }}>
+          Deciding what that prediction is allowed to know is the hardest call in the project — the
+          best-fitting model turned out to be the worst metric, and we publish the worse fit on
+          purpose.{' '}
+          <Link href="/methodology#bad-control" className="underline underline-offset-4" style={{ color: 'var(--color-paoe-text)' }}>
+            The full argument, with the numbers
           </Link>
           .
         </p>

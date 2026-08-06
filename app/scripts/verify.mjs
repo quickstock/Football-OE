@@ -309,9 +309,17 @@ const page = await ctx.newPage()
  * whole harness passes vacuously the moment the server misresolves a path --
  * an error page has no overflow, no fused text and no sticky elements, so every
  * other check reports "ok" while testing nothing.
+ *
+ * The needle must be VISIBLY rendered at load, not merely present in the HTML:
+ * the check reads `innerText`, which excludes `hidden` subtrees. `/` used to be
+ * matched on "Progressive Actions", which lived in the last of chapter two's
+ * prose beats. When that chapter became reader-stepped, five of six beats moved
+ * into `hidden` elements and this check went red -- correctly. It was pointing at
+ * text a reader only reaches by stepping. It now points at the chapter heading,
+ * which is on screen from the first paint.
  */
 const ROUTES = [
-  ['/', 'Progressive Actions'],
+  ['/', 'Twelve actions'],
   ['/rankings', 'players'],
   ['/methodology', 'expected'],
   ['/player/5503', 'per 90'],

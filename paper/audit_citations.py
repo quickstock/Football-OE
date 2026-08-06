@@ -40,6 +40,34 @@ MANUSCRIPTS = [
 TITLE_SIMILARITY_FLOOR = 0.90
 
 
+def expand_inputs(path: Path, _seen: set[Path] | None = None) -> str:
+    """Read a .tex and inline every \\input{...} it pulls in, recursively.
+
+    Without this the audit reads only what a wrapper file literally contains.
+    footballoe.tex is a thin wrapper whose entire body is \\input{footballoe_body},
+    so it contains ZERO \\cite commands: the audit silently checked 7 keys (the
+    self-contained conference paper's) instead of 18, and reported the canonical's
+    other 11 as "cited by no manuscript". It passed the whole time. The body was
+    split out of the wrapper after the audit was written, and nothing failed when
+    it happened, which is how the check went inert without anyone noticing.
+    """
+    _seen = _seen if _seen is not None else set()
+    path = path.resolve()
+    if path in _seen or not path.exists():
+        return ""
+    _seen.add(path)
+    tex = path.read_text()
+
+    def sub(match: re.Match[str]) -> str:
+        name = match.group(1).strip()
+        target = (path.parent / name)
+        if not target.suffix:
+            target = target.with_suffix(".tex")
+        return "\n" + expand_inputs(target, _seen) + "\n"
+
+    return re.sub(r"\\input\{([^}]*)\}", sub, tex)
+
+
 def cited_keys(tex: str) -> set[str]:
     """Keys from \\cite, \\citep, \\citet, \\citealp, including multi-key forms."""
     keys: set[str] = set()
@@ -121,7 +149,7 @@ def main() -> int:
         if not path.exists():
             print(f"MISSING MANUSCRIPT {name}")
             return 1
-        for key in cited_keys(path.read_text()):
+        for key in cited_keys(expand_inputs(path)):
             cited_by.setdefault(key, set()).add(name)
 
     print(f"{len(cited_by)} distinct keys cited across {len(MANUSCRIPTS)} manuscripts\n")

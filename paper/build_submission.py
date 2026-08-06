@@ -5,11 +5,14 @@ the shared footballoe_body.tex, so no two versions can drift on a number.
 
 Requirements encoded below carry their verification status, because they are not
 all equally known. The Sloan constraints were read directly off the competition
-page on 2026-08-03. The IJPAS word and abstract limits could NOT be read: Taylor
-& Francis returns HTTP 403 to automated requests, so those are recorded as
-UNVERIFIED and no number is invented for them. What IS verified for IJPAS is that
-review is double-anonymised, taken from the journal's own statement of its review
-model, and that is the requirement which actually constrains the files.
+page on 2026-08-03 and re-verified 2026-08-04, unchanged. Taylor & Francis returns
+HTTP 403 to automated requests, so the IJPAS limits were never machine-readable:
+the manuscript word limit was resolved by the author from the journal's guidance,
+and the abstract limit, keyword count and citation style were accepted by the
+author on 2026-08-04 on one observed manuscript. None of the three is promoted to
+VERIFIED and none is invented. What IS verified for IJPAS is that review is
+double-anonymised, taken from the journal's own statement of its review model,
+and that is the requirement which actually constrains the files.
 
 Sources and status for every item: paper/SUBMISSION_CHECKLIST.md.
 
@@ -32,11 +35,12 @@ HERE = Path(__file__).parent
 OUT = HERE / "submission"
 REPO = HERE.parent
 
-TITLE = ("What to leave out of an expectation: progressive and defensive action "
-         "metrics in football")
+# Kevin's pick, 2026-08-06. Keep in sync with the \title{} in both wrappers.
+TITLE = ("The one percent player: progression and defensive work in player "
+         "evaluation")
 KEYWORDS = [
-    "football analytics", "expected threat", "VAEP", "bad controls",
-    "measurement reliability", "model calibration", "residual metrics",
+    "football analytics", "player evaluation", "expected threat", "VAEP",
+    "ball progression", "defensive metrics", "measurement reliability",
 ]
 REPO_URL = "https://github.com/quickstock/Football-OE"
 
@@ -127,12 +131,10 @@ def ijpas_manuscript() -> Path:
     wrapper = (HERE / "footballoe_ijpas_anon.tex").read_text()
     body = (HERE / "footballoe_body.tex").read_text()
 
-    # The IJPAS abstract is a genuinely trimmed 190-word edit, not the canonical
-    # 264-word one reflowed. 150-200 is secondary-sourced (one accepted
-    # manuscript) and treated as directive: submitting 264 against a real 200
-    # ceiling risks a desk reject before any reviewer reads the science, while
-    # being short of a real 250 ceiling costs minutes of re-expansion. Asymmetric,
-    # resolved conservative.
+    # In the metrics framing the canonical abstract is already 178 words, inside
+    # the 150-200 IJPAS target, so ijpas_abstract.tex now carries the SAME text
+    # rather than a separate trim. The substitution machinery is kept because the
+    # IJPAS build still needs the abstract as a single paragraph at source level.
     trimmed = (HERE / "ijpas_abstract.tex").read_text()
     trimmed = "\n".join(
         l for l in trimmed.split("\n") if not l.startswith("%")
@@ -189,7 +191,45 @@ def build_ijpas() -> None:
         "section, and the manuscript itself were produced with AI assistance under "
         "the author's direction and review.\n"
     )
-    print("  ijpas/      anonymised manuscript + separate title page + declarations")
+    (target / "cover-letter.md").write_text(
+        "Dear Editors,\n\n"
+        "Please consider the attached manuscript for publication in the "
+        "International Journal of Performance Analysis in Sport.\n\n"
+        "The paper introduces two player metrics for association football, "
+        "Progressive Actions Over Expected (PAOE) and Defensive Actions Over "
+        "Expected (DAOE), each measuring a player against a role-, league-, "
+        "team- and game-state-conditioned expectation that never sees player "
+        "identity. Its central finding is a football result the two metrics "
+        "make visible together: the well-known trade-off between ball "
+        "progression and defensive work in raw statistics (r = -0.29 among "
+        "central midfielders, -0.30 among wingers) collapses once role and "
+        "context are conditioned on, and the number of players who are elite "
+        "on both metrics matches the independence prediction exactly. The "
+        "trade-off is a property of roles, not of players -- with direct "
+        "implications for how two-way ability should be valued.\n\n"
+        "The metrics are validated on split-half reliability against raw-rate "
+        "ceilings, a known-player check, and cross-era transfer to an "
+        "independent provider; every number in the manuscript is generated "
+        "from a committed artifact in a public repository and mapped to its "
+        "source by a generated claims ledger. The manuscript reports its own "
+        "limitations at full volume, including where the metrics do not "
+        "discriminate and defects we found and fixed in our own published "
+        "output.\n\n"
+        "The manuscript is not under consideration elsewhere. A preprint will "
+        "be deposited on Zenodo under CC-BY 4.0.\n\n"
+        "Kind regards,\n"
+        "Kevin Krajnc\n"
+        "Independent researcher\n"
+        "kevinkrajnc@gmail.com\n"
+    )
+    # ScholarOne wants figures as separate files; ship vector PDFs plus 350dpi
+    # PNGs (the 300-400dpi window) for each figure the manuscript uses.
+    figdir = target / "figures"
+    figdir.mkdir(exist_ok=True)
+    for fig in ("fig1_badcontrol", "fig2_calibration", "fig3_independence"):
+        for ext in (".pdf", ".png"):
+            shutil.copy(HERE / "figures" / f"{fig}{ext}", figdir / f"{fig}{ext}")
+    print("  ijpas/      anonymised manuscript + title page + declarations + cover letter + figures")
 
 
 def build_sloan() -> None:
@@ -231,6 +271,14 @@ def build_sloan() -> None:
 
 
 def main() -> int:
+    # The figures are generated from committed artifacts, not drawn by hand, so a
+    # missing one means the manuscript would ship with a broken float rather than
+    # a stale picture. Fail here instead.
+    for fig in ("fig1_badcontrol.pdf", "fig2_calibration.pdf"):
+        if not (HERE / "figures" / fig).exists():
+            print(f"missing figures/{fig} -- run "
+                  f".venv/bin/python paper/make_figures.py, then recompile")
+            return 1
     for name in ("footballoe.pdf", "footballoe_ijpas_anon.pdf",
                  "footballoe_conference.pdf", "footballoe_sloan_abstract.pdf"):
         if not (HERE / name).exists():

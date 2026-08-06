@@ -1,38 +1,38 @@
-'use client'
-
-import { motion } from 'motion/react'
-
 /**
- * A section enters once, on scroll, translating up slightly while fading in.
- * Purpose: sequence a long narrative page (hero -> distribution -> table) so
- * each section arrives as its own beat, rather than the whole page popping in
- * at once. `viewport={{ once: true }}` means it never re-triggers on scroll
- * back up, and the underlying content is present in the DOM either way (this
- * is a reveal, not a visibility gate).
+ * Formerly a scroll-triggered fade-and-rise. Now a plain wrapper, deliberately.
+ *
+ * Two reasons, and the second is why this is not just a preference:
+ *
+ * 1. It was decorative. Every section on the page got the same entrance, which
+ *    is the uniform reflex rather than motion that means anything. Removing it
+ *    costs the page nothing.
+ *
+ * 2. It hid content. `initial={{opacity: 0}}` + `whileInView` gates visibility on
+ *    a scroll event, and several renderers never fire one: full-page screenshots,
+ *    print, and crawlers that execute JS once and read the frame. Measured on the
+ *    player page, a full-page capture showed "Component breakdown" and "Per
+ *    match" as an empty ~700px void, headings and charts included, while the page
+ *    looked perfect to anyone scrolling.
+ *
+ *    A first attempt at fixing this kept the animation but armed it only when the
+ *    element was offscreen at mount. That fixed the static HTML -- zero
+ *    `opacity: 0` in the export -- and still failed at runtime, because "offscreen
+ *    at mount" describes exactly the elements whose reveal a non-scrolling
+ *    renderer will never trigger. The animation hid them a frame after paint and
+ *    then waited forever. Half-fixing a visibility gate leaves a visibility gate.
+ *
+ * The component is kept rather than deleted so the ~10 call sites stay readable
+ * as section boundaries, and so nobody reintroduces the animation by reaching for
+ * a name that is still in the codebase.
  */
 export function Reveal({
   children,
-  delay = 0,
   className,
 }: {
   children: React.ReactNode
+  /** Accepted and ignored: call sites used it to stagger the old entrance. */
   delay?: number
   className?: string
 }) {
-  return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      // `amount: 0` (any pixel intersecting, not a visible-area ratio) on purpose:
-      // an area-ratio threshold silently never fires for content taller than the
-      // viewport (confirmed the hard way -- see app/page.tsx's rankings-table
-      // comment), and section length inside a <Reveal> isn't guaranteed to stay
-      // short as this component gets reused.
-      viewport={{ once: true, amount: 0 }}
-      transition={{ duration: 0.5, delay, ease: [0.23, 1, 0.32, 1] }}
-    >
-      {children}
-    </motion.div>
-  )
+  return <div className={className}>{children}</div>
 }

@@ -149,12 +149,41 @@ class TestPipeline:
         """
         daoe = pd.read_parquet(config.DAOE_SEASON_PARQUET)
 
-        attribution = export_mod.attribute_team_and_competition(daoe["player_id"])
-        assert "competition_name" not in attribution.columns, (
-            "the export is still attributing a competition label instead of "
-            "carrying the one on the season row"
+        attribution = export_mod.attribute_team_and_competition(daoe)
+        # The helper returns the caller's own season keys plus the attributed
+        # team -- it must never INFER a competition (that was the Zárate bug),
+        # and since 2026-08-06 it must attribute team WITHIN the row's own
+        # competition-season (the same bug survived in the team field: Kovačić
+        # shipped as "Croatia", Hernán Santana as "NorthEast United").
+        assert {"player_id", "competition_name", "season_name", "team_id", "team_name"} == set(
+            attribution.columns
         )
-        assert {"team_id", "team_name"} <= set(attribution.columns)
+
+        # Every attributed club must actually have fielded the player in that
+        # competition-season. This is the property the fix guarantees; checked
+        # globally, not just on the two names that exposed it.
+        base = pd.read_parquet(
+            config.PLAYER_BASE_PARQUET,
+            columns=["player_id", "competition_name", "season_name", "team_id", "minutes"],
+        )
+        played = base.groupby(
+            ["player_id", "competition_name", "season_name", "team_id"], observed=True
+        )["minutes"].sum()
+        for row in attribution.itertuples(index=False):
+            key = (row.player_id, row.competition_name, row.season_name, row.team_id)
+            assert key in played.index and played.loc[key] > 0, (
+                f"attributed club never fielded the player in that competition-season: {key}"
+            )
+
+        # The two named regressions, exactly.
+        la_liga = attribution[
+            (attribution["competition_name"] == "La Liga")
+            & (attribution["season_name"] == "2015/2016")
+        ].set_index("player_id")
+        if 5456 in la_liga.index:  # Kovačić
+            assert la_liga.loc[5456, "team_name"] == "Real Madrid", la_liga.loc[5456, "team_name"]
+        if 15805 in la_liga.index:  # Hernán Santana
+            assert la_liga.loc[15805, "team_name"] == "Las Palmas", la_liga.loc[15805, "team_name"]
 
         # percentile_competition must be a within-competition ranking of daoe.
         for competition, group in daoe.groupby("competition_name"):

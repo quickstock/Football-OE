@@ -189,6 +189,9 @@ export function ChapterFindings() {
   const valueOf = (r: RankingRow) => (active.metric === 'paoe' ? r.paoe_per90 : r.daoe_per90)
   const digits = active.metric === 'paoe' ? 3 : 2
   const color = active.metric === 'paoe' ? 'var(--color-paoe)' : 'var(--color-daoe)'
+  // Text-safe twin: the chart ochre is 2.4:1 on the wash card, measured.
+  const colorText =
+    active.metric === 'paoe' ? 'var(--color-paoe-text)' : 'var(--color-daoe-text)'
 
   // Domain per metric, computed from the whole cohort so the axis is stable
   // across every finding that uses the same metric.
@@ -226,7 +229,7 @@ export function ChapterFindings() {
   return (
     <section id="chapter-5" className="scroll-mt-16 border-t py-16 sm:py-24" style={{ borderColor: 'var(--color-line)' }}>
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <p className="label">Chapter five · What it found</p>
+        <p className="label">05 · What it found</p>
         <h2 className="mt-4 max-w-[20ch] text-4xl leading-[1.02] sm:text-5xl">
           Five things this corpus says
         </h2>
@@ -237,27 +240,56 @@ export function ChapterFindings() {
         </p>
 
         <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)]">
-          {/* Finding selector */}
-          <div role="tablist" aria-label="Findings" className="flex flex-col">
+          {/* Finding selector.
+              A real tablist: roving tabindex plus arrow keys, so a keyboard
+              reader spends one tab stop here instead of five, and the shared
+              canvas is wired up as the panel these tabs actually control.
+              Previously the roles were present with none of the behaviour, which
+              announces a widget and then does not behave like one. */}
+          <div
+            role="tablist"
+            aria-label="Findings"
+            aria-orientation="vertical"
+            className="flex flex-col"
+            onKeyDown={(e) => {
+              const i = FINDINGS.findIndex((f) => f.id === activeId)
+              const to: Record<string, number> = {
+                ArrowDown: i + 1,
+                ArrowRight: i + 1,
+                ArrowUp: i - 1,
+                ArrowLeft: i - 1,
+                Home: 0,
+                End: FINDINGS.length - 1,
+              }
+              if (!(e.key in to)) return
+              e.preventDefault()
+              const next = Math.max(0, Math.min(FINDINGS.length - 1, to[e.key]))
+              setActiveId(FINDINGS[next].id)
+              document.getElementById(`finding-tab-${FINDINGS[next].id}`)?.focus()
+            }}
+          >
             {FINDINGS.map((f) => {
               const on = f.id === activeId
               return (
                 <button
                   key={f.id}
+                  id={`finding-tab-${f.id}`}
                   role="tab"
                   aria-selected={on}
+                  aria-controls="findings-panel"
+                  tabIndex={on ? 0 : -1}
                   onClick={() => setActiveId(f.id)}
-                  className="border-t py-4 text-left transition-opacity duration-150"
+                  className="border-t px-2 py-4 text-left transition-colors duration-150 hover:bg-[var(--color-wash)]"
                   style={{ borderColor: 'var(--color-line)', opacity: on ? 1 : 0.55 }}
                 >
                   <div className="flex items-baseline gap-3">
                     <span
                       className="tnum text-[10px]"
-                      style={{ color: on ? 'var(--color-paoe)' : 'var(--color-ink-faint)' }}
+                      style={{ color: on ? 'var(--color-paoe-text)' : 'var(--color-ink-faint)' }}
                     >
                       {String(FINDINGS.indexOf(f) + 1).padStart(2, '0')}
                     </span>
-                    <span className="label" style={{ color: on ? 'var(--color-paoe)' : 'var(--color-ink-faint)' }}>
+                    <span className="label" style={{ color: on ? 'var(--color-paoe-text)' : 'var(--color-ink-faint)' }}>
                       {f.kicker}
                     </span>
                   </div>
@@ -280,7 +312,7 @@ export function ChapterFindings() {
                       <Link
                         href={f.href}
                         className="mt-3 inline-block text-sm underline underline-offset-4"
-                        style={{ color: 'var(--color-paoe)' }}
+                        style={{ color: 'var(--color-paoe-text)' }}
                       >
                         See the working &rarr;
                       </Link>
@@ -291,15 +323,19 @@ export function ChapterFindings() {
             })}
           </div>
 
-          {/* Shared canvas */}
+          {/* Shared canvas -- the panel the tabs control. */}
           <div>
             <div
+              id="findings-panel"
+              role="tabpanel"
+              aria-labelledby={`finding-tab-${activeId}`}
+              tabIndex={0}
               className="rounded-xl border p-4 sm:p-6"
               style={{ borderColor: 'var(--color-line)', background: 'var(--color-wash)' }}
             >
               <div className="flex items-baseline justify-between gap-4">
                 <div>
-                  <p className="tnum text-3xl leading-none" style={{ color }}>
+                  <p className="tnum text-3xl leading-none" style={{ color: colorText }}>
                     {active.stat.value}
                   </p>
                   <p className="mt-2 max-w-[40ch] text-xs leading-snug" style={{ color: 'var(--color-ink-faint)' }}>
@@ -367,7 +403,7 @@ export function ChapterFindings() {
                           textAnchor={flip ? 'end' : 'start'}
                           fontSize={11}
                           className="tnum"
-                          fill={color}
+                          fill={colorText}
                         >
                           {formatSigned(valueOf(r), digits)}
                         </text>

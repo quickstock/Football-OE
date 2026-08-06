@@ -1,28 +1,34 @@
 import type { Metadata } from 'next'
-import { Bricolage_Grotesque, Source_Serif_4, JetBrains_Mono } from 'next/font/google'
+import { Archivo, Newsreader, JetBrains_Mono } from 'next/font/google'
 import { SiteHeader } from '@/components/SiteHeader'
 import { AttributionFooter } from '@/components/AttributionFooter'
 import { MotionProvider } from '@/components/MotionProvider'
-import { meta } from '@/lib/data'
 import './globals.css'
 
 /**
- * The same three families Basket OE uses, so the two properties read as one
- * body of work: Bricolage Grotesque for display, Source Serif 4 for prose,
- * JetBrains Mono for every figure.
+ * Half-Spaces' own three families — deliberately none shared with
+ * overexpected.com (Bricolage/Source Serif/JetBrains there; JetBrains survives
+ * here only because tabular figures are load-bearing and it is the best open
+ * one).
  *
- * Self-hosted at build time — next/font issues no runtime request, which this
- * static export requires.
+ *   Archivo     display — variable width axis; the brand cut is WIDE (wdth 118)
+ *   Newsreader  prose — a news serif with optical sizes, set at text size
+ *   JetBrains   every figure, tabular
+ *
+ * All three are SIL OFL. Self-hosted at build time — next/font issues no
+ * runtime request, which this static export requires.
  */
-const display = Bricolage_Grotesque({
+const display = Archivo({
   subsets: ['latin'],
-  variable: '--font-bricolage',
+  variable: '--font-archivo',
+  axes: ['wdth'],
   display: 'swap',
 })
 
-const serif = Source_Serif_4({
+const serif = Newsreader({
   subsets: ['latin'],
-  variable: '--font-source-serif',
+  variable: '--font-newsreader',
+  style: ['normal', 'italic'],
   display: 'swap',
 })
 
@@ -33,8 +39,24 @@ const mono = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'Football OE — Over Expected',
-  description: meta.corpus.description,
+  title: 'Half-Spaces — football, measured against expectation',
+  description:
+    'Progression and defensive work, measured against a role-and-context ' +
+    'expectation rather than a league average. Premier League and La Liga ' +
+    '2015/16, built on StatsBomb open data.',
+  icons: {
+    // The mark: five vertical channels, the two half-spaces filled — one per
+    // metric. Inline SVG so the static export ships no extra request.
+    icon:
+      'data:image/svg+xml,' +
+      encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">` +
+          `<rect width="32" height="32" fill="#f4f1ea"/>` +
+          `<rect x="6.4" y="4" width="6.4" height="24" fill="#ca8a04"/>` +
+          `<rect x="19.2" y="4" width="6.4" height="24" fill="#4338ca"/>` +
+          `</svg>`
+      ),
+  },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

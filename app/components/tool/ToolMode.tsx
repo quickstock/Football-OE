@@ -227,7 +227,7 @@ function RankedList({ rows, metric }: { rows: RankingRow[]; metric: Metric }) {
         <Link
           href={`/player/${top[0].player_id}`}
           className="mt-4 inline-block text-xs underline underline-offset-4"
-          style={{ color: 'var(--color-paoe)' }}
+          style={{ color: 'var(--color-paoe-text)' }}
         >
           Open a player page &rarr;
         </Link>

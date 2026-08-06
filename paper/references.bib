@@ -104,12 +104,18 @@
   doi = {10.1515/jqas-2016-0098},
 }
 
-@article{guo2017calibration,
+% Venue corrected from the resolver's "arXiv (Cornell University)" to the version
+% of record, read from PMLR directly (proceedings.mlr.press/v70/guo17a.html).
+% The arXiv DOI is kept because audit_citations.py resolves this entry through
+% DataCite on that DOI; it compares titles only, so the venue fields are ours.
+@inproceedings{guo2017calibration,
   title = {On Calibration of Modern Neural Networks},
   author = {Chuan Guo and Geoff Pleiss and Yu Sun and Kilian Q. Weinberger},
   year = {2017},
-  journal = {arXiv (Cornell University)},
-  publisher = {Cornell University},
+  booktitle = {Proceedings of the 34th International Conference on Machine Learning},
+  volume = {70},
+  pages = {1321--1330},
+  publisher = {PMLR},
   doi = {10.48550/arxiv.1706.04599},
 }
 
@@ -137,12 +143,17 @@
   doi = {10.1145/2382577.2382579},
 }
 
-@article{ke2017lightgbm,
+% Venue corrected from the resolver's "HAL (Le Centre pour la Communication
+% Scientifique Directe)", which is a repository rather than the venue, to the
+% proceedings, read from papers.nips.cc directly. NeurIPS mints no DOI, so
+% audit_citations.py resolves this entry through OpenAlex BY TITLE -- the title
+% below is unchanged, so that resolution is unaffected. The author list also
+% carried a U+2010 hyphen from the resolver; normalised to ASCII.
+@inproceedings{ke2017lightgbm,
   title = {LightGBM: A Highly Efficient Gradient Boosting Decision Tree},
-  author = {Guolin Ke and Qi Meng and Thomas Finley and Taifeng Wang and Wei Chen and Weidong Ma and Qiwei Ye and Tie‐Yan Liu},
+  author = {Guolin Ke and Qi Meng and Thomas Finley and Taifeng Wang and Wei Chen and Weidong Ma and Qiwei Ye and Tie-Yan Liu},
   year = {2017},
-  journal = {HAL (Le Centre pour la Communication Scientifique Directe)},
-  publisher = {Centre National de la Recherche Scientifique},
+  booktitle = {Advances in Neural Information Processing Systems 30},
 }
 
 @article{maher1982modelling,

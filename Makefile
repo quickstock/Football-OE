@@ -49,9 +49,13 @@ daoe: ## build the DAOE layer (defensive actions over expected)
 
 validation: ## persist the validation figures the papers and the site quote
 	$(PY) models/validation_metrics.py
+	$(PY) models/independence_metrics.py
 
 export: ## export static JSON for the Next.js frontend into app/data/
 	$(PY) models/export_app_data.py
+
+figures: ## regenerate the manuscript figures from committed artifacts
+	$(PY) paper/make_figures.py
 
 clean-processed: ## delete derived tables, keep raw downloads
 	rm -rf data/processed

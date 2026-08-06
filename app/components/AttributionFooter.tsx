@@ -44,7 +44,12 @@ export function AttributionFooter() {
         <p>{wyscout.attribution_text}</p>
 
         <p className="text-xs" style={{ color: 'var(--color-ink-faint)' }}>
-          {meta.corpus.description} Non-commercial research use, see the StatsBomb Public Data
+          {/*
+            The exported description begins "Football OE:", and meta.json is an
+            exported artifact the claims ledger cites — its values are frozen, so
+            the rebrand happens at display rather than in the data.
+          */}
+          {meta.corpus.description.replace(/^Football OE:/, 'Half-Spaces:')} Non-commercial research use, see the StatsBomb Public Data
           User Agreement and the Wyscout CC BY 4.0 licence for full terms.
         </p>
       </div>

@@ -1,45 +1,59 @@
 @import 'tailwindcss';
 
 /*
- * Football OE — design system ported from Basket OE (overexpected.com).
+ * HALF-SPACES — design system. Its own identity, deliberately not a sibling of
+ * overexpected.com (which is cool-neutral, Bricolage/Source Serif, blue/orange).
  *
- * Values were read out of Basket OE's `site/src/index.css` @theme block, not
- * eyeballed from screenshots, and converted OKLCH -> sRGB for the palette
- * validator. Basket OE is read-only reference; nothing here writes back to it.
+ * Direction: analytics journalism at print weight. Warm newsprint paper, warm
+ * near-black ink, and an ochre/indigo series pair that reads as ink-and-gold
+ * editorial rather than dashboard blue/orange.
  *
  * THEME LOCK: light. One theme, no prefers-color-scheme branch, no toggle.
  *
- * SERIES HUES — the one hard requirement that survives the port. Basket OE uses
- * its two poles as a DIVERGING encoding (above/below the league rate). Here they
- * are CATEGORICAL metric identity: PAOE is always the blue, DAOE always the
- * orange, on every chart, never sign and never competition. Same hues, different
- * job, and the job is stated because it changes what the colours may be used for.
+ * SERIES HUES — categorical metric identity, never sign, never competition:
  *
- *   --paoe  #005fc6   oklch(0.5   0.18  256)   (Basket OE's `warm`)
- *   --daoe  #d0440b   oklch(0.58  0.185  38)   (Basket OE's `cool`)
+ *   --paoe  #ca8a04  ochre   progression
+ *   --daoe  #4338ca  indigo  defence
  *
- * Re-validated with dataviz/scripts/validate_palette.js against BOTH surfaces
- * used here (paper #f7f7f7, wash #f0f0f1): 5/5 PASS on each — lightness band,
- * chroma floor, CVD separation (protan dE 26.6, tritan 32.7), normal-vision
- * floor (dE 35.1), contrast. Do not change either hue without re-running it.
+ * Validated with dataviz validate_palette.js against BOTH surfaces used here
+ * (paper #f4f1ea-equivalent, wash #ebe6d9-equivalent): 4/4 PASS on each —
+ * lightness band, chroma floor, CVD separation (protan dE 35.9, tritan 30.8),
+ * normal-vision floor (dE 41.6). Stronger than the blue/orange pair it replaces
+ * on every axis except tritan (32.7 -> 30.8, both comfortably clear).
+ * Do not change either hue without re-running the validator.
+ *
+ * TEXT variants — measured, not optional. Ochre #ca8a04 as TEXT on this paper
+ * is 2.60:1, unreadable for everyone. So each series has a text-safe token:
+ *
+ *   --paoe-text  #8a5f03  5.01:1 on paper
+ *   --daoe-text  #4338ca  7.01:1 on paper (chart hue is already text-safe)
+ *
+ * Rule: marks (fill/stroke/background) wear --paoe/--daoe; words and figures
+ * wear --paoe-text/--daoe-text or plain ink. Never put the chart ochre on text.
  */
 @theme {
-  --font-display: var(--font-bricolage), system-ui, sans-serif;
-  --font-serif: var(--font-source-serif), Georgia, serif;
+  --font-display: var(--font-archivo), system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
-  /* Ink-on-paper neutrals. All vivid colour belongs to the metric encoding. */
-  --color-paper: oklch(0.977 0 0);
-  --color-ink: oklch(0.235 0.006 270);
-  --color-ink-soft: oklch(0.45 0.008 270);
-  --color-ink-faint: oklch(0.58 0.006 270);
-  --color-line: oklch(0.885 0.003 270);
-  --color-line-soft: oklch(0.93 0.002 270);
-  --color-wash: oklch(0.955 0.001 270);
+  /* Warm ink-on-newsprint neutrals. Chroma leans toward the brand ochre (hue
+     ~95) so the warmth belongs to the identity rather than to a generic cream. */
+  --color-paper: oklch(0.962 0.009 95);
+  --color-ink: oklch(0.245 0.012 95);
+  --color-ink-soft: oklch(0.44 0.014 95);
+  /* L 0.50, measured: 4.90:1 on wash, 5.37:1 on paper. L 0.52 read 4.48:1
+     on wash — a hair under AA — caught by scripts/a11y.mjs at Gate 5. */
+  --color-ink-faint: oklch(0.5 0.016 95);
+  --color-line: oklch(0.875 0.014 95);
+  --color-line-soft: oklch(0.92 0.011 95);
+  --color-wash: oklch(0.93 0.014 95);
 
-  /* Metric identity. */
-  --color-paoe: oklch(0.5 0.18 256);
-  --color-daoe: oklch(0.58 0.185 38);
+  /* Metric identity — marks. */
+  --color-paoe: #ca8a04;
+  --color-daoe: #4338ca;
+  /* Metric identity — text-safe. */
+  --color-paoe-text: #8a5f03;
+  --color-daoe-text: #4338ca;
 
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
 }
@@ -47,9 +61,9 @@
 /*
  * `overflow-x: clip`, NOT `hidden`. `hidden` on html/body makes them a scroll
  * container and silently disables `position: sticky` for every descendant —
- * the sticky control bar below just stops pinning, with no error anywhere.
- * `clip` contains the same overflow without establishing a scrollport.
- * Load-bearing; do not swap back.
+ * the sticky control bar just stops pinning, with no error anywhere. `clip`
+ * contains the same overflow without establishing a scrollport. Load-bearing;
+ * do not swap back.
  */
 html {
   overflow-x: clip;
@@ -70,7 +84,7 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
@@ -78,12 +92,16 @@ p {
   text-wrap: pretty;
 }
 
-/* Condensed display cut, for the few headlines that carry a page. */
+/*
+ * Display cut for headlines that carry a page. Archivo is a variable font with
+ * a real width axis; the brand voice is WIDE (not condensed — that was the old
+ * identity), heavy, tight.
+ */
 .display-xl {
-  font-variation-settings: 'wdth' 78;
+  font-variation-settings: 'wdth' 118;
   font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 0.88;
+  letter-spacing: -0.03em;
+  line-height: 0.92;
 }
 
 /* Every figure is mono and tabular so columns of numbers line up. */

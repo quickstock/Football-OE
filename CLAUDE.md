@@ -150,6 +150,35 @@ two-provider total (3,887) against the old StatsBomb-only training pool (1,551).
   oracle to correct this the way StatsBomb's "Half End" events do — plus 15 from rounding a
   sub-0.5-minute cameo down to 0). The same per-90 zero-denominator guard applies to both providers.
 
+### Added in the story-mode rebalance (2026-08-04) — all five found by looking at the page
+
+- **A reveal that owns a real number will ship that number wrong, and this has now happened
+  TWICE.** `CountUp` did it with text; `ChapterGap` then did it in SVG, animating the filled
+  "actual" dot from the expected position with `whileInView`. Measured on the built
+  `out/index.html`: **all 8 rows shipped `gap drawn = 0.00px`** and 8 of 10 connectors were
+  zero-length — on the one chapter whose entire argument is that the gap IS the metric. The rule
+  is no longer a comment, it is `app/lib/useOffscreenReveal.ts`: it arms only when the element is
+  offscreen at mount and reduced motion is off, which forces the caller to render the truth by
+  default. **Use the hook. Do not hand-roll `initial`/`whileInView` on anything carrying a value.**
+- **`initial opacity 0` + `whileInView` gates content on a scroll event that many renderers never
+  fire.** Full-page screenshots, print, and crawlers that run JS once get blank bands. A full-page
+  capture showed all of chapter one as an empty column beside the pitch, and the ending section
+  the same. Both were unwrapped. A reveal must enhance an **already-visible** default —
+  `amount: 0` is not sufficient, because the event still has to happen.
+- **Stepped or tabbed content must render every panel, not just the active one.** Converting the
+  chain chapter to a step control silently cut five of its six prose blocks out of the static
+  export. Inactive panels are now `hidden`: still in the HTML for crawlers, out of the
+  accessibility tree for everyone else.
+- **A QA-harness needle must be VISIBLY rendered, not merely present.** `verify.mjs` reads
+  `document.body.innerText`, which excludes `hidden` subtrees. The `/` needle was
+  "Progressive Actions", which moved into a hidden beat, and the check went red — correctly. Point
+  needles at something on screen at first paint, and power-check them against another route.
+- **SPADL's `result` is not reader-facing truth.** `chain.json`'s opening interception carries
+  `result: "fail"` while the player then dribbles the ball out of his own box with it, so a
+  readout rendering it printed "interception · fail" at the head of a move that ends in a goal.
+  Show the action type and the value; do not surface `result` to a reader without checking what it
+  means for that action type.
+
 ### Frontend hazards (added in Phase 6 — all three found by real-browser QA, not by tests)
 
 The build being green and the types checking proves nothing about any of these. Open the page.
@@ -546,7 +575,77 @@ held-out ISL **0.8076** on scoring and
   `whitespace-nowrap`, so near a viewport edge it left the page — and under `clip` that means cut
   off and unreachable, not scrolled to. **Mutation-test every check in this harness before trusting
   a green run**; all seven are currently proven to fail on an injected defect.
-- **Next: Phase 7** (hardening, one-command reproduction, paper skeleton, tag v1.0). See
+- **2026-08-06 — The paper is REFRAMED as a metrics paper, all five gates done.** Branch
+  `laliga-expansion-and-frontend-rework`, unmerged. The manuscript now INTRODUCES PAOE and DAOE
+  and leads with the football result: raw progression × raw defensive volume correlate −0.29 (CM)
+  and −0.30 (W) within group; conditioned, −0.09 and −0.17; the joint tail sits at independence
+  (7 vs 6.8 at p90², CI-clean and named); the collapse **survives disattenuation** (CM −0.32→−0.12,
+  W −0.33→−0.22 — computed to preempt the attenuation objection). Headline lives in
+  `models/artifacts/independence_metrics.json` (+ `make validation`); ledger rebuilt to **231
+  claims / 11 sections**; `verify_numbers` rewritten for the new print-set (118/118, mutation-
+  power-checked — single-digit integer claims carry no substring power, guarded by artifact
+  tripwires instead). The old thesis (bad control, calibration-by-regime) is DEMOTED, not deleted:
+  method justification + limitations. Sloan abstract (461 w, 2 exhibits) and 4-page conference
+  derivative rewritten; bundle rebuilt with cover letter (novelty = the new thesis), 350dpi PNGs,
+  anonymised build clean, IJPAS abstract = canonical abstract (182 w rendered). **Gate-0 export
+  fix:** team attribution was corpus-wide dominant-by-minutes — FOUR published rows carried clubs
+  from outside their competition-season (Kovačić "Croatia", Santana "NorthEast United", Khazri
+  "Bordeaux", Koné "Lorient" — the last two invisible to name-scans); now scoped to the row's own
+  competition-season with a regression test. Title (Kevin's pick): **"The one percent player: progression and defensive work in player evaluation."**
+  Findings source: `docs/findings-exploration.md`.
+- **2026-08-05 — The site is HALF-SPACES: full creative redesign complete (five gates).** Branch
+  `laliga-expansion-and-frontend-rework`, unmerged, unpushed. Its own identity, deliberately not a
+  sibling of overexpected.com: warm newsprint neutrals (hue 95), **ochre `#ca8a04` (PAOE) +
+  indigo `#4338ca` (DAOE)** — validated 4/4 on both surfaces (protan ΔE 35.9 / tritan 30.8 /
+  normal 41.6); five more characterful pairs were tested and killed by the validator (magenta/teal
+  and crimson/pine collapse to ΔE ~5.5 under deuteranopia). Type: Archivo (WIDE, wdth 118) +
+  Newsreader + JetBrains Mono, all SIL OFL. The mark: five channels, the two half-spaces filled.
+  **Every series hue has a text-safe twin** (`--paoe-text #8a5f03`; chart ochre is 2.60:1 as text)
+  — marks wear the chart hue, words wear the text token, rule documented in `globals.css` and
+  mirrored in `lib/color.ts` (poles converted with real OKLab math, text clamp at L 0.518).
+  Landing: **Gap Comb** masthead (679 hairlines, expectation spine vs actual fray) →
+  **Price-a-Pass** (the signature interaction: click two points, the fitted grid prices the pass) →
+  the goal chapter (scroll-advancing again, stepper secondary, scroll position the single source of
+  truth) → the gap → **the half-spaces chapter** (five channels; in the attacking third they return
+  85% of the centre's rate at 3.6× its volume — computed, never asserted) → findings → handoff.
+  Player pages follow overexpected.com's card grammar mapped to football (lens chips, headline
+  4-up, rank bars with stated cohort scope, season-as-a-gap, trailing-5 form, per-player zone grid
+  from the additive `progression_zones` export — 679 files verified zero-value-change). Bad-control
+  and calibration blocks live on `/methodology` (`#bad-control`, `#domain`), all figures from
+  exported meta keys. Gate 5: `scripts/a11y.mjs` (canvas-read contrast per the oklch hazard +
+  keyboard probe) found ink-faint at 4.48:1 on wash and the findings stat at 2.4:1 — both fixed at
+  the token level; all four routes now clear AA; lens/findings/stepper keyboard paths verified
+  in-browser. The side-stripe `Limit` callouts became border-top. `meta.corpus.description` is
+  ledger-frozen and still says "Football OE:" — **rebranding happens at display time** (footer +
+  methodology), never in the data.
+- **2026-08-04 — The paper is COMPLETE through Gate 5.** Branch
+  `laliga-expansion-and-frontend-rework`, still unmerged. One canonical manuscript
+  (`paper/footballoe.tex`, 12 pages, 5,596 words inclusive) plus three derived packages under
+  `paper/submission/` — Zenodo, IJPAS (anonymised, 190-word trimmed abstract), Sloan (500-word
+  abstract + 5-page conference paper). Everything is derived from one shared body, so no two
+  versions can drift on a number. Eight checks green: `verify_numbers` 34/34,
+  `verify_cross_version` zero drift, `verify_length` inside 5,000–8,000, `verify_abstract` 2
+  exhibits, `verify_anonymous` clean, `audit_citations` 17/17 at similarity 1.00,
+  `build_claims_ledger` 114 claims, `make test` 393 passed + 1 xfailed.
+  **Two figures, `make figures`, generated from committed artifacts and asserted against the
+  ledger's published values** — a bad-control fit-vs-reliability panel and a calibration-by-regime
+  reliability diagram. `build_submission.py` refuses to package if either is missing.
+  **The three IJPAS items (abstract limit, keyword count, citation style) are author-accepted as
+  of 2026-08-04**, closed as decisions on one observed manuscript rather than promoted to
+  VERIFIED. T&F blocks automated reads; all three are cheap to reverse at desk-check.
+  Full status, sources and every open question: `paper/SUBMISSION_CHECKLIST.md`.
+- **Gate 5 found a THIRD inert verification check.** `audit_citations.py` read each manuscript
+  literally and did not follow `\input`, so it never saw `footballoe_body.tex` — it audited 7 keys
+  (the self-contained conference paper's) and reported the canonical's other 10 as uncited, while
+  passing green. It now expands `\input` recursively; power-checked at 0 keys literal vs 17
+  expanded. Two real citation defects were hiding behind it, both resolver metadata mistaken for
+  venues: Guo et al. 2017 filed under "arXiv (Cornell University)" instead of ICML/PMLR, and
+  LightGBM under "HAL (Le Centre pour la Communication Scientifique Directe)" instead of NeurIPS.
+  **After `URL.pathname` and `scrollWidth`, that is three checks found inert rather than failing.
+  Each was correct when written and something moved underneath it. Assume it will happen again:
+  mutation-test a check before trusting its green.**
+- **Next: Phase 7** (hardening, one-command reproduction, tag v1.0). Note 7.3 "paper skeleton" is
+  now overtaken by events — the paper is written, so that item is done and then some. See
   `docs/roadmap.md`.
 - **BLOCKED, needs Kevin's decision: the training corpus.** `docs/corpus-inventory.csv` is the
   verified gate artifact (80 StatsBomb entries, every season checked for multi-team coverage, match

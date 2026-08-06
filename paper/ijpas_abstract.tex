@@ -1,19 +1,20 @@
-% Generated from paper/ijpas_abstract_DRAFT.md by build_submission.py.
-% 190 words against a 150-200 target. Do not edit here; edit the draft.
-Player metrics of the form \emph{actual minus expected} must choose what the
-expectation conditions on, and that choice is normally made on model fit. We
-build two such metrics from \num{1946} matches of public StatsBomb event data and
-\num{6342340} valued on-ball actions: Progressive Actions Over Expected and
-Defensive Actions Over Expected, neither conditioning on player identity.
-Conditioning the progression expectation on touch volume and pitch-zone
-occupancy raises out-of-fold $R^2$ from 0.3963 to 0.5405 while lowering split-half
-reliability from 0.6956 to 0.4905; because both are partly caused by being a
-good progressor, they subtract a player's own quality from their own baseline, so
-we publish the worse-fitting model. Fitting the possession-value backbone on one
-competition rather than seven is indistinguishable in aggregate on \num{303} held-out
-matches, but calibration within regime is not: both arms price a lower-standard
-league at 0.8157 and 0.8259 of observed scoring and 0.6664 and 0.6921 of observed
-conceding, so pooling that league into training does not repair it. An aggregate
-score was insensitive to a one-third conceding error under either choice. Half
-the published cohort, \num{337} of \num{679} players, is not measurably different from its
-own baseline.
+% The canonical abstract IS the IJPAS abstract in the metrics framing:
+% 178 words, inside the 150-200 target, so no separate trim exists to drift.
+% Kept as a file because build_submission.py substitutes it at source level.
+Raw football statistics say a player trades ball progression against defensive
+work: across \num{679} qualified Premier League and La Liga 2015--16
+player-seasons, the two raw per-90 rates correlate at $-0.29$ among central
+midfielders and $-0.30$ among wingers. We introduce two metrics of identical
+construction --- Progressive Actions Over Expected (PAOE) and Defensive Actions
+Over Expected (DAOE), built on \num{6342340} valued on-ball actions from
+\num{1946} public StatsBomb matches --- that measure each player against a
+role-, league-, team- and game-state-conditioned expectation which never sees
+player identity. Conditioned, the trade-off nearly vanishes: $-0.09$ and
+$-0.17$, near zero in every outfield group. The apparent trade-off is carried
+by roles, not players, and the number of players clearing the 90th percentile
+on both metrics matches the independence prediction exactly (7 observed, 6.8
+expected). Every published figure carries a bootstrap interval; \num{337} of
+\num{679} players are not measurably different from their own baseline, and we
+report where the metrics discriminate and where they do not. The expectation
+models are validated on reliability against raw-rate ceilings, a known-player
+check, and cross-era transfer to an independent provider.

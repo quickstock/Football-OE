@@ -19,9 +19,17 @@ export type Metric = 'paoe' | 'daoe'
 /** Where each metric's scale saturates, in its own per-90 units. */
 const SCALE: Record<Metric, number> = { paoe: 0.25, daoe: 10 }
 
+/*
+ * The Half-Spaces poles: exactly the validated series hexes, converted to OKLCH
+ * (standard OKLab math, computed not eyeballed):
+ *   paoe  #ca8a04 -> oklch(0.681 0.142  75.8)
+ *   daoe  #4338ca -> oklch(0.457 0.215 277.0)
+ * Change these ONLY together with globals.css, and re-run the palette
+ * validator on the hex pair first.
+ */
 const POLE: Record<Metric, { l: number; c: number; h: number }> = {
-  paoe: { l: 0.5, c: 0.18, h: 256 },
-  daoe: { l: 0.58, c: 0.185, h: 38 },
+  paoe: { l: 0.681, c: 0.142, h: 75.8 },
+  daoe: { l: 0.457, c: 0.215, h: 277 },
 }
 
 const NEUTRAL_L = 0.72
@@ -52,7 +60,10 @@ export function metricTint(value: number, m: Metric, maxAlpha = 0.16): string {
  * not clear 4.5:1 on the paper ground.
  */
 export function metricText(value: number, m: Metric): string {
+  // Clamp to the text-safe lightness: the ochre pole at L 0.681 is 2.60:1 on
+  // this paper. L 0.518 is the measured lightness of --paoe-text (#8a5f03,
+  // 5.01:1); the indigo pole is already below the clamp and passes at 7.01:1.
   const p = POLE[m]
-  const l = Math.min(p.l, 0.52)
+  const l = Math.min(p.l, 0.518)
   return `oklch(${l} ${p.c} ${p.h})`
 }

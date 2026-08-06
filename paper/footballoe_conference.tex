@@ -1,14 +1,12 @@
-% Conference derivative, condensed from footballoe.tex.
-% Same claims ledger, same numbers. Related work drops to a paragraph;
-% practitioner implications gain weight.
+% Conference derivative, condensed from footballoe.tex --- the metrics framing.
+% Same claims ledger, same numbers. Related work drops to citations-in-passing;
+% practitioner implications gain weight relative to the canonical (the
+% established convention for this venue's audience).
 %
-% SSAC publishes NO page limit for the full paper (verified 2026-08-03 against
-% sloansportsconference.com/research-paper-competition). The published, checkable
-% constraints are the 500-word abstract, up to two tables or figures combined,
-% and a link to an open-source repository containing the data. This derivative
-% therefore targets the density of a 6-page conference paper rather than a limit
-% the venue does not state; footballoe_sloan_abstract.tex is the 500-word
-% submission and its word count is enforced by verify_abstract.py.
+% SSAC publishes NO page limit for the full paper (verified 2026-08-03,
+% re-verified 2026-08-06). The published constraints are the 500-word abstract
+% (a separate document), up to two exhibits in that abstract, and an
+% open-source repository link.
 \documentclass[10pt,letterpaper]{article}
 
 \usepackage[T1]{fontenc}
@@ -32,10 +30,8 @@
 \setlength{\parskip}{0pt}
 \bibliographystyle{apalike}
 
-\title{\vspace{-1.2cm}\bfseries What to leave out of an expectation\\[2pt]
-\large A feature that improves every fit statistic and makes the metric worse,
-and a subgroup miscalibration that neither an aggregate score nor more training
-data will show you.}
+\title{\vspace{-1.2cm}\bfseries The one percent player\\[2pt]
+\large Progression and defensive work in player evaluation.}
 
 \author{Kevin Krajnc\\
 \small Independent researcher \quad\textbar\quad \texttt{kevinkrajnc@gmail.com}\\
@@ -49,260 +45,251 @@ data will show you.}
 
 \begin{abstract}
 \noindent
-Metrics of the form \emph{actual minus expected} must choose what the
-expectation conditions on, and the choice is normally made on fit. We show two
-cases from one football pipeline where fit gives the wrong answer.
-
-Conditioning a progression expectation on touch volume and pitch-zone occupancy
-raises out-of-fold $R^2$ from 0.3963 to 0.5405 and lowers split-half reliability
-from 0.6956 to 0.4905. Touches and zones are partly \emph{caused by} being a
-good progressor, so the residual subtracts a player's own quality from their own
-baseline. No fit statistic reports this. We publish the worse-fitting model.
-
-Separately, fitting the possession-value backbone on one homogeneous competition
-versus pooling seven is indistinguishable in aggregate on \num{303} held-out
-matches (AUC differs by $+0.00127$ and $-0.00029$). Calibration by regime is not.
-Out of sample the fitted arm prices its own regime at 1.0544 of observed scoring
-and international tournaments at 1.0396, but a lower-standard league at 0.8157,
-with conceding at 0.6664. Pooling that league into training moves it only to
-0.8259: at \SI{7}{\percent} of the pool a minority regime does not have its base
-rate absorbed, so the error survives both choices while both aggregate scores stay
-clean.
-
-Built on \num{1946} public StatsBomb matches and \num{6342340} valued actions.
+Raw football statistics say a player trades ball progression against defensive
+work: the raw per-90 rates correlate at $-0.29$ among central midfielders and
+$-0.30$ among wingers across \num{679} qualified Premier League and La Liga
+2015--16 player-seasons. We introduce Progressive Actions Over Expected (PAOE)
+and Defensive Actions Over Expected (DAOE) --- built on \num{6342340} valued
+actions from \num{1946} public StatsBomb matches, each measuring a player
+against a role-, league-, team- and game-state-conditioned expectation that
+never sees player identity. Conditioned, the trade-off nearly vanishes
+($-0.09$ and $-0.17$), and the number of players clearing the 90th percentile
+on both metrics matches independence exactly: 7 observed, 6.8 expected. The
+trade-off is carried by roles, not players. Every figure ships with a
+\SI{90}{\percent} bootstrap interval; \num{337} of \num{679} players sit
+inside their own.
 \end{abstract}
 
 \section{The problem}
 
-Sports analytics measures players by subtraction. The construction is standard
-enough that the subtraction itself is rarely examined, and the feature set of
-the expectation is normally chosen the way any predictive model's is: keep what
-predicts better.
-
-That rule is wrong in a specific, common case. If a candidate feature is partly
-a \emph{consequence} of the ability being measured, conditioning on it removes
-that ability from the residual. Fit improves, because the feature genuinely
-predicts. The metric degrades, because it is now measuring less of what it
-claims to. Nothing in a fit statistic distinguishes the two situations.
-
-We build two metrics on public football event data and demonstrate the case
-concretely, then show a second instance of the same failure mode one level up,
-in the corpus the value model is fitted on.
+Public player evaluation compares everyone to everyone: raw counts per 90, or
+percentiles against a league template. Both mostly measure circumstance. A
+defensive midfielder out-tackles a winger because of where he stands; a
+Barcelona midfielder out-passes a Sunderland one because of who has the ball.
+When raw statistics show that progression and defensive work trade off ---
+and they do, strongly, in midfield --- it is impossible to tell whether that
+is a fact about players or about the jobs players are given. Getting this
+wrong prices squads: if the trade-off is real at the player level, two-way
+ability is a bundled trait to scout; if it is role, two-way ability is the
+intersection of independent skills and should be priced as the \SI{1}{\percent}
+commodity multiplication makes it.
 
 \section{Construction}
 
-Progressive Actions Over Expected (PAOE) sums the possession-value gain of every
-successful pass, cross or dribble advancing the ball more than five metres
-toward goal, then subtracts a fitted expectation for that player-match. Failed
-actions contribute nothing. Defensive Actions Over Expected (DAOE) sums eight
-disjoint defensive event types and subtracts the same kind of prediction.
+Progressive Actions Over Expected (PAOE) sums the possession-value gain of
+every successful pass, cross or dribble advancing the ball more than five
+metres toward goal, then subtracts a fitted expectation for that player-match.
+Defensive Actions Over Expected (DAOE) sums eight disjoint defensive event
+types and subtracts the same kind of prediction. Actions are priced by a
+$12 \times 16$ expected-threat grid and a VAEP-style pair of gradient-boosted
+classifiers \citep{decroos2019actions,ke2017lightgbm}; the fitted surface
+correlates 0.9956 with an independently published grid, and out of fold the
+scoring model reaches ROC-AUC 0.8162, the conceding model 0.8010.
 
-Actions are priced by a $12\times16$ expected-threat grid and a VAEP-style pair
-of gradient-boosted classifiers \citep{decroos2019actions,ke2017lightgbm}. The
-fitted threat surface correlates 0.9956 with an independently published grid.
-Out of fold, grouped by match, the scoring model reaches ROC-AUC 0.8162 and the
-conceding model 0.8010.
+Both expectations are fitted at player-match grain, folds grouped by player,
+conditioned on role, competition, both teams' style and game state ---
+never player identity. Season figures are sums of match residuals, per 90,
+with \SI{90}{\percent} bootstrap intervals. \num{1946} matches are scored,
+\num{1517} fitted on, and Premier League + La Liga 2015--16 published.
 
-Both expectations are fitted at player-match grain with folds grouped by player,
-conditioned on role, competition, both teams' style, game state and minutes.
-Neither sees player identity. Season figures are sums of match residuals,
-reported per 90 with a \SI{90}{\percent} bootstrap interval. One row is one
-player in one competition-season.
+One specification decision is load-bearing enough to state here. The obvious
+features to add are touch volume and pitch-zone occupancy; both predict
+strongly, and both are partly \emph{consequences} of being a good progressor,
+so conditioning on them subtracts the player's own quality from his own
+baseline \citep{cinelli2022crash}. Adding them raises out-of-fold $R^2$ from
+0.3963 to 0.5405 and cuts split-half reliability from 0.6956 to 0.4905
+(Figure~\ref{fig:badcontrol}). We publish the worse-fitting specification ---
+fixed before the correlation structure below was examined, because a
+quality-contaminated expectation would fake exactly the independence we
+report.
 
-Three sets are distinct and stay distinct: \num{1946} matches are \emph{scored},
-\num{1517} are \emph{fitted} on, and Premier League and La Liga 2015--16 are
-\emph{published}. Scoring a match does not require having trained on it.
+\begin{figure}[tb]
+\centering
+\includegraphics[width=0.82\linewidth]{figures/fig1_badcontrol.pdf}
+\caption{The better-fitting expectation is the less reliable metric. The
+defensive metric sits top-right --- best fit and best reliability --- which rules
+out reading the panel as a fit-versus-reliability law: what costs reliability
+is conditioning on consequences of the measured skill.}
+\label{fig:badcontrol}
+\end{figure}
 
-\section{Result 1: the feature that helps the model and hurts the metric}
+\section{Main result: the trade-off collapses under conditioning}
 
 \begin{table}[h]
-\centering
-\small
+\centering\small
 \begin{tabular}{lrrr}
 \toprule
-Specification & Features & OOF $R^2$ & Split-half $r$ \\
+Group & $n$ & raw $\times$ raw & PAOE $\times$ DAOE \\
 \midrule
-Published (no touches, no zones) & 54 & 0.3963 & \textbf{0.6956} \\
-Opportunity (touches + zones)    & 67 & \textbf{0.5405} & 0.4905 \\
+Central midfielders & 165 & $-0.29$ & $-0.09$ \\
+Wingers             & 132 & $-0.30$ & $-0.17$ \\
+Centre-forwards     & 82  & $-0.13$ & $-0.05$ \\
+Full-backs          & 126 & $+0.01$ & $+0.07$ \\
+Centre-backs        & 124 & $+0.18$ & $+0.27$ \\
+Goalkeepers         & 50  & $+0.60$ & $+0.58$ \\
 \bottomrule
 \end{tabular}
-\caption{Adding touch volume and zone occupancy buys 0.144 in fit and costs
-0.205 in reliability. Fit is out-of-fold, folds grouped by player; reliability
-is odd-versus-even split-half across the \num{679} published player-seasons.}
+\caption{Within-group Pearson correlation between progression and defensive
+volume, raw rates against the over-expected metrics
+(Figure~\ref{fig:independence}). Spearman agrees throughout.}
+\label{tab:independence}
 \end{table}
 
-The mechanism is causal, not statistical. A player who reliably moves the ball
-forward is given it more often and in better places. An expectation conditioned
-on touches and zones therefore predicts a good progressor to do more, and the
-residual removes exactly the quality being measured. This is the bad control of
-\citet{cinelli2022crash}; touch volume alone accounts for \SI{50.5}{\percent} of
-the opportunity model's gain.
+\begin{figure}[tb]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/fig3_independence.pdf}
+\caption{The headline, drawn. Hollow marks: raw per-90 correlations. Filled:
+over expected. The two surviving correlations are interpretable --- ball-playing
+and busy centre-backs overlap, and the sweeper-keeper does more of both in the
+group where both metrics discriminate worst.}
+\label{fig:independence}
+\end{figure}
 
-Neither model is overfitted and both are honestly cross-validated. A
-practitioner who added touches because $R^2$ improved would have had no signal
-from any fit statistic that the metric had got worse. The discriminating
-measurement is reliability of the residual against reliability of the raw rate,
-and it costs one extra computation.
+If the conditioned skills are independent, $0.1 \times 0.1$ of \num{679}
+players --- 6.8 --- should clear the 90th percentile on both (PAOE within
+position group, DAOE within league, the two published scopes). Observed: 7,
+every one with both intervals excluding zero: Ramsey ($+0.074$ PAOE/90,
+$+8.56$ DAOE/90), F\`abregas ($+0.208$/$+4.41$), Alves ($+0.066$/$+7.12$),
+Filipe Lu\'is ($+0.062$/$+4.32$), Parejo ($+0.053$/$+5.43$), Ceballos
+($+0.067$/$+6.05$), Blind ($+0.048$/$+6.63$). At the 80th percentile: 27.2
+expected, 31 observed; at the 75th: 42.4 expected, 44. The joint distribution
+is the product of its marginals at three thresholds.
 
-That such conditioning is theoretically suspect is not new. What is worth
-reporting is that fit and reliability disagree about it by a wide margin, and
-that fit is the statistic normally used to decide.
+The specialists are the same result from the other pole, CI-clean on
+\emph{both} sides of their split: Messi with the cohort's best progression
+season ($+0.336$ per 90) and the 1st percentile of La Liga for defensive
+volume ($-10.87$); \"Ozil ($+0.105$/$-5.98$), Hazard ($+0.149$/$-8.21$),
+Ag\"uero ($+0.113$/$-6.74$), Modri\'c ($+0.098$/$-5.09$); and in reverse
+Sa\'ul ($-0.058$/$+9.19$), Ra\'ul Garc\'ia ($-0.083$/$+8.37$), Azpilicueta
+($-0.025$/$+5.18$).
 
-\section{Result 2: a miscalibration neither an aggregate score nor pooling will show you}
+Robustness: the within-group correlations barely move across minutes cutoffs
+(central midfielders $-0.09$/$-0.14$/$-0.10$/$-0.18$ at
+$\geq$900/1350/1800/2250), no club contributes more than eight of the
+significant tail, and the joint-tail arithmetic holds at three thresholds.
+One caveat in the open: residualising both quantities against overlapping
+context removes shared context variance by construction --- which is not a
+confound but the claim itself. The raw correlation measures players-in-roles;
+the conditioned one measures players.
 
-The backbone can be fitted on one homogeneous regime or pooled across everything
-available. Two arms, one common held-out set: \num{303} Big-5 matches held out by
-fixed seed, the \emph{fitted} arm trained on the remaining \num{1214}, the
-\emph{pooled} arm on \num{1643}, adding six international tournaments and a league
-at a lower standard. The held-out matches are removed from the pooled arm's
-training rows too, or it would be evaluated on matches it trained on
-\citep{kaufman2012leakage}.
-
-In aggregate the arms are indistinguishable. AUC differs by $+0.00127$ on scoring
-and $-0.00029$ on conceding, against fold-to-fold variation of roughly 0.005
-within a single run, and the two targets disagree in sign. We state that
-precisely: the result is \emph{not} that pooling fails to help, and \emph{not}
-that the fitted arm is better. At this sample size, on this set, the choice looks
-like it does not matter.
+\section{What the rankings surface}
 
 \begin{table}[h]
-\centering
-\small
-\begin{tabular}{lrrrrr}
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{clrlr}
 \toprule
-& & \multicolumn{2}{c}{Scoring pred/obs} & \multicolumn{2}{c}{Conceding pred/obs} \\
-\cmidrule(lr){3-4}\cmidrule(lr){5-6}
-Regime & Games & fitted & pooled & fitted & pooled \\
+\# & Premier League & /90 & La Liga & /90 \\
 \midrule
-Big-5 club (held out)     & \num{303} & 1.0544 & 1.0600 & 1.1646 & 1.1918 \\
-International tournaments & \num{314} & 1.0396 & 1.0317 & 1.0766 & 1.0945 \\
-Lower-standard league     & \num{115} & \textbf{0.8157} & \textbf{0.8259} & \textbf{0.6664} & \textbf{0.6921} \\
+1 & Firmino (Liverpool) & $+14.04$ & Carmona (Sporting Gij\'on) & $+13.81$ \\
+2 & Ayew (Aston Villa) & $+12.90$ & Cartabia (Deportivo) & $+11.62$ \\
+3 & Gana Gueye (Aston Villa) & $+12.59$ & Crist\'oforo (Sevilla) & $+11.20$ \\
+4 & King (Bournemouth) & $+11.83$ & Correa (Atl\'etico) & $+10.71$ \\
+5 & Behrami (Watford) & $+11.30$ & Casemiro (Real Madrid) & $+10.28$ \\
 \bottomrule
 \end{tabular}
-\caption{Every cell out of sample. The pooled arm trains ON the bottom two
-regimes; the fitted arm has never seen either.}
+\caption{DAOE per 90, full top five per league, 2015--16. All intervals
+exclude zero; intervals within each group overlap, so ``top of the league''
+is defensible and an exact ordering is not. Among Premier League central
+midfielders, Kant\'e is 4th of 85 at $+10.58$.}
+\label{tab:daoetop}
 \end{table}
 
-International football transfers: the tournaments are marginally better calibrated
-than the fitted regime's own held-out matches. The lower-standard league is
-\SI{18}{\percent} under on scoring and \SI{33}{\percent} under on conceding.
+Read with 2016 eyes: Firmino tops the league six months into Klopp; Gana
+Gueye is top-three while playing for the league's worst team, and Everton
+signed him that summer; Casemiro's top-five entry is his first season as a
+Madrid regular. We frame this as \emph{suggestive, not tested}: Ayew, King,
+Behrami and Carmona occupy the same rows and nobody retells their seasons ---
+the survivorship pattern a skeptical reader should suspect. The rigorous
+version is a systematic forward test (did high 2015--16 DAOE predict transfer
+activity or minutes growth across the whole cohort?), which requires
+subsequent-season data this corpus lacks. The full table is published so the
+claim can eventually be scored rather than remembered. Throughout: DAOE is
+defensive \emph{volume} above context, not quality --- friendly to this
+section, since volume above context is what pressing systems buy.
 
-\paragraph{Pooling does not fix it, which is not what we expected.}
-An earlier draft argued that pooling would absorb that league's base rate and hide
-the problem. We measured it instead. The pooled arm trains on those \num{115}
-matches and still under-predicts their scoring by \SI{17}{\percent}, an improvement
-of about one point. At \SI{7}{\percent} of the pooled training pool, a minority
-regime does not have its base rate absorbed by a shared model with shared splits
-and shared early stopping.
+\section{Validation, condensed}
 
-Conceding is worse calibrated than scoring on every regime, including the fitted
-one at 1.1646. The lower-standard league is an extreme case of a general weakness,
-not a uniquely broken one.
+Split-half reliability (odd/even matches, published cohort): DAOE 0.8201
+against its raw-rate ceiling 0.9392; PAOE 0.6956 against 0.8652. A residual
+should sit below its ceiling --- subtracting an estimated quantity adds
+noise --- and both do. Known-player check: Kant\'e ranks 1st of 85 Premier
+League central midfielders on raw defensive actions and 4th on DAOE, the
+demotion being the expectation doing its job. Cross-era: the 2015--16
+progression model applied to Wyscout 2017--18 gives $r = 0.5446$ across 712
+name-matched players. Discrimination is honest about its limits: DAOE
+separates midfielders and attackers (66--69\% of intervals exclude zero) far
+better than full-backs (53\%) and goalkeepers (36\%).
 
-\paragraph{The general claim.}
-When a model is fitted across heterogeneous regimes, an aggregate score can be
-insensitive to severe miscalibration within a regime. Grouping held-out
-predictions by regime and comparing predicted against observed inside each one is
-a one-line check that no aggregate score substitutes for --- and neither does
-adding the regime to the training set, which is the remedy reached for first and
-which did not work here.
+The context test a skeptic should ask for: the expectation splits Barcelona
+rather than deflating it. Busquets falls from 39th of 165 central midfielders
+on raw progression to 154th on PAOE (interval clear of zero); Mascherano is
+1st of 124 centre-backs on \emph{both} raw progression and PAOE; and
+Barcelona still posts the highest minutes-weighted team PAOE of all 40 clubs
+($+0.0477$). The metric discriminates within the jersey. What it says about
+Busquets is precise and limited --- he progressed the ball less than his
+circumstances predicted --- and whether that indicts him or describes his
+press-resistance job is a football conversation the numbers do not settle.
 
-\paragraph{Scope.}
-One league, \num{115} matches, one corpus, one share of one training pool. We did
-not vary that share, which is the obvious next experiment.
-
-\section{Validation}
-
-Split-half reliability across \num{679} published player-seasons: DAOE 0.8201
-against a raw-rate ceiling of 0.9392; PAOE 0.6956 against 0.8652. Both pay the
-expected cost of subtracting an estimated quantity and neither exceeds its own
-ceiling, which is the behaviour a well-formed residual should show
-\citep{franks2016meta}.
-
-Applying the 2015--16 progression model to a different provider and season
-\citep{pappalardo2019public} gives $r = 0.5446$ across \num{712} name-matched
-players. Across \num{85} Premier League central midfielders, N'Golo Kant\'e ranks
-1st on raw defensive actions per 90, 4th on pressures alone, and 4th on DAOE ---
-the first two orderings are why DAOE's target is all eight event types.
-
-\num{337} of \num{679} published players have a \SI{90}{\percent} interval on
-their progression figure containing zero. Half the cohort is not measurably
-different from its own baseline.
+The main limitation for anyone reusing the released model: it miscalibrates
+outside its fitted football. On a lower-standard league it prices scoring at
+0.8157 and conceding at 0.6664 of observed (both arms of a two-arm experiment
+agree, 0.8259 and 0.6921 pooled) --- and adding that league to training did
+not repair it. Held-out, grouped-by-regime calibration is the one-line check
+no aggregate score substitutes for.
 
 \section{Practitioner implications}
 
-\paragraph{Choose expectation features on reliability, not fit.}
-Before adding a feature to an expectation, ask whether it could be a consequence
-of the ability being measured. If it could, fit will improve regardless of
-whether the metric does. Compute split-half reliability of the residual and of
-the raw rate. If the residual's reliability falls further than the fit improves
---- as it does here, 0.205 against 0.144 --- the feature is a bad control and
-belongs out, whatever the $R^2$ says.
+\emph{Price two-way ability as a product of independent skills.} The
+progression--defence trade-off lives in roles, not players. A raw profile
+showing the trade tells you what the job demanded; it does not tell you what
+the player can do in a different job. And a genuine press-and-progress player
+is a \SI{1}{\percent} commodity --- the market alternative is buying the two
+skills in two players at ordinary prices, which the independence result says
+is nearly always available.
 
-\paragraph{Check calibration by regime, and do not assume pooling fixes it.}
-Pooling seasons, leagues or competitions into one fitted expectation is usually
-treated as free extra data, and a badly-priced regime is usually assumed to be a
-coverage problem that more of its data will solve. Hold one regime out and compare
-predicted against observed inside it. If it is badly miscalibrated, adding it to
-training may not help: at \SI{7}{\percent} of our pooled fit it moved the error by
-one point out of eighteen. Fix the features or scope the claim; do not assume the
-sample was the problem.
+\emph{Use role-conditioned baselines before concluding anything from volume.}
+Kant\'e drops from 1st to 4th when his role is priced; goalkeepers jump two
+hundred raw-rank places on defensive volume for the same reason. Any raw
+leaderboard mixes players with jobs.
 
-\paragraph{Publish the raw rate's reliability next to the metric's.}
-A residual metric reported without its raw-rate ceiling hides whether the
-subtraction cost anything. If the residual is as reliable as the raw rate, the
-expectation probably has too little variance to be doing any work, and the
-metric is the raw statistic wearing a different name.
+\emph{Scope every comparison.} Progression percentiles within position group
+(the model measurably under-predicts wingers; three fixes failed and the
+defect ships as an expected-failure test). Defensive percentiles within
+league. Cross-scope comparisons are the two documented ways to misuse these
+numbers.
 
-\paragraph{Report the share of the cohort inside its own noise.}
-Half of ours is. A ranked table without intervals will be over-read, and the
-decimal places will be treated as signal.
+\emph{Read intervals before rankings.} \num{337} of \num{679} published
+players have a progression interval containing zero. The difference between
+40th and 90th place is frequently nothing; a ranked table without intervals
+invites transfer-market conclusions the data cannot support.
 
-\paragraph{Scope percentiles to the comparison the model supports.}
-Our progression model under-predicts wingers, so progression percentiles are
-computed within position group and never pooled. Our defensive model's
-competition feature corrects the per-competition mean but not the tail, so
-defensive percentiles are computed within competition. Neither layer is combined
-with the other into a single rating.
+\emph{Volume is not quality on the defensive side.} DAOE finds who does
+defensive work above their context's baseline --- the commodity pressing
+systems recruit --- and is silent about the defender whose positioning
+prevents events from existing. Recruiting a ball-winning presser and
+evaluating a deep-block centre-back are different questions; only the first
+is answerable here.
 
 \section{Limitations}
 
-DAOE measures defensive volume, not positioning or quality: event data records
-actions, and a defender who occupies a passing lane so it is never used
-generates no event. Tracking data is what would address this
-\citep{fernandez2021framework}. Progression is not comparable across position
-groups; the winger bias is published as a strict expected-failure test rather
-than patched. The corpus is 2015--16, because no free source publishes recent
-event data.
-
-Two defects in our own work belong here. Our season table was originally keyed by
-player with competition attributed afterwards, so a player who changed leagues
-mid-season was published under one league on a figure computed across both: in
-the clearest case \SI{47.9}{\percent} of the figure came from a competition the
-label did not name. Re-keying by player, competition and season fixed it, and
-the fix was verified by the Premier League qualifying count returning to exactly
-the value it held before the corpus changed.
-
-Second, our own split-half reliability was initially computed per player across
-the whole corpus, interleaving 2015--16 club football with tournaments from
-2018--2024 inside the same halves. Earlier drafts quoted 0.6881 and 0.8087;
-corrected, the figures are 0.6956 and 0.8201. The error is exactly the kind this
-paper is about: a number pooled across heterogeneous regimes, entirely
-plausible-looking, with nothing in its value to indicate the contamination.
-
-Third, and reported in Section~4 because it changed a result rather than a number,
-an earlier draft's central claim about pooling was an inference we had not
-measured, and measuring it refuted it. We also compared an in-sample calibration
-figure against out-of-sample ones in the same table. Both were caught in our own
-adversarial review pass, not in external review.
+The corpus is 2015--16 open data --- construction, not current form. PAOE is
+not comparable across position groups. DAOE measures volume, not quality.
+Half the cohort sits inside its own interval. The backbone's miscalibration
+outside Big-5 club football survives retraining. Four published rows carried
+team labels from outside their competition-season until this draft's
+preparation (now fixed with a regression test); our reliability figures were
+once computed with tournament seasons interleaved (corrected here, originals
+recorded in the repository). We report our own defects because a metrics
+paper asks readers to trust a pipeline, and the honest basis for that trust
+is showing what the guards catch.
 
 \section*{Reproducibility}
 
-All data are public. The pipeline runs from a clean clone in dependency order,
-every number in this paper is generated from a committed artifact, and a
-generated claims ledger maps each one to its source file and key. The repository
-carries 393 passing tests and one deliberate expected failure marking the winger
-bias.
+All data are public; the pipeline runs from a clean clone; every number above
+is generated from a committed artifact and mapped to its source in a
+generated 227-claim ledger. Repository:
+\url{https://github.com/quickstock/Football-OE}.
 
 \bibliography{references}
 

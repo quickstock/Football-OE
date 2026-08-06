@@ -1,11 +1,6 @@
-'use client'
-
 import Link from 'next/link'
-import { motion } from 'motion/react'
 import { GridRule } from '../PitchGrid'
 import { rankings } from '@/lib/data'
-
-const EASE = [0.23, 1, 0.32, 1] as const
 
 /**
  * The handoff from story mode to tool mode.
@@ -20,22 +15,30 @@ export function Transition() {
   return (
     <section className="border-t" style={{ borderColor: 'var(--color-line)' }}>
       <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0 }}
-          transition={{ duration: 0.6, ease: EASE }}
-        >
+        {/*
+          No entrance reveal. The version that had one wrapped this entire block
+          in `initial opacity 0` + `whileInView`, so the page's closing argument
+          was invisible to any renderer that does not scroll -- a full-page
+          capture, a print stylesheet, a crawler that runs JS once. Same defect
+          the first chapter carried. An ending that only exists after a scroll
+          event is not an ending.
+        */}
+        <div>
           <p className="label">End of the story</p>
           <h2 className="display-xl mt-6 max-w-[16ch] text-[clamp(2.4rem,7vw,4.8rem)]">
             That was the argument. Here is the evidence.
           </h2>
           <p className="mt-6 max-w-[54ch] text-[17px] leading-relaxed" style={{ color: 'var(--color-ink-soft)' }}>
-            Every chart above was drawn from one table:{' '}
+            Every chart above came from one table:{' '}
             <span className="tnum">{rankings.length.toLocaleString()}</span> player-seasons, both
-            layers, every figure with its interval. The tool is that table with the story stripped
-            out: dense, sortable, and built for people who want to check the working or find
-            their own.
+            layers, every figure carrying its own interval. Roughly half of those intervals contain
+            zero, which is the most useful thing this project can tell you about most players: they
+            are not measurably different from their own baseline, and ordering them against each
+            other to three decimal places is theatre.
+          </p>
+          <p className="mt-4 max-w-[54ch] text-[17px] leading-relaxed" style={{ color: 'var(--color-ink-soft)' }}>
+            The tool is that same table with the story stripped out. Dense, sortable, and built for
+            checking the working rather than being told about it.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
@@ -54,7 +57,7 @@ export function Transition() {
               Read the methodology
             </Link>
           </div>
-        </motion.div>
+        </div>
       </div>
       <GridRule className="mx-auto max-w-7xl" />
     </section>

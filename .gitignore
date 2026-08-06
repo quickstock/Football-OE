@@ -28,3 +28,6 @@ models/artifacts/*.txt
 # Author's manuscripts for OTHER venues, kept here as drafting reference only.
 # Never publishable from this repo: pushing them would publish unsubmitted work.
 .local-reference/
+
+# Figure PNGs are review conveniences; LaTeX consumes the PDFs, which are tracked.
+paper/figures/*.png

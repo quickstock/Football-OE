@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { Search } from 'lucide-react'
 import { CommandK } from './CommandK'
+import { Mark } from './brand/Mark'
 import { meta } from '@/lib/data'
 
 function shortSeason(season: string): string {
@@ -39,9 +40,14 @@ export function SiteHeader() {
     <>
       <header className="sticky top-0 z-40 border-b border-line bg-paper/85 backdrop-blur-sm">
         <div className="mx-auto flex h-14 max-w-6xl items-center gap-4 px-5 sm:px-8">
-          <Link href="/" className="flex shrink-0 items-baseline gap-2.5">
-            <span className="font-display text-base font-bold tracking-tight text-ink">OE</span>
-            <span className="hidden text-sm text-ink-soft sm:inline">football, over expected</span>
+          <Link href="/" className="flex shrink-0 items-center gap-2.5">
+            <Mark size={22} />
+            <span
+              className="font-display text-[15px] font-bold text-ink"
+              style={{ fontVariationSettings: "'wdth' 118", letterSpacing: '-0.01em' }}
+            >
+              Half-Spaces
+            </span>
           </Link>
 
           <span className="tnum hidden shrink-0 rounded-full border border-line px-2.5 py-1 font-mono text-[10.5px] text-ink-faint md:inline-block">

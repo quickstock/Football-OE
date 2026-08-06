@@ -3,7 +3,7 @@ import { PitchGrid, GridRule } from '@/components/PitchGrid'
 import { xtGrid } from '@/lib/data'
 
 export const metadata: Metadata = {
-  title: 'Design system · Football OE',
+  title: 'Design system · Half-Spaces',
   description: 'Tokens, type scale and the pitch-grid motif. Internal reference.',
 }
 
@@ -117,7 +117,7 @@ export default function DesignPage() {
           </div>
           <div>
             <p className="label">data · JetBrains Mono · tabular</p>
-            <p className="tnum mt-3 text-2xl" style={{ color: 'var(--color-paoe)' }}>
+            <p className="tnum mt-3 text-2xl" style={{ color: 'var(--color-paoe-text)' }}>
               +0.375 &nbsp; &minus;10.13 &nbsp; 3,106,541
             </p>
           </div>
@@ -184,7 +184,7 @@ export default function DesignPage() {
           >
             Secondary
           </button>
-          <a href="#" className="text-sm underline underline-offset-4" style={{ color: 'var(--color-paoe)' }}>
+          <a href="#" className="text-sm underline underline-offset-4" style={{ color: 'var(--color-paoe-text)' }}>
             A link
           </a>
         </div>

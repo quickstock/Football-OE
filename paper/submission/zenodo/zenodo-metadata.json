@@ -1,8 +1,8 @@
 {
-  "title": "What to leave out of an expectation: progressive and defensive action metrics in football",
+  "title": "The one percent player: progression and defensive work in player evaluation",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "description": "Player metrics built by subtracting an expectation must choose what the\nexpectation conditions on. We show that the choice can be got wrong in a way\nthat improves every fit statistic while making the metric worse, and that the\ndiagnostic is reliability rather than fit.<br/><br/>Using 1946 matches of public StatsBomb event data and 6342340 valued\non-ball actions, we build two metrics of identical form: Progressive Actions Over\nExpected (PAOE) and Defensive Actions Over Expected (DAOE). Conditioning the\nprogression expectation on touch volume and pitch-zone occupancy raises\nout-of-fold R2 from 0.3963 to 0.5405 and lowers split-half reliability from\n0.6956 to 0.4905. Touches and zones are partly caused by being a good\nprogressor, so conditioning on them subtracts a player's own quality from their\nown baseline. We publish the worse-fitting model.<br/><br/>Separately, we test whether the possession-value backbone should be fitted on one\nhomogeneous competition or pooled across seven. On 303 held-out matches the\ntwo arms are indistinguishable in aggregate (AUC differs by +0.00127 and\n-0.00029 on the two targets). Calibration by regime is not. Out of sample the\nfitted arm predicts scoring at 1.0544 of observed on its own regime and 1.0396 on\nheld-out international tournaments, but 0.8157 on a league at a lower standard,\nwith conceding at 0.6664. Pooling that league into training barely moves it, to\n0.8259 and 0.6921: at 7% of the training pool a minority regime does\nnot have its base rate absorbed, so the miscalibration survives either choice\nwhile both arms' aggregate scores stay clean.<br/><br/>Reliability is 0.8201 for DAOE and 0.6956 for PAOE across a season; 337 of\n679 published players have intervals containing zero. We report a\nseason-attribution defect and a process failure of our own.",
+  "description": "Raw football statistics say a player trades ball progression against defensive\nwork: across 679 qualified Premier League and La Liga 2015--16\nplayer-seasons, the two raw per-90 rates correlate at -0.29 among central\nmidfielders and -0.30 among wingers. We introduce two metrics of identical\nconstruction --- Progressive Actions Over Expected (PAOE) and Defensive Actions\nOver Expected (DAOE), built on 6342340 valued on-ball actions from\n1946 public StatsBomb matches --- that measure each player against a\nrole-, league-, team- and game-state-conditioned expectation which never sees\nplayer identity. Conditioned, the trade-off collapses: -0.29 falls to\n-0.09 among central midfielders and -0.30 to -0.17 among wingers, with\nthe collapse surviving correction for the residuals' extra measurement noise.\nThe apparent trade-off is carried mostly by roles, not players, and the number of players clearing the 90th percentile\non both metrics matches the independence prediction exactly (7 observed, 6.8\nexpected). Every published figure carries a bootstrap interval; 337 of\n679 players are not measurably different from their own baseline, and we\nreport where the metrics discriminate and where they do not. The expectation\nmodels are validated on reliability against raw-rate ceilings, a known-player\ncheck, and cross-era transfer to an independent provider.",
   "creators": [
     {
       "name": "Krajnc, Kevin",
@@ -11,12 +11,12 @@
   ],
   "keywords": [
     "football analytics",
+    "player evaluation",
     "expected threat",
     "VAEP",
-    "bad controls",
-    "measurement reliability",
-    "model calibration",
-    "residual metrics"
+    "ball progression",
+    "defensive metrics",
+    "measurement reliability"
   ],
   "license": "cc-by-4.0",
   "access_right": "open",
@@ -27,5 +27,5 @@
       "scheme": "url"
     }
   ],
-  "notes": "All results are reproducible from the linked repository. Every number in the manuscript is generated from a committed artifact and mapped to its source file in docs/claims-ledger.md. Pipeline state 29848b3."
+  "notes": "All results are reproducible from the linked repository. Every number in the manuscript is generated from a committed artifact and mapped to its source file in docs/claims-ledger.md. Pipeline state 7b118f7."
 }

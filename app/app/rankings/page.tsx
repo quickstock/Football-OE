@@ -3,7 +3,7 @@ import { RankingsBoard } from '@/components/tool/RankingsBoard'
 import { rankings } from '@/lib/data'
 
 export const metadata: Metadata = {
-  title: 'Rankings — Football OE',
+  title: 'Rankings — Half-Spaces',
   description:
     'Every qualified Premier League and La Liga player, 2015/16, on progression and defensive volume over expected, with 90% intervals.',
 }

@@ -2,7 +2,7 @@
 
 **Generated. Do not hand-edit.** `.venv/bin/python models/build_claims_ledger.py`
 
-Pipeline state: `laliga-expansion-and-frontend-rework` @ `9bcba95`.
+Pipeline state: `laliga-expansion-and-frontend-rework` @ `c6eb95d`.
 
 ## Status key
 
@@ -206,6 +206,128 @@ regenerated is the thing it exists to prevent.
 | T4 | Kanté rank, pressures only per 90 | `4` | `models/artifacts/validation_metrics.json` | `kante_ground_truth.raw_pressures_per90.rank` | VERIFIED |
 | T5 | Kanté rank, DAOE per 90 | `4` | `models/artifacts/validation_metrics.json` | `kante_ground_truth.daoe_per90.rank` | VERIFIED |
 | T6 | Kanté DAOE per 90 | `10.575` | `models/artifacts/validation_metrics.json` | `kante_ground_truth.daoe_per90.value` | VERIFIED |
+
+## Independence: the tradeoff is role, not player (paper headline)
+
+| # | Claim | Value | Source | Key | Status |
+|---|---|---|---|---|---|
+| I1 | Population | `679 published player-seasons` | `models/artifacts/independence_metrics.json` | `population.n` | VERIFIED |
+| I2 | CM raw progression x raw defensive volume, Pearson | `-0.29` | `models/artifacts/independence_metrics.json` | `within_group_correlations.CM.raw.pearson` | VERIFIED |
+| I3 | CM PAOE x DAOE, Pearson | `-0.09` | `models/artifacts/independence_metrics.json` | `within_group_correlations.CM.adjusted.pearson` | VERIFIED |
+| I4 | W raw progression x raw defensive volume, Pearson | `-0.30` | `models/artifacts/independence_metrics.json` | `within_group_correlations.W.raw.pearson` | VERIFIED |
+| I5 | W PAOE x DAOE, Pearson | `-0.17` | `models/artifacts/independence_metrics.json` | `within_group_correlations.W.adjusted.pearson` | VERIFIED |
+| I6 | CF raw progression x raw defensive volume, Pearson | `-0.13` | `models/artifacts/independence_metrics.json` | `within_group_correlations.CF.raw.pearson` | VERIFIED |
+| I7 | CF PAOE x DAOE, Pearson | `-0.05` | `models/artifacts/independence_metrics.json` | `within_group_correlations.CF.adjusted.pearson` | VERIFIED |
+| I8 | FB raw progression x raw defensive volume, Pearson | `+0.01` | `models/artifacts/independence_metrics.json` | `within_group_correlations.FB.raw.pearson` | VERIFIED |
+| I9 | FB PAOE x DAOE, Pearson | `+0.07` | `models/artifacts/independence_metrics.json` | `within_group_correlations.FB.adjusted.pearson` | VERIFIED |
+| I10 | CB raw progression x raw defensive volume, Pearson | `+0.18` | `models/artifacts/independence_metrics.json` | `within_group_correlations.CB.raw.pearson` | VERIFIED |
+| I11 | CB PAOE x DAOE, Pearson | `+0.27` | `models/artifacts/independence_metrics.json` | `within_group_correlations.CB.adjusted.pearson` | VERIFIED |
+| I12 | GK raw progression x raw defensive volume, Pearson | `+0.60` | `models/artifacts/independence_metrics.json` | `within_group_correlations.GK.raw.pearson` | VERIFIED |
+| I13 | GK PAOE x DAOE, Pearson | `+0.58` | `models/artifacts/independence_metrics.json` | `within_group_correlations.GK.adjusted.pearson` | VERIFIED |
+| I14 | Joint tail p90: observed | `7` | `models/artifacts/independence_metrics.json` | `joint_tail_vs_independence.p90.observed` | VERIFIED |
+| I15 | Joint tail p90: CI-clean | `7` | `models/artifacts/independence_metrics.json` | `joint_tail_vs_independence.p90.ci_clean` | VERIFIED |
+| I16 | Joint tail p90: expected under independence | `6.8` | `models/artifacts/independence_metrics.json` | `joint_tail_vs_independence.p90.expected_under_independence` | VERIFIED |
+| I17 | Joint tail p80: observed | `31` | `models/artifacts/independence_metrics.json` | `joint_tail_vs_independence.p80.observed` | VERIFIED |
+| I18 | Joint tail p80: CI-clean | `28` | `models/artifacts/independence_metrics.json` | `joint_tail_vs_independence.p80.ci_clean` | VERIFIED |
+| I19 | Joint tail p80: expected under independence | `27.2` | `models/artifacts/independence_metrics.json` | `joint_tail_vs_independence.p80.expected_under_independence` | VERIFIED |
+| I20 | Joint tail p75: observed | `44` | `models/artifacts/independence_metrics.json` | `joint_tail_vs_independence.p75.observed` | VERIFIED |
+| I21 | Joint tail p75: CI-clean | `33` | `models/artifacts/independence_metrics.json` | `joint_tail_vs_independence.p75.ci_clean` | VERIFIED |
+| I22 | Joint tail p75: expected under independence | `42.4` | `models/artifacts/independence_metrics.json` | `joint_tail_vs_independence.p75.expected_under_independence` | VERIFIED |
+| I23 | Both-elite at p90, named | `7` | `models/artifacts/independence_metrics.json` | `len(both_elite_p90)` | VERIFIED |
+| I24 | Daley Blind PAOE per 90 | `+0.048` | `models/artifacts/independence_metrics.json` | `both_elite_p90[name=Daley Blind].paoe_per90` | VERIFIED |
+| I25 | Daley Blind DAOE per 90 | `+6.63` | `models/artifacts/independence_metrics.json` | `both_elite_p90[name=Daley Blind].daoe_per90` | VERIFIED |
+| I26 | Aaron Ramsey PAOE per 90 | `+0.074` | `models/artifacts/independence_metrics.json` | `both_elite_p90[name=Aaron Ramsey].paoe_per90` | VERIFIED |
+| I27 | Aaron Ramsey DAOE per 90 | `+8.56` | `models/artifacts/independence_metrics.json` | `both_elite_p90[name=Aaron Ramsey].daoe_per90` | VERIFIED |
+| I28 | Cesc Fàbregas PAOE per 90 | `+0.208` | `models/artifacts/independence_metrics.json` | `both_elite_p90[name=Cesc Fàbregas].paoe_per90` | VERIFIED |
+| I29 | Cesc Fàbregas DAOE per 90 | `+4.41` | `models/artifacts/independence_metrics.json` | `both_elite_p90[name=Cesc Fàbregas].daoe_per90` | VERIFIED |
+| I30 | Dani Alves PAOE per 90 | `+0.066` | `models/artifacts/independence_metrics.json` | `both_elite_p90[name=Dani Alves].paoe_per90` | VERIFIED |
+| I31 | Dani Alves DAOE per 90 | `+7.12` | `models/artifacts/independence_metrics.json` | `both_elite_p90[name=Dani Alves].daoe_per90` | VERIFIED |
+| I32 | Filipe Luís PAOE per 90 | `+0.062` | `models/artifacts/independence_metrics.json` | `both_elite_p90[name=Filipe Luís].paoe_per90` | VERIFIED |
+| I33 | Filipe Luís DAOE per 90 | `+4.32` | `models/artifacts/independence_metrics.json` | `both_elite_p90[name=Filipe Luís].daoe_per90` | VERIFIED |
+| I34 | Daniel Parejo Muñoz PAOE per 90 | `+0.053` | `models/artifacts/independence_metrics.json` | `both_elite_p90[name=Daniel Parejo Muñoz].paoe_per90` | VERIFIED |
+| I35 | Daniel Parejo Muñoz DAOE per 90 | `+5.43` | `models/artifacts/independence_metrics.json` | `both_elite_p90[name=Daniel Parejo Muñoz].daoe_per90` | VERIFIED |
+| I36 | Daniel Ceballos Fernández PAOE per 90 | `+0.067` | `models/artifacts/independence_metrics.json` | `both_elite_p90[name=Daniel Ceballos Fernández].paoe_per90` | VERIFIED |
+| I37 | Daniel Ceballos Fernández DAOE per 90 | `+6.05` | `models/artifacts/independence_metrics.json` | `both_elite_p90[name=Daniel Ceballos Fernández].daoe_per90` | VERIFIED |
+| I38 | Specialists (>=p95 one scope, <=p10 the other, both CIs clean) | `11` | `models/artifacts/independence_metrics.json` | `len(specialists)` | VERIFIED |
+| I39 | Sergio Agüero (specialist) PAOE per 90 | `+0.113` | `models/artifacts/independence_metrics.json` | `specialists[name=Sergio Agüero].paoe_per90` | VERIFIED |
+| I40 | Sergio Agüero (specialist) DAOE per 90 | `-6.74` | `models/artifacts/independence_metrics.json` | `specialists[name=Sergio Agüero].daoe_per90` | VERIFIED |
+| I41 | Mesut Özil (specialist) PAOE per 90 | `+0.105` | `models/artifacts/independence_metrics.json` | `specialists[name=Mesut Özil].paoe_per90` | VERIFIED |
+| I42 | Mesut Özil (specialist) DAOE per 90 | `-5.98` | `models/artifacts/independence_metrics.json` | `specialists[name=Mesut Özil].daoe_per90` | VERIFIED |
+| I43 | Eden Hazard (specialist) PAOE per 90 | `+0.149` | `models/artifacts/independence_metrics.json` | `specialists[name=Eden Hazard].paoe_per90` | VERIFIED |
+| I44 | Eden Hazard (specialist) DAOE per 90 | `-8.21` | `models/artifacts/independence_metrics.json` | `specialists[name=Eden Hazard].daoe_per90` | VERIFIED |
+| I45 | César Azpilicueta (specialist) PAOE per 90 | `-0.025` | `models/artifacts/independence_metrics.json` | `specialists[name=César Azpilicueta].paoe_per90` | VERIFIED |
+| I46 | César Azpilicueta (specialist) DAOE per 90 | `+5.18` | `models/artifacts/independence_metrics.json` | `specialists[name=César Azpilicueta].daoe_per90` | VERIFIED |
+| I47 | Ross Barkley (specialist) PAOE per 90 | `+0.102` | `models/artifacts/independence_metrics.json` | `specialists[name=Ross Barkley].paoe_per90` | VERIFIED |
+| I48 | Ross Barkley (specialist) DAOE per 90 | `-6.01` | `models/artifacts/independence_metrics.json` | `specialists[name=Ross Barkley].daoe_per90` | VERIFIED |
+| I49 | Luka Modrić (specialist) PAOE per 90 | `+0.098` | `models/artifacts/independence_metrics.json` | `specialists[name=Luka Modrić].paoe_per90` | VERIFIED |
+| I50 | Luka Modrić (specialist) DAOE per 90 | `-5.09` | `models/artifacts/independence_metrics.json` | `specialists[name=Luka Modrić].daoe_per90` | VERIFIED |
+| I51 | Lionel Messi (specialist) PAOE per 90 | `+0.336` | `models/artifacts/independence_metrics.json` | `specialists[name=Lionel Messi].paoe_per90` | VERIFIED |
+| I52 | Lionel Messi (specialist) DAOE per 90 | `-10.87` | `models/artifacts/independence_metrics.json` | `specialists[name=Lionel Messi].daoe_per90` | VERIFIED |
+| I53 | Saúl (specialist) PAOE per 90 | `-0.058` | `models/artifacts/independence_metrics.json` | `specialists[name=Saúl].paoe_per90` | VERIFIED |
+| I54 | Saúl (specialist) DAOE per 90 | `+9.19` | `models/artifacts/independence_metrics.json` | `specialists[name=Saúl].daoe_per90` | VERIFIED |
+| I55 | Raúl García Escudero (specialist) PAOE per 90 | `-0.083` | `models/artifacts/independence_metrics.json` | `specialists[name=Raúl García Escudero].paoe_per90` | VERIFIED |
+| I56 | Raúl García Escudero (specialist) DAOE per 90 | `+8.37` | `models/artifacts/independence_metrics.json` | `specialists[name=Raúl García Escudero].daoe_per90` | VERIFIED |
+| I57 | Lucas Pérez Martínez (specialist) PAOE per 90 | `+0.088` | `models/artifacts/independence_metrics.json` | `specialists[name=Lucas Pérez Martínez].paoe_per90` | VERIFIED |
+| I58 | Lucas Pérez Martínez (specialist) DAOE per 90 | `-3.46` | `models/artifacts/independence_metrics.json` | `specialists[name=Lucas Pérez Martínez].daoe_per90` | VERIFIED |
+| I59 | Billy Jones (specialist) PAOE per 90 | `-0.050` | `models/artifacts/independence_metrics.json` | `specialists[name=Billy Jones].paoe_per90` | VERIFIED |
+| I60 | Billy Jones (specialist) DAOE per 90 | `+8.26` | `models/artifacts/independence_metrics.json` | `specialists[name=Billy Jones].daoe_per90` | VERIFIED |
+| I61 | DAOE top-5 La Liga #1: Carlos Carmona Bonet | `+13.81` | `models/artifacts/independence_metrics.json` | `daoe_top5_by_league.La Liga[0].daoe_per90` | VERIFIED |
+| I62 | DAOE top-5 La Liga #2: Federico Nicolás Cartabia | `+11.62` | `models/artifacts/independence_metrics.json` | `daoe_top5_by_league.La Liga[1].daoe_per90` | VERIFIED |
+| I63 | DAOE top-5 La Liga #3: Sebastián Carlos Cristóforo Pepe | `+11.20` | `models/artifacts/independence_metrics.json` | `daoe_top5_by_league.La Liga[2].daoe_per90` | VERIFIED |
+| I64 | DAOE top-5 La Liga #4: Ángel Correa | `+10.71` | `models/artifacts/independence_metrics.json` | `daoe_top5_by_league.La Liga[3].daoe_per90` | VERIFIED |
+| I65 | DAOE top-5 La Liga #5: Carlos Henrique Casimiro | `+10.28` | `models/artifacts/independence_metrics.json` | `daoe_top5_by_league.La Liga[4].daoe_per90` | VERIFIED |
+| I66 | DAOE top-5 Premier League #1: Roberto Firmino | `+14.04` | `models/artifacts/independence_metrics.json` | `daoe_top5_by_league.Premier League[0].daoe_per90` | VERIFIED |
+| I67 | DAOE top-5 Premier League #2: Jordan Ayew | `+12.90` | `models/artifacts/independence_metrics.json` | `daoe_top5_by_league.Premier League[1].daoe_per90` | VERIFIED |
+| I68 | DAOE top-5 Premier League #3: Idrissa Gana Gueye | `+12.59` | `models/artifacts/independence_metrics.json` | `daoe_top5_by_league.Premier League[2].daoe_per90` | VERIFIED |
+| I69 | DAOE top-5 Premier League #4: Joshua King | `+11.83` | `models/artifacts/independence_metrics.json` | `daoe_top5_by_league.Premier League[3].daoe_per90` | VERIFIED |
+| I70 | DAOE top-5 Premier League #5: Valon Behrami | `+11.30` | `models/artifacts/independence_metrics.json` | `daoe_top5_by_league.Premier League[4].daoe_per90` | VERIFIED |
+| I71 | Sergio Busquets raw-progression rank in CM (n=165) | `39` | `models/artifacts/independence_metrics.json` | `context_movers[name=Sergio Busquets].paoe_raw_rank_in_group` | VERIFIED |
+| I72 | Sergio Busquets PAOE rank in CM | `154` | `models/artifacts/independence_metrics.json` | `context_movers[name=Sergio Busquets].paoe_adj_rank_in_group` | VERIFIED |
+| I73 | Sergio Busquets PAOE per 90 | `-0.063` | `models/artifacts/independence_metrics.json` | `context_movers[name=Sergio Busquets].paoe_per90` | VERIFIED |
+| I74 | Sergi Roberto raw-progression rank in CM (n=165) | `48` | `models/artifacts/independence_metrics.json` | `context_movers[name=Sergi Roberto].paoe_raw_rank_in_group` | VERIFIED |
+| I75 | Sergi Roberto PAOE rank in CM | `142` | `models/artifacts/independence_metrics.json` | `context_movers[name=Sergi Roberto].paoe_adj_rank_in_group` | VERIFIED |
+| I76 | Sergi Roberto PAOE per 90 | `-0.050` | `models/artifacts/independence_metrics.json` | `context_movers[name=Sergi Roberto].paoe_per90` | VERIFIED |
+| I77 | Cristiano Ronaldo raw-progression rank in W (n=132) | `62` | `models/artifacts/independence_metrics.json` | `context_movers[name=Cristiano Ronaldo].paoe_raw_rank_in_group` | VERIFIED |
+| I78 | Cristiano Ronaldo PAOE rank in W | `131` | `models/artifacts/independence_metrics.json` | `context_movers[name=Cristiano Ronaldo].paoe_adj_rank_in_group` | VERIFIED |
+| I79 | Cristiano Ronaldo PAOE per 90 | `-0.086` | `models/artifacts/independence_metrics.json` | `context_movers[name=Cristiano Ronaldo].paoe_per90` | VERIFIED |
+| I80 | Javier Mascherano raw-progression rank in CB (n=124) | `1` | `models/artifacts/independence_metrics.json` | `context_movers[name=Javier Mascherano].paoe_raw_rank_in_group` | VERIFIED |
+| I81 | Javier Mascherano PAOE rank in CB | `1` | `models/artifacts/independence_metrics.json` | `context_movers[name=Javier Mascherano].paoe_adj_rank_in_group` | VERIFIED |
+| I82 | Javier Mascherano PAOE per 90 | `+0.051` | `models/artifacts/independence_metrics.json` | `context_movers[name=Javier Mascherano].paoe_per90` | VERIFIED |
+| I83 | Jérémy Mathieu raw-progression rank in CB (n=124) | `27` | `models/artifacts/independence_metrics.json` | `context_movers[name=Jérémy Mathieu].paoe_raw_rank_in_group` | VERIFIED |
+| I84 | Jérémy Mathieu PAOE rank in CB | `122` | `models/artifacts/independence_metrics.json` | `context_movers[name=Jérémy Mathieu].paoe_adj_rank_in_group` | VERIFIED |
+| I85 | Jérémy Mathieu PAOE per 90 | `-0.061` | `models/artifacts/independence_metrics.json` | `context_movers[name=Jérémy Mathieu].paoe_per90` | VERIFIED |
+| I86 | Barcelona minutes-weighted mean PAOE per 90 | `+0.0477` | `models/artifacts/independence_metrics.json` | `team_paoe.Barcelona.weighted_mean_paoe_per90` | VERIFIED |
+| I87 | Real Madrid minutes-weighted mean PAOE per 90 | `+0.0270` | `models/artifacts/independence_metrics.json` | `team_paoe.Real Madrid.weighted_mean_paoe_per90` | VERIFIED |
+| I88 | Manchester United minutes-weighted mean PAOE per 90 | `-0.0199` | `models/artifacts/independence_metrics.json` | `team_paoe.Manchester United.weighted_mean_paoe_per90` | VERIFIED |
+| I89 | Clubs in published cohort | `40` | `models/artifacts/independence_metrics.json` | `team_paoe.n_clubs` | VERIFIED |
+| I90 | Barcelona rank by weighted-mean PAOE | `1` | `models/artifacts/independence_metrics.json` | `team_paoe.barcelona_rank_by_weighted_mean` | VERIFIED |
+| I91 | Manchester United players with PAOE CI below zero | `7 of 17` | `models/artifacts/independence_metrics.json` | `team_paoe.Manchester United.ci_below_zero` | VERIFIED |
+| I92 | CM share of PAOE CIs excluding zero | `57%` | `models/artifacts/independence_metrics.json` | `discrimination_by_group.CM.paoe_share_pct` | VERIFIED |
+| I93 | CM share of DAOE CIs excluding zero | `69%` | `models/artifacts/independence_metrics.json` | `discrimination_by_group.CM.daoe_share_pct` | VERIFIED |
+| I94 | W share of PAOE CIs excluding zero | `49%` | `models/artifacts/independence_metrics.json` | `discrimination_by_group.W.paoe_share_pct` | VERIFIED |
+| I95 | W share of DAOE CIs excluding zero | `66%` | `models/artifacts/independence_metrics.json` | `discrimination_by_group.W.daoe_share_pct` | VERIFIED |
+| I96 | CF share of PAOE CIs excluding zero | `48%` | `models/artifacts/independence_metrics.json` | `discrimination_by_group.CF.paoe_share_pct` | VERIFIED |
+| I97 | CF share of DAOE CIs excluding zero | `68%` | `models/artifacts/independence_metrics.json` | `discrimination_by_group.CF.daoe_share_pct` | VERIFIED |
+| I98 | FB share of PAOE CIs excluding zero | `49%` | `models/artifacts/independence_metrics.json` | `discrimination_by_group.FB.paoe_share_pct` | VERIFIED |
+| I99 | FB share of DAOE CIs excluding zero | `53%` | `models/artifacts/independence_metrics.json` | `discrimination_by_group.FB.daoe_share_pct` | VERIFIED |
+| I100 | CB share of PAOE CIs excluding zero | `52%` | `models/artifacts/independence_metrics.json` | `discrimination_by_group.CB.paoe_share_pct` | VERIFIED |
+| I101 | CB share of DAOE CIs excluding zero | `56%` | `models/artifacts/independence_metrics.json` | `discrimination_by_group.CB.daoe_share_pct` | VERIFIED |
+| I102 | GK share of PAOE CIs excluding zero | `36%` | `models/artifacts/independence_metrics.json` | `discrimination_by_group.GK.paoe_share_pct` | VERIFIED |
+| I103 | GK share of DAOE CIs excluding zero | `36%` | `models/artifacts/independence_metrics.json` | `discrimination_by_group.GK.daoe_share_pct` | VERIFIED |
+| I104 | La Liga raw progression per 90, mean | `0.155` | `models/artifacts/independence_metrics.json` | `league_summary.La Liga.raw_progression_per90_mean` | VERIFIED |
+| I105 | La Liga raw defensive actions per 90, mean | `29.1` | `models/artifacts/independence_metrics.json` | `league_summary.La Liga.raw_defensive_per90_mean` | VERIFIED |
+| I106 | La Liga PAOE per 90, mean | `+0.0011` | `models/artifacts/independence_metrics.json` | `league_summary.La Liga.paoe_per90_mean` | VERIFIED |
+| I107 | Premier League raw progression per 90, mean | `0.155` | `models/artifacts/independence_metrics.json` | `league_summary.Premier League.raw_progression_per90_mean` | VERIFIED |
+| I108 | Premier League raw defensive actions per 90, mean | `28.5` | `models/artifacts/independence_metrics.json` | `league_summary.Premier League.raw_defensive_per90_mean` | VERIFIED |
+| I109 | Premier League PAOE per 90, mean | `-0.0006` | `models/artifacts/independence_metrics.json` | `league_summary.Premier League.paoe_per90_mean` | VERIFIED |
+| I110 | CM PAOE x DAOE Pearson at >=900 minutes | `-0.09` | `models/artifacts/independence_metrics.json` | `robustness_minutes_cutoffs.min_900.CM.adjusted_pearson` | VERIFIED |
+| I111 | CM PAOE x DAOE Pearson at >=1350 minutes | `-0.14` | `models/artifacts/independence_metrics.json` | `robustness_minutes_cutoffs.min_1350.CM.adjusted_pearson` | VERIFIED |
+| I112 | CM PAOE x DAOE Pearson at >=1800 minutes | `-0.10` | `models/artifacts/independence_metrics.json` | `robustness_minutes_cutoffs.min_1800.CM.adjusted_pearson` | VERIFIED |
+| I113 | CM PAOE x DAOE Pearson at >=2250 minutes | `-0.18` | `models/artifacts/independence_metrics.json` | `robustness_minutes_cutoffs.min_2250.CM.adjusted_pearson` | VERIFIED |
+| I114 | CM raw correlation, disattenuated | `-0.32` | `models/artifacts/independence_metrics.json` | `disattenuation.by_group.CM.raw_disattenuated` | VERIFIED |
+| I115 | CM adjusted correlation, disattenuated | `-0.12` | `models/artifacts/independence_metrics.json` | `disattenuation.by_group.CM.adjusted_disattenuated` | VERIFIED |
+| I116 | W raw correlation, disattenuated | `-0.33` | `models/artifacts/independence_metrics.json` | `disattenuation.by_group.W.raw_disattenuated` | VERIFIED |
+| I117 | W adjusted correlation, disattenuated | `-0.22` | `models/artifacts/independence_metrics.json` | `disattenuation.by_group.W.adjusted_disattenuated` | VERIFIED |
 
 ## Published output
 
