@@ -51,7 +51,7 @@ does not grant us redistribution rights, so no match data is deposited. See
 | Manuscript word limit | **RESOLVED** — author-reported from the journal's guidance, 2026-08-03 | **No rigid maximum.** Typical articles run 5,000–8,000 words *inclusive* of main text, tables, figures and references. Ours measures **5,583 inclusive** (body 4,649 + tables 133 + captions 358 + references 443), checked by `verify_length.py`. Inside the range, 583 above the floor. See the note below |
 | Abstract word limit | **UNVERIFIED, author-accepted 2026-08-04** | Same reason. The IJPAS build ships a genuinely trimmed **190 words**, inside the inferred 150–200; the canonical keeps **283**, measured through `build_submission.abstract_text()` |
 | Structured abstract required? | **EMPIRICAL (n=1)** | The accepted manuscript examined uses a single unstructured paragraph. The IJPAS build reflows ours to one paragraph accordingly |
-| Keyword count | **EMPIRICAL (n=1), author-accepted 2026-08-04** | That manuscript lists 5; we submit 7 |
+| Keyword count | Form asks for 6 (2026-08-06) | **6**, matching the manuscript keyword line exactly |
 | Reference style | **EMPIRICAL (n=1), author-accepted 2026-08-04** | That manuscript uses author–date, APA-like. Ours is `apalike` via natbib, which matches |
 | Separate title page | ASSUMED — standard for anonymised submission | `title-page.md` |
 | Competing interests, funding, data availability, ethics | ASSUMED — standard T&F declarations | `declarations.md` |

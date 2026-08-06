@@ -6,6 +6,6 @@
 
 **Code and data.** https://github.com/quickstock/Football-OE
 
-**Keywords.** football analytics; player evaluation; expected threat; VAEP; ball progression; defensive metrics; measurement reliability
+**Keywords.** football analytics; player evaluation; VAEP; ball progression; defensive metrics; measurement reliability
 
 Submitted separately from the manuscript because the journal operates double-anonymised peer review.

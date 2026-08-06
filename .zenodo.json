@@ -12,7 +12,6 @@
   "keywords": [
     "football analytics",
     "player evaluation",
-    "expected threat",
     "VAEP",
     "ball progression",
     "defensive metrics",
@@ -27,5 +26,5 @@
       "scheme": "url"
     }
   ],
-  "notes": "All results are reproducible from the linked repository. Every number in the manuscript is generated from a committed artifact and mapped to its source file in docs/claims-ledger.md. Pipeline state 276b2ff."
+  "notes": "All results are reproducible from the linked repository. Every number in the manuscript is generated from a committed artifact and mapped to its source file in docs/claims-ledger.md. Pipeline state 911128c."
 }

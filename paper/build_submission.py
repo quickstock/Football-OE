@@ -38,8 +38,9 @@ REPO = HERE.parent
 # Kevin's pick, 2026-08-06. Keep in sync with the \title{} in both wrappers.
 TITLE = ("The one percent player: progression and defensive work in player "
          "evaluation")
+# Six, matching the manuscript's keyword line exactly (form and PDF must agree).
 KEYWORDS = [
-    "football analytics", "player evaluation", "expected threat", "VAEP",
+    "football analytics", "player evaluation", "VAEP",
     "ball progression", "defensive metrics", "measurement reliability",
 ]
 REPO_URL = "https://github.com/quickstock/Football-OE"
