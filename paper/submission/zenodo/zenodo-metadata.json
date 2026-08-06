@@ -27,5 +27,5 @@
       "scheme": "url"
     }
   ],
-  "notes": "All results are reproducible from the linked repository. Every number in the manuscript is generated from a committed artifact and mapped to its source file in docs/claims-ledger.md. Pipeline state 7b118f7."
+  "notes": "All results are reproducible from the linked repository. Every number in the manuscript is generated from a committed artifact and mapped to its source file in docs/claims-ledger.md. Pipeline state 276b2ff."
 }

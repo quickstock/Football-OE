@@ -193,8 +193,9 @@ def build_ijpas() -> None:
     )
     (target / "cover-letter.md").write_text(
         "Dear Editors,\n\n"
-        "Please consider the attached manuscript for publication in the "
-        "International Journal of Performance Analysis in Sport.\n\n"
+        f"Please consider the attached manuscript, \u201c{TITLE},\u201d for "
+        "publication in the International Journal of Performance Analysis in "
+        "Sport.\n\n"
         "The paper introduces two player metrics for association football, "
         "Progressive Actions Over Expected (PAOE) and Defensive Actions Over "
         "Expected (DAOE), each measuring a player against a role-, league-, "
